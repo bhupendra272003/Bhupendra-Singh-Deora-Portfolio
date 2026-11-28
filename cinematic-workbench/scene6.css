@@ -1,0 +1,21 @@
+/* SCENE 06 — THE HORIZON / cinematic closing sequence */
+.horizon{position:relative;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#26384a 0%,#101923 40%,#070a0e 78%);color:#f3ead6}
+.horizon .pin{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8vh 5vw;overflow:hidden}
+.horizon-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.horizon-sky:before{content:"";position:absolute;left:-30%;right:-30%;height:70%;bottom:-35%;border-radius:50%;border:1px solid #c5a66b33;box-shadow:0 0 90px #d4b47512, inset 0 0 90px #d4b47510;transform:perspective(500px) rotateX(62deg);animation:horizon-drift 16s ease-in-out infinite alternate}
+.horizon-sky:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,#070a0e 100%),repeating-linear-gradient(90deg,transparent 0 9%,#d5b87908 9.1% 9.2%);opacity:.7}
+.horizon-title{font-size:clamp(2.5rem,8vw,8rem);line-height:.94;letter-spacing:-.055em;position:relative;z-index:2;text-shadow:0 8px 42px #0008}
+.horizon-title em{font-family:Georgia,serif;font-weight:400;color:#d6b979}
+.horizon-copy{max-width:620px;line-height:1.8;color:#c5c8c7;position:relative;z-index:2;margin:1.5rem auto}
+.horizon-arc{width:min(70vw,620px);height:min(35vw,300px);border:1px solid #c8a96855;border-bottom:0;border-radius:50% 50% 0 0;position:absolute;bottom:14%;left:50%;transform:translateX(-50%);box-shadow:0 -12px 60px #c8a96812;animation:arc-breathe 5s ease-in-out infinite}
+.horizon-links{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;position:relative;z-index:2;margin-top:1.5rem}
+.horizon-links a{color:#e8d5a6;text-decoration:none;border:1px solid #c9ab7050;padding:1rem 1.4rem;letter-spacing:.12em;font-size:.75rem;transition:transform .35s,background .35s,border-color .35s}
+.horizon-links a:hover{transform:translateY(-5px);background:#c9ab7014;border-color:#d6b979}
+.horizon-signature{margin-top:6vh;color:#7f8991;letter-spacing:.22em;font-size:.68rem;position:relative;z-index:2}
+.horizon-spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#e7d5a6;box-shadow:0 0 12px 3px #d4b475;opacity:.65;animation:spark-float 7s ease-in-out infinite}
+.horizon-spark:nth-child(2){left:18%;top:27%;animation-delay:-3s}.horizon-spark:nth-child(3){left:77%;top:20%;animation-delay:-1s}.horizon-spark:nth-child(4){left:68%;top:65%;animation-delay:-4s}.horizon-spark:nth-child(5){left:29%;top:70%;animation-delay:-2s}
+@keyframes horizon-drift{to{transform:perspective(500px) rotateX(62deg) translateY(-35px)}}
+@keyframes arc-breathe{50%{opacity:.55;box-shadow:0 -22px 80px #c8a96820}}
+@keyframes spark-float{50%{transform:translateY(-22px);opacity:1}}
+@media(max-width:700px){.horizon-arc{width:92vw;height:45vw;bottom:11%}.horizon-links{gap:.55rem}.horizon-links a{padding:.8rem 1rem;font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.horizon-sky:before,.horizon-arc,.horizon-spark{animation:none}}
