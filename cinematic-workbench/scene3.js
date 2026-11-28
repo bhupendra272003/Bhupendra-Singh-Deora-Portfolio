@@ -1,0 +1,2 @@
+// Scene 3 timeline interaction
+const tmButtons=document.querySelectorAll('.tm-event');tmButtons.forEach(btn=>btn.addEventListener('click',()=>{tmButtons.forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelector('#tm-year').textContent=btn.dataset.year;document.querySelector('#tm-title').textContent=btn.dataset.title;document.querySelector('#tm-copy').textContent=btn.dataset.copy;}));
