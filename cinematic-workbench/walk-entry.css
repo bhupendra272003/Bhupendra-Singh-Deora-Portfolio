@@ -35,3 +35,10 @@
 .wf-arm,.wf-leg{background:linear-gradient(90deg,#070708,#343438 65%,#0b0b0c)!important}
 @keyframes figureBounce{0%{transform:translateY(0)}100%{transform:translateY(-12px)}}
 @media(max-width:700px){.walk-person{height:74%!important;width:82vw!important}.walk-figure{transform:scale(.9)!important;transform-origin:bottom center!important}}
+
+/* Real-photo intro: replace the CSS mannequin with the existing portrait asset */
+.walk-person{width:min(48vw,540px)!important;height:90%!important;left:50%!important;bottom:-1%!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;overflow:visible!important;animation:walkEntrance 3.6s .1s cubic-bezier(.15,.8,.22,1) forwards!important}
+.walk-person .walk-real-person{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;mix-blend-mode:normal!important;filter:drop-shadow(0 16px 32px #000a) drop-shadow(0 0 28px #b20c2055)!important;transform-origin:bottom center!important;animation:realPersonStride .5s .1s 6 alternate ease-in-out!important}
+.walk-person .walk-figure,.walk-person .wf-head,.walk-person .wf-body,.walk-person .wf-arm,.walk-person .wf-leg{display:none!important}
+@keyframes realPersonStride{from{transform:translateY(2px) rotate(-.8deg)}to{transform:translateY(-8px) rotate(.8deg)}}
+@media(max-width:700px){.walk-person{height:78%!important;width:85vw!important}.walk-person .walk-real-person{max-width:100%;max-height:100%}}
