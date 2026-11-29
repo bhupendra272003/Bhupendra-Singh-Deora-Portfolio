@@ -1,0 +1,2 @@
+// Scene 11: accessible interactive bookshelf
+(()=>{const s=document.querySelector('#royal-library');if(!s)return;const books=[...s.querySelectorAll('.rl-book')],note=s.querySelector('#rl-note');books.forEach(b=>b.addEventListener('click',()=>{books.forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});b.classList.add('selected');b.setAttribute('aria-pressed','true');if(note)note.textContent=b.dataset.note||'';}));})();
