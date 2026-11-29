@@ -1,2 +1,7 @@
-// Scene 4: project vault modal
-const vaultModal=document.querySelector('.vault-modal');document.querySelectorAll('.vault-card').forEach(card=>card.addEventListener('click',()=>{document.querySelector('#vault-title').textContent=card.dataset.title;document.querySelector('#vault-copy').textContent=card.dataset.copy;document.querySelector('#vault-tools').textContent=card.dataset.tools;document.querySelector('#vault-focus').textContent=card.dataset.focus;vaultModal.classList.add('open')}));const vaultClose=document.querySelector('.vault-close');vaultClose.addEventListener('click',()=>vaultModal.classList.remove('open'));vaultModal.addEventListener('click',e=>{if(e.target===vaultModal)vaultModal.classList.remove('open')});addEventListener('keydown',e=>{if(e.key==='Escape')vaultModal.classList.remove('open')});
+// Scene 4: accessible, resilient project vault modal
+(()=>{const modal=document.querySelector('.vault-modal'),close=document.querySelector('.vault-close');if(!modal)return;
+const cards=document.querySelectorAll('.vault-card'),title=document.querySelector('#vault-title'),copy=document.querySelector('#vault-copy'),tools=document.querySelector('#vault-tools'),focus=document.querySelector('#vault-focus');
+const dismiss=()=>{modal.classList.remove('open');};
+cards.forEach(card=>card.addEventListener('click',()=>{if(title)title.textContent=card.dataset.title||'';if(copy)copy.textContent=card.dataset.copy||'';if(tools)tools.textContent=card.dataset.tools||'';if(focus)focus.textContent=card.dataset.focus||'';modal.classList.add('open');close?.focus();}));
+close?.addEventListener('click',dismiss);modal.addEventListener('click',e=>{if(e.target===modal)dismiss();});addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))dismiss();});
+})();
