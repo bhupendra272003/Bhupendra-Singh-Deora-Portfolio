@@ -11,3 +11,17 @@
 @media(max-width:700px){.walk-person{animation:walkAcrossMobile 3.15s .15s cubic-bezier(.16,.72,.2,1) forwards!important}}
 @keyframes walkAcrossMobile{0%{transform:translate(-160%,15%) scale(.5)}30%{transform:translate(-100%,5%) scale(.7)}70%{transform:translate(-58%,0) scale(.92)}100%{transform:translate(-50%,0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.walk-person,.walk-person img,.walk-person:after{animation:none!important}}
+
+/* Proper animated walk silhouette: no static portrait substitution */
+.walk-person{width:min(36vw,330px)!important;height:78%!important;bottom:-3%!important;left:50%;display:flex;align-items:flex-end;justify-content:center;transform:translateX(-150%) scale(.65);animation:walkEntrance 3.6s .1s cubic-bezier(.15,.8,.22,1) forwards!important;filter:drop-shadow(0 0 30px #b00d1d66)!important}
+.walk-person img{display:none!important}.walk-figure{position:relative;width:190px;height:440px;max-height:80vh;transform-origin:bottom center;animation:figureBounce .48s .2s infinite alternate ease-in-out}
+.wf-head{position:absolute;top:0;left:68px;width:56px;height:70px;border-radius:48% 48% 45% 45%;background:#171719;box-shadow:inset -7px 0 #29292b}
+.wf-body{position:absolute;top:65px;left:47px;width:100px;height:180px;background:linear-gradient(90deg,#080809,#202023 45%,#111113);clip-path:polygon(20% 0,80% 0,100% 23%,85% 100%,15% 100%,0 23%);border-radius:35px}
+.wf-arm{position:absolute;top:78px;width:30px;height:190px;border-radius:25px;background:linear-gradient(90deg,#0a0a0b,#242426);transform-origin:top center}
+.wf-arm-left{left:50px;animation:armSwing .48s .1s infinite alternate ease-in-out}.wf-arm-right{left:116px;animation:armSwing .48s .1s infinite alternate-reverse ease-in-out}
+.wf-leg{position:absolute;top:230px;width:43px;height:205px;border-radius:24px;background:linear-gradient(90deg,#080809,#242426 70%,#0a0a0b);transform-origin:top center}
+.wf-leg-left{left:58px;animation:legSwing .48s .1s infinite alternate ease-in-out}.wf-leg-right{left:94px;animation:legSwing .48s .1s infinite alternate-reverse ease-in-out}
+@keyframes walkEntrance{0%{transform:translateX(-180%) translateY(15%) scale(.55)}35%{transform:translateX(-95%) translateY(4%) scale(.78)}72%{transform:translateX(-55%) translateY(0) scale(.98)}100%{transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes figureBounce{to{transform:translateY(-9px)}}@keyframes armSwing{from{transform:rotate(-32deg)}to{transform:rotate(35deg)}}@keyframes legSwing{from{transform:rotate(-27deg)}to{transform:rotate(28deg)}}
+@media(max-width:700px){.walk-person{width:80vw!important;height:65%!important}.walk-figure{transform:scale(.82);transform-origin:bottom center}}
+@media(prefers-reduced-motion:reduce){.walk-person,.walk-figure,.wf-arm,.wf-leg{animation:none!important}.walk-person{transform:translateX(-50%)!important}}
