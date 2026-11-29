@@ -24,3 +24,10 @@ html{scroll-padding-top:88px}header nav{align-items:center}header nav a{transiti
 .second-portrait img{display:block;width:100%;max-height:48vh;object-fit:cover;object-position:center 22%;}
 .second-portrait figcaption{font-size:9px;letter-spacing:.18em;color:var(--gold);padding:12px 6px 5px;text-align:center;}
 @media(max-width:700px){.figure.portrait-frame{height:43vh;width:68vw;max-width:330px;left:58%;}.second-portrait{width:min(300px,78vw);margin:2vh auto 0;}.second-portrait img{max-height:35vh;}}
+
+/* Scroll progress + final responsive polish */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#8b672e,#e8c77d,#fff0c3);z-index:30;box-shadow:0 0 12px #d7b36b66;transition:width .08s linear;pointer-events:none}
+.second-portrait{animation:portrait-rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes portrait-rise{from{opacity:0;transform:translateY(28px) rotate(1deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+@media(max-width:700px){.second-portrait{margin-top:2vh}.about .pin{gap:1rem}.bio{max-width:100%;font-size:.95rem;line-height:1.65}.scroll-progress{height:3px}}
+@media(max-width:420px){header nav a{font-size:7px;letter-spacing:.06em}.wordmark{font-size:clamp(3.4rem,16vw,5.5rem)}.chips span{padding:8px 12px}.obs-space{height:430px}.obs-planet{width:86px;height:86px}.obs-planet.p1{left:3%;top:18%}.obs-planet.p2{right:3%;top:18%}.obs-planet.p3{right:2%;bottom:10%}.obs-planet.p4{left:35%;bottom:2%}.obs-planet.p5{left:3%;bottom:20%}.obs-planet.p6{left:39%;top:4%}}
