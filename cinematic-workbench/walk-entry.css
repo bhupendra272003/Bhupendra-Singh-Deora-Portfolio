@@ -25,3 +25,13 @@
 @keyframes figureBounce{to{transform:translateY(-9px)}}@keyframes armSwing{from{transform:rotate(-32deg)}to{transform:rotate(35deg)}}@keyframes legSwing{from{transform:rotate(-27deg)}to{transform:rotate(28deg)}}
 @media(max-width:700px){.walk-person{width:80vw!important;height:65%!important}.walk-figure{transform:scale(.82);transform-origin:bottom center}}
 @media(prefers-reduced-motion:reduce){.walk-person,.walk-figure,.wf-arm,.wf-leg{animation:none!important}.walk-person{transform:translateX(-50%)!important}}
+
+/* Visibility and motion fix: stronger figure silhouette and longer intro hold */
+#walk-entry{opacity:1!important;visibility:visible!important;pointer-events:auto}
+.walk-person{z-index:5!important;overflow:visible!important;width:min(44vw,420px)!important;height:82%!important;bottom:0!important;left:50%!important}
+.walk-figure{display:block!important;position:relative!important;width:190px!important;height:440px!important;max-height:none!important;margin:0 auto!important;transform-origin:bottom center!important;filter:drop-shadow(0 0 10px #ffffff18)!important}
+.wf-head{background:radial-gradient(circle at 35% 25%,#49494c,#151517 65%)!important;width:62px!important;height:72px!important;left:64px!important}
+.wf-body{background:linear-gradient(90deg,#070708,#343438 50%,#0b0b0c)!important}
+.wf-arm,.wf-leg{background:linear-gradient(90deg,#070708,#343438 65%,#0b0b0c)!important}
+@keyframes figureBounce{0%{transform:translateY(0)}100%{transform:translateY(-12px)}}
+@media(max-width:700px){.walk-person{height:74%!important;width:82vw!important}.walk-figure{transform:scale(.9)!important;transform-origin:bottom center!important}}
