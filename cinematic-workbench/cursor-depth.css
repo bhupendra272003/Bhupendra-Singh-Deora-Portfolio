@@ -1,5 +1,0 @@
-/* Interactive pointer lighting — restrained film-like ambient depth */
-#cursor-light{position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:0;transition:opacity .35s;background:radial-gradient(520px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(255,70,70,.085),transparent 68%);mix-blend-mode:screen}
-html.cursor-depth-active #cursor-light{opacity:1}
-@media (hover:hover) and (pointer:fine){.hero,.data-universe,.project-worlds,.observatory,.royal-library,.grand-exit{--pointer-x-local:var(--pointer-x,50%);--pointer-y-local:var(--pointer-y,50%);background-image:radial-gradient(460px circle at var(--pointer-x-local) var(--pointer-y-local),rgba(255,255,255,.035),transparent 70%),var(--existing-background,none)}}
-@media (prefers-reduced-motion:reduce){#cursor-light{display:none}}

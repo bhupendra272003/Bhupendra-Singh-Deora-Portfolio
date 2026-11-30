@@ -1,0 +1,7 @@
+/* Slow camera drift and depth field, driven by scroll position */
+#camera-field{position:fixed;inset:-8%;pointer-events:none;z-index:9988;opacity:0;transition:opacity .5s;transform:translate3d(var(--cam-x,0px),var(--cam-y,0px),0) scale(var(--cam-scale,1));background:radial-gradient(ellipse at 50% 50%,transparent 48%,rgba(0,0,0,.32) 100%);will-change:transform}
+html.camera-motion-active #camera-field{opacity:.38}
+html.camera-motion-active main>section{--camera-progress:0}
+html.camera-motion-active main>section.camera-current::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.18;background:linear-gradient(110deg,rgba(255,255,255,.025),transparent 30%,rgba(0,0,0,.08));transform:translate3d(var(--section-drift,0px),0,0);transition:transform .8s ease}
+@media(max-width:700px){#camera-field{display:none}}
+@media(prefers-reduced-motion:reduce){#camera-field,main>section.camera-current::after{display:none}}
