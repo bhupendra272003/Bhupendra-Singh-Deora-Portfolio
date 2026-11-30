@@ -1,0 +1,11 @@
+/* Upgrade 11 — interactive project worlds */
+#work .projects article{position:relative;isolation:isolate;transform-style:preserve-3d;--world-x:50%;--world-y:50%;--world-rx:0deg;--world-ry:0deg;transition:transform .25s ease,border-color .3s;}
+#work .projects article.world-tilt{transform:perspective(1000px) rotateX(var(--world-rx)) rotateY(var(--world-ry)) translateZ(0);}
+#work .projects article:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:4;opacity:0;background:radial-gradient(circle at var(--world-x) var(--world-y),rgba(214,181,112,.22),transparent 42%);transition:opacity .25s;mix-blend-mode:screen}
+#work .projects article:hover:after{opacity:1}
+#work .projects article .art{transform:translateZ(20px);overflow:hidden;position:relative}
+#work .projects article .art:after{content:"";position:absolute;inset:-30%;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.08),transparent 65%);transform:translateX(-100%);animation:worldSweep 7s ease-in-out infinite}
+#work .projects article:nth-child(2) .art:after{animation-delay:1s}#work .projects article:nth-child(3) .art:after{animation-delay:2s}#work .projects article:nth-child(4) .art:after{animation-delay:3s}#work .projects article:nth-child(5) .art:after{animation-delay:4s}
+#work .projects article h3,#work .projects article p,#work .projects article>a,#work .projects article>.px-open{transform:translateZ(12px)}
+@keyframes worldSweep{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+@media(max-width:760px),(prefers-reduced-motion:reduce){#work .projects article.world-tilt{transform:none!important}#work .projects article .art:after{animation:none}}
