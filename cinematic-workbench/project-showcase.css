@@ -1,0 +1,15 @@
+/* immersive project showcase */
+.px-open{margin-top:16px;display:inline-flex;align-items:center;gap:10px;border:1px solid #b59a62;background:transparent;color:#d5c08a;padding:12px 16px;letter-spacing:.12em;font:11px 'DM Mono',monospace;cursor:pointer;transition:.3s}
+.px-open:hover{background:#b59a62;color:#09090b;transform:translateY(-2px)}
+.px-modal{position:fixed;inset:0;z-index:10000;background:#08090bf2;backdrop-filter:blur(18px);display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5vw;padding:7vw;opacity:0;visibility:hidden;transform:scale(.985);transition:.45s}
+.px-modal.active{opacity:1;visibility:visible;transform:scale(1)}
+.px-close{position:absolute;top:26px;right:30px;border:1px solid #777;background:transparent;color:white;padding:12px 16px;cursor:pointer;font:11px 'DM Mono',monospace}
+.px-art{height:min(64vh,520px);position:relative;overflow:hidden;border:1px solid #373532;background:radial-gradient(ellipse at 50% 60%,#463728,#111 70%);display:grid;place-items:center}
+.px-art:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 30%,#bba56a25 50%,transparent 70%);animation:px-shine 5s linear infinite}
+.px-art:after{content:"";position:absolute;width:70%;aspect-ratio:1;border:1px solid #c6a86b55;border-radius:50%;box-shadow:0 0 60px #c6a86b20;animation:px-orbit 18s linear infinite}
+.px-art-mark{font:800 clamp(40px,8vw,110px) Manrope,sans-serif;letter-spacing:-.08em;color:#e6d7b0;text-align:center;z-index:1}
+.px-art-label{position:absolute;left:24px;bottom:22px;font:10px 'DM Mono',monospace;letter-spacing:.18em;color:#c1aa75}
+.px-copy small{color:#c2a76a;font:11px 'DM Mono',monospace;letter-spacing:.2em}.px-copy h2{font-size:clamp(32px,5vw,68px);line-height:1.05;margin:20px 0}.px-copy p{line-height:1.8;color:#b7b5b2}.px-process{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}.px-process div{border-top:1px solid #6d6047;padding-top:12px}.px-process b{display:block;font:11px 'DM Mono',monospace;color:#d4bc84;margin-bottom:8px}.px-process span{font-size:12px;line-height:1.6;color:#aaa}
+@keyframes px-orbit{to{transform:rotate(360deg)}}@keyframes px-shine{to{transform:translateX(100%)}}
+@media(max-width:760px){.px-modal{grid-template-columns:1fr;gap:20px;padding:70px 22px 24px;overflow:auto}.px-art{height:30vh;min-height:220px}.px-process{grid-template-columns:1fr}.px-close{top:15px;right:15px}}
+@media(prefers-reduced-motion:reduce){.px-art:before,.px-art:after{animation:none}}

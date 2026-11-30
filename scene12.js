@@ -1,2 +1,0 @@
-// Scene 12: reveal and gentle parallax
-(()=>{const s=document.querySelector('#grand-exit');if(!s)return;s.classList.add('revealed');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;s.querySelector('.gx-sky').style.transform='translate('+x*10+'px,'+y*7+'px)';});s.addEventListener('pointerleave',()=>s.querySelector('.gx-sky').style.transform='');})();
