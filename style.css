@@ -68,3 +68,10 @@
  main .scene .pin .eyebrow{opacity:calc(.68 + var(--scene-p,0)*.32)}
 }
 @media(prefers-reduced-motion:reduce){main .scene .pin{transform:none!important}}
+
+
+/* Upgrade 23 — inter-scene cinematic light sweep */
+#scene-transition-flare{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent 12%,#c99a4a12 32%,#e8c77855 48%,#fff4d833 51%,#b77a3010 68%,transparent 85%);mix-blend-mode:screen;transform:translateX(-110%);}
+#scene-transition-flare.is-sweeping{animation:scene-flare .72s cubic-bezier(.22,.65,.25,1) both}
+@keyframes scene-flare{0%{opacity:0;transform:translateX(-110%)}18%{opacity:.8}70%{opacity:.55}100%{opacity:0;transform:translateX(110%)}}
+@media(prefers-reduced-motion:reduce){#scene-transition-flare{display:none}}
