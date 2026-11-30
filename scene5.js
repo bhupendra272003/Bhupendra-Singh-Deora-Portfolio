@@ -1,0 +1,6 @@
+// Scene 5: palace gate + book reveal, guarded for touch and reduced motion
+(()=>{const palace=document.querySelector('.palace'),trigger=document.querySelector('.palace-trigger'),book=document.querySelector('.book-object');if(!palace)return;
+if(trigger)trigger.addEventListener('click',()=>{palace.classList.toggle('opened');trigger.textContent=palace.classList.contains('opened')?'CLOSE THE GATES':'OPEN THE PALACE';});
+book?.addEventListener('click',()=>window.open('https://www.amazon.com/dp/B0HMNQSHG1','_blank','noopener,noreferrer'));
+const stage=palace.querySelector('.palace-stage');if(stage&&book&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;book.style.transform='rotateY('+(-24+x*16)+'deg) rotateX('+(5+y*-9)+'deg) translateY(-4px)';});stage.addEventListener('pointerleave',()=>book.style.transform='');}
+})();
