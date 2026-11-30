@@ -34,3 +34,15 @@ html{scroll-padding-top:88px}header nav{align-items:center}header nav a{transiti
 
 /* Upgrade 16 — cinematic scroll choreography */
 .scroll-progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#8e6734,#e4c47c);z-index:100;box-shadow:0 0 12px #d7b36b66}.scene.is-active .eyebrow{letter-spacing:.28em}.scene .pin{transform:translateZ(0);backface-visibility:hidden}.scene.is-active .pin{filter:drop-shadow(0 0 1px #d7b36b08)}@media(prefers-reduced-motion:no-preference){.hero-portrait{transition:object-position .8s ease,filter .8s ease}.hero.revealed .hero-portrait{filter:saturate(1.08) contrast(1.04)}}
+/* Upgrade 17 — cinematic camera depth and scene transitions */
+@media (min-width:701px) and (prefers-reduced-motion:no-preference){
+ main .scene .pin{perspective:1200px;transform:translate3d(calc(var(--scene-x,0)*8px),calc(var(--scene-y,0)*5px),0);transition:transform 850ms cubic-bezier(.2,.75,.25,1),filter 850ms ease;}
+ main .scene.is-active .pin{filter:drop-shadow(0 16px 60px #d7b36b0b)}
+ main .scene:not(.is-active) .pin{filter:blur(0)}
+ main .scene.is-active h2,main .scene.is-active .wordmark{transform:translate3d(calc(var(--scene-x,0)*-5px),calc(var(--scene-y,0)*-3px),0)}
+ .scene.is-active .obs-space,.scene.is-active .universe-stage{will-change:transform}
+}
+.scene{position:relative}
+.scene::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 45%,#d7b36b08,transparent 65%);transition:opacity 1s}
+.scene.is-active::before{opacity:1}
+@media(prefers-reduced-motion:reduce){.scene::before{display:none}}
