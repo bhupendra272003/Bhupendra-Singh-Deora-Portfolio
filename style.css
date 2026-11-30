@@ -58,3 +58,13 @@
  #finale-room.is-active .pin{transform:perspective(1000px) translateZ(0) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){main .scene::after{display:none!important}}
+
+
+/* Upgrade 22 — scroll-progress camera choreography */
+@media (min-width:701px) and (prefers-reduced-motion:no-preference){
+ main .scene .pin{transform:perspective(1400px) translate3d(calc(var(--scene-x,0)*12px),calc(var(--scene-y,0)*-10px + (var(--scene-p,0)*-18px)),0) rotateX(calc(var(--scene-y,0)*-1.2deg)) rotateY(calc(var(--scene-x,0)*1.4deg));}
+ main .scene::before{transform:scale(calc(1.08 + var(--scene-p,0)*.06)) translateY(calc((var(--scene-p,0) - .5)*-22px));}
+ main .scene .pin h2,main .scene .pin .wordmark{transition:letter-spacing 1.1s ease,text-shadow 1s ease;letter-spacing:calc(var(--scene-p,0)*.012em)}
+ main .scene .pin .eyebrow{opacity:calc(.68 + var(--scene-p,0)*.32)}
+}
+@media(prefers-reduced-motion:reduce){main .scene .pin{transform:none!important}}
