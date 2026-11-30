@@ -46,3 +46,15 @@ html{scroll-padding-top:88px}header nav{align-items:center}header nav a{transiti
 .scene::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 45%,#d7b36b08,transparent 65%);transition:opacity 1s}
 .scene.is-active::before{opacity:1}
 @media(prefers-reduced-motion:reduce){.scene::before{display:none}}
+
+/* Upgrade 18 — story-driven scene transitions & subtle depth parallax */
+@media (min-width:701px) and (prefers-reduced-motion:no-preference){
+ main .scene .pin{transition:transform 900ms cubic-bezier(.18,.7,.22,1),opacity 700ms ease;}
+ main .scene:not(.is-active) .pin{opacity:.82;}
+ main .scene.is-active .pin{opacity:1;}
+ main .scene .eyebrow,main .scene h2,main .scene .wordmark,main .scene .bio,main .scene .project-grid,main .scene .rail,main .scene .book,main .scene .contacts{transform:translate3d(0,calc(var(--scene-entry,0)*16px),0);}
+ main .scene.is-active .eyebrow,main .scene.is-active h2,main .scene.is-active .wordmark,main .scene.is-active .bio,main .scene.is-active .project-grid,main .scene.is-active .rail,main .scene.is-active .book,main .scene.is-active .contacts{transform:translate3d(0,0,0);}
+}
+.scene::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,#05050600,#05050620 48%,#05050600);transition:opacity .9s ease;z-index:0}
+.scene.is-active::after{opacity:.3}
+@media(prefers-reduced-motion:reduce){.scene::after{display:none}}
