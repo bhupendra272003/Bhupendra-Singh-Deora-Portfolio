@@ -39,3 +39,22 @@
 @keyframes panel-rise{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes finale-reveal{from{opacity:0;transform:translateY(35px) scale(.96);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.scene.is-active .pin,.project,.obs-planet,.cc-panel,.fr-content{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* Upgrade 21 — camera dolly, foreground depth and cinematic focus */
+@media (min-width:701px) and (prefers-reduced-motion:no-preference){
+ main .scene .pin{transform-style:preserve-3d;perspective:1400px;transition:opacity .9s ease,transform 1.2s cubic-bezier(.16,.8,.2,1)}
+ main .scene:not(.is-active) .pin{opacity:.78}
+ main .scene.is-active .pin{opacity:1}
+ main .scene .pin h2,main .scene .pin .wordmark{transform:translateZ(35px);text-shadow:0 8px 35px #0008}
+ main .scene .pin .bio,main .scene .pin .rail,main .scene .pin .project-grid,main .scene .pin .book,main .scene .pin .contacts{transform:translateZ(16px)}
+ main .scene::before{will-change:transform;background-size:cover}
+ main .scene.is-active::after{opacity:.18}
+ main .scene::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,transparent 5%,#00000018 55%,transparent 95%);opacity:0;transition:opacity 1.2s ease}
+ main .scene.is-active .figure,main .scene.is-active .second-portrait{filter:drop-shadow(0 30px 60px #0009)}
+ #projects.is-active .project{transform:translateZ(28px);transition:transform .7s cubic-bezier(.16,.8,.2,1),border-color .4s,box-shadow .4s}
+ #projects .project:hover{transform:translateZ(50px) translateY(-9px) rotateY(-2deg)}
+ #observatory .obs-space{transform-style:preserve-3d}
+ #observatory.is-active .obs-planet{box-shadow:0 0 30px #d7b36b24,0 15px 45px #0009}
+ #finale-room.is-active .pin{transform:perspective(1000px) translateZ(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){main .scene::after{display:none!important}}
