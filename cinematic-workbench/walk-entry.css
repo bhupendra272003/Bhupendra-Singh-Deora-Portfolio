@@ -1,54 +1,17 @@
-/* Cinematic opening inspired by supplied reference; user's own photo asset */
-#walk-entry{position:fixed;inset:0;z-index:100;background:#050505;color:#f5f2ee;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:opacity .85s ease,visibility .85s;isolation:isolate}#walk-entry.dismiss{opacity:0;visibility:hidden;pointer-events:none}.walk-entry-noise{position:absolute;inset:0;opacity:.13;background:radial-gradient(ellipse at 50% 65%,#510909,transparent 55%),linear-gradient(110deg,#080808,#151010 50%,#050505)}.walk-word{position:absolute;left:4vw;top:32%;font:900 clamp(70px,15vw,220px)/.8 Manrope,sans-serif;letter-spacing:-.11em;color:#c10d18;white-space:nowrap;transform:translateX(-120%);animation:wordArrive 1.4s .15s cubic-bezier(.2,.8,.2,1) forwards}.walk-sub{position:absolute;right:8vw;top:18%;font:12px 'DM Mono',monospace;letter-spacing:.4em;color:#eee;opacity:0;animation:subReveal .8s 1s forwards}.walk-person{position:absolute;height:78%;width:min(44vw,490px);bottom:-4%;left:50%;transform:translateX(-50%);animation:personWalk 2.4s .1s cubic-bezier(.3,.7,.3,1) forwards;filter:drop-shadow(0 0 45px #9c10162c)}.walk-person img{height:100%;width:100%;object-fit:contain;object-position:center bottom;animation:stepBob .45s .1s 5 alternate ease-in-out;mix-blend-mode:screen}.walk-caption{position:absolute;bottom:9%;left:7%;font:11px 'DM Mono',monospace;letter-spacing:.25em;color:#bcbcbc;opacity:0;animation:subReveal .8s 1.4s forwards}.walk-caption span{color:#d20d19}.walk-skip{position:absolute;bottom:8%;right:7%;font:10px 'DM Mono',monospace;letter-spacing:.18em;color:#777;opacity:0;animation:subReveal .8s 1.6s forwards}@keyframes wordArrive{to{transform:translateX(0)}}@keyframes personWalk{0%{transform:translate(-150%,15%) scale(.72)}35%{transform:translate(-75%,0) scale(.88)}75%{transform:translate(-45%,0) scale(1)}100%{transform:translate(-50%,0) scale(1)}}@keyframes stepBob{to{transform:translateY(-8px) rotate(1deg)}}@keyframes subReveal{to{opacity:1}}@media(max-width:700px){.walk-word{top:40%;left:0;font-size:20vw}.walk-person{width:78vw;height:68%;bottom:0}.walk-sub{right:5vw;top:15%;font-size:9px}.walk-caption{left:5%;bottom:13%;font-size:9px}.walk-skip{right:5%;bottom:5%;font-size:8px}}@media(prefers-reduced-motion:reduce){#walk-entry *{animation:none!important}.walk-word{transform:none}.walk-person{transform:translateX(-50%)}}
-
-/* WALK SEQUENCE refinement: movement across depth, stride illusion and landing */
-.walk-person{transform-origin:50% 90%;animation:walkAcross 3.15s .15s cubic-bezier(.16,.72,.2,1) forwards!important}
-.walk-person:after{content:'';position:absolute;bottom:1%;left:20%;right:20%;height:16px;border-radius:50%;background:#c20e1c44;filter:blur(18px);animation:walkShadow 3.15s .15s ease forwards}
-.walk-person img{transform-origin:50% 90%;animation:bodyStride .38s .15s 7 alternate ease-in-out!important}
-@keyframes walkAcross{0%{transform:translate(-170%,18%) scale(.55);filter:blur(3px)}18%{transform:translate(-125%,9%) scale(.68);filter:blur(1px)}40%{transform:translate(-80%,4%) scale(.83);filter:blur(0)}65%{transform:translate(-60%,0) scale(.94)}85%{transform:translate(-52%,0) scale(1.02)}100%{transform:translate(-50%,0) scale(1)}}
-@keyframes bodyStride{0%{transform:translateY(3px) rotate(-1.7deg)}100%{transform:translateY(-7px) rotate(1.7deg)}}
-@keyframes walkShadow{0%{opacity:.1;transform:scale(.4)}75%{opacity:.65;transform:scale(.9)}100%{opacity:.45;transform:scale(1)}}
-@media(max-width:700px){.walk-person{animation:walkAcrossMobile 3.15s .15s cubic-bezier(.16,.72,.2,1) forwards!important}}
-@keyframes walkAcrossMobile{0%{transform:translate(-160%,15%) scale(.5)}30%{transform:translate(-100%,5%) scale(.7)}70%{transform:translate(-58%,0) scale(.92)}100%{transform:translate(-50%,0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.walk-person,.walk-person img,.walk-person:after{animation:none!important}}
-
-/* Proper animated walk silhouette: no static portrait substitution */
-.walk-person{width:min(36vw,330px)!important;height:78%!important;bottom:-3%!important;left:50%;display:flex;align-items:flex-end;justify-content:center;transform:translateX(-150%) scale(.65);animation:walkEntrance 3.6s .1s cubic-bezier(.15,.8,.22,1) forwards!important;filter:drop-shadow(0 0 30px #b00d1d66)!important}
-.walk-person img{display:none!important}.walk-figure{position:relative;width:190px;height:440px;max-height:80vh;transform-origin:bottom center;animation:figureBounce .48s .2s infinite alternate ease-in-out}
-.wf-head{position:absolute;top:0;left:68px;width:56px;height:70px;border-radius:48% 48% 45% 45%;background:#171719;box-shadow:inset -7px 0 #29292b}
-.wf-body{position:absolute;top:65px;left:47px;width:100px;height:180px;background:linear-gradient(90deg,#080809,#202023 45%,#111113);clip-path:polygon(20% 0,80% 0,100% 23%,85% 100%,15% 100%,0 23%);border-radius:35px}
-.wf-arm{position:absolute;top:78px;width:30px;height:190px;border-radius:25px;background:linear-gradient(90deg,#0a0a0b,#242426);transform-origin:top center}
-.wf-arm-left{left:50px;animation:armSwing .48s .1s infinite alternate ease-in-out}.wf-arm-right{left:116px;animation:armSwing .48s .1s infinite alternate-reverse ease-in-out}
-.wf-leg{position:absolute;top:230px;width:43px;height:205px;border-radius:24px;background:linear-gradient(90deg,#080809,#242426 70%,#0a0a0b);transform-origin:top center}
-.wf-leg-left{left:58px;animation:legSwing .48s .1s infinite alternate ease-in-out}.wf-leg-right{left:94px;animation:legSwing .48s .1s infinite alternate-reverse ease-in-out}
-@keyframes walkEntrance{0%{transform:translateX(-180%) translateY(15%) scale(.55)}35%{transform:translateX(-95%) translateY(4%) scale(.78)}72%{transform:translateX(-55%) translateY(0) scale(.98)}100%{transform:translateX(-50%) translateY(0) scale(1)}}
-@keyframes figureBounce{to{transform:translateY(-9px)}}@keyframes armSwing{from{transform:rotate(-32deg)}to{transform:rotate(35deg)}}@keyframes legSwing{from{transform:rotate(-27deg)}to{transform:rotate(28deg)}}
-@media(max-width:700px){.walk-person{width:80vw!important;height:65%!important}.walk-figure{transform:scale(.82);transform-origin:bottom center}}
-@media(prefers-reduced-motion:reduce){.walk-person,.walk-figure,.wf-arm,.wf-leg{animation:none!important}.walk-person{transform:translateX(-50%)!important}}
-
-/* Visibility and motion fix: stronger figure silhouette and longer intro hold */
-#walk-entry{opacity:1!important;visibility:visible!important;pointer-events:auto}
-.walk-person{z-index:5!important;overflow:visible!important;width:min(44vw,420px)!important;height:82%!important;bottom:0!important;left:50%!important}
-.walk-figure{display:block!important;position:relative!important;width:190px!important;height:440px!important;max-height:none!important;margin:0 auto!important;transform-origin:bottom center!important;filter:drop-shadow(0 0 10px #ffffff18)!important}
-.wf-head{background:radial-gradient(circle at 35% 25%,#49494c,#151517 65%)!important;width:62px!important;height:72px!important;left:64px!important}
-.wf-body{background:linear-gradient(90deg,#070708,#343438 50%,#0b0b0c)!important}
-.wf-arm,.wf-leg{background:linear-gradient(90deg,#070708,#343438 65%,#0b0b0c)!important}
-@keyframes figureBounce{0%{transform:translateY(0)}100%{transform:translateY(-12px)}}
-@media(max-width:700px){.walk-person{height:74%!important;width:82vw!important}.walk-figure{transform:scale(.9)!important;transform-origin:bottom center!important}}
-
-/* Real-photo intro: replace the CSS mannequin with the existing portrait asset */
-.walk-person{width:min(48vw,540px)!important;height:90%!important;left:50%!important;bottom:-1%!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;overflow:visible!important;animation:walkEntrance 3.6s .1s cubic-bezier(.15,.8,.22,1) forwards!important}
-.walk-person .walk-real-person{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;mix-blend-mode:normal!important;filter:drop-shadow(0 16px 32px #000a) drop-shadow(0 0 28px #b20c2055)!important;transform-origin:bottom center!important;animation:realPersonStride .5s .1s 6 alternate ease-in-out!important}
-.walk-person .walk-figure,.walk-person .wf-head,.walk-person .wf-body,.walk-person .wf-arm,.walk-person .wf-leg{display:none!important}
-@keyframes realPersonStride{from{transform:translateY(2px) rotate(-.8deg)}to{transform:translateY(-8px) rotate(.8deg)}}
-@media(max-width:700px){.walk-person{height:78%!important;width:85vw!important}.walk-person .walk-real-person{max-width:100%;max-height:100%}}
-
-
-/* Final intro motion tuning: slower, cleaner, less exaggerated */
-.walk-person .walk-real-person{animation:portfolioEntryMotion 2.2s ease-in-out 3!important;filter:drop-shadow(0 20px 36px #000b) drop-shadow(0 0 20px #b20c2033)!important}
-@keyframes portfolioEntryMotion{0%{transform:translateY(0) rotate(0) scale(1)}20%{transform:translateY(-2px) rotate(-.45deg) scale(1.003)}40%{transform:translateY(0) rotate(.35deg)}60%{transform:translateY(-3px) rotate(.55deg) scale(1.005)}80%{transform:translateY(0) rotate(-.2deg)}100%{transform:translateY(0) rotate(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.walk-person .walk-real-person{animation:none!important}}
-
-/* GIF walk-cycle integration */
-.walk-person .walk-real-person{animation:gifArrival 3.6s .1s cubic-bezier(.15,.8,.22,1) forwards!important;object-fit:contain!important;}
-@keyframes gifArrival{0%{transform:translateX(-140%) scale(.68);opacity:.2}45%{transform:translateX(-35%) scale(.9);opacity:1}100%{transform:translateX(0) scale(1);opacity:1}}
+/* Clean, single-source cinematic intro. GIF remains the actual walk-cycle; no fake CSS mannequin. */
+#walk-entry{position:fixed;inset:0;z-index:100;background:#050506;color:#f5f2ee;overflow:hidden;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;isolation:isolate;transition:opacity .9s ease,visibility .9s ease}
+#walk-entry.dismiss{opacity:0;visibility:hidden;pointer-events:none}
+.walk-entry-noise{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 72%,#4a0710 0,transparent 48%),linear-gradient(110deg,#050506,#141011 54%,#070708);opacity:1}
+.walk-entry-noise:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff1 4px);opacity:.07}
+.walk-word{position:absolute;left:5vw;top:38%;font:800 clamp(4rem,15vw,14rem)/.78 Manrope,sans-serif;letter-spacing:-.105em;color:#c31222;white-space:nowrap;transform:translateX(-115%);animation:walkTitleIn 1.25s .2s cubic-bezier(.2,.8,.2,1) forwards}
+.walk-sub{position:absolute;right:8vw;top:18%;font:11px 'DM Mono',monospace;letter-spacing:.34em;color:#eee;opacity:0;animation:walkFade .7s 1.1s forwards}
+.walk-person{position:absolute;height:min(82vh,800px);width:min(42vw,460px);bottom:0;left:50%;display:flex;align-items:flex-end;justify-content:center;transform:translateX(-150%);animation:walkArrival 3.3s .15s cubic-bezier(.15,.75,.2,1) forwards;filter:drop-shadow(0 16px 40px #000b) drop-shadow(0 0 28px #a10d2044)}
+.walk-person .walk-real-person{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;mix-blend-mode:normal;animation:none!important}
+.walk-caption{position:absolute;bottom:9%;left:7%;font:10px 'DM Mono',monospace;letter-spacing:.23em;color:#aaa;opacity:0;animation:walkFade .8s 1.4s forwards}
+.walk-caption span{color:#c31222}
+.walk-skip{position:absolute;bottom:8%;right:7%;font:10px 'DM Mono',monospace;letter-spacing:.18em;color:#777;opacity:0;animation:walkFade .8s 1.6s forwards}
+@keyframes walkTitleIn{to{transform:translateX(0)}}
+@keyframes walkFade{to{opacity:1}}
+@keyframes walkArrival{0%{transform:translateX(-155%) scale(.65);opacity:.2}40%{transform:translateX(-65%) scale(.84);opacity:1}78%{transform:translateX(-52%) scale(1)}100%{transform:translateX(-50%) scale(1)}}
+@media(max-width:700px){.walk-word{top:42%;left:2vw;font-size:20vw}.walk-person{height:72vh;width:88vw}.walk-sub{top:14%;right:5vw;font-size:9px}.walk-caption{bottom:12%;left:5%;font-size:9px}.walk-skip{right:5%;bottom:5%;font-size:8px}}
+@media(prefers-reduced-motion:reduce){#walk-entry *{animation:none!important}.walk-word{transform:none}.walk-person{transform:translateX(-50%)}}
