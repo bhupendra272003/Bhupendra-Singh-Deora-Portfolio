@@ -108,3 +108,11 @@ header nav a:hover::after,header nav a[aria-current="location"]::after{right:0}
 }
 .skip-link{position:fixed;z-index:1000;top:1rem;left:1rem;transform:translateY(-180%);padding:.8rem 1rem;background:#d7b36b;color:#090709;font-weight:700}
 .skip-link:focus{transform:translateY(0)}
+
+/* Upgrade 24 — polished case-study action and dialog states */
+.modal-repo-link{display:inline-flex;align-items:center;margin-top:1.25rem;padding:.8rem 0;border-bottom:1px solid #d7b36b55;color:var(--polish-gold);font-size:.72rem;letter-spacing:.14em;text-decoration:none;transition:color .25s,border-color .25s}
+.modal-repo-link:hover{color:#fff;border-color:#fff}
+.modal[aria-hidden="true"]{visibility:hidden}
+.modal.open[aria-hidden="false"]{visibility:visible}
+.modal .box{max-height:min(84vh,720px);overflow:auto}
+.vault-modal .vault-detail{max-height:min(84vh,720px);overflow:auto}
