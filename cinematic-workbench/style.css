@@ -31,3 +31,42 @@ html{scroll-padding-top:88px}header nav{align-items:center}header nav a{transiti
 @keyframes portrait-rise{from{opacity:0;transform:translateY(28px) rotate(1deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
 @media(max-width:700px){.second-portrait{margin-top:2vh}.about .pin{gap:1rem}.bio{max-width:100%;font-size:.95rem;line-height:1.65}.scroll-progress{height:3px}}
 @media(max-width:420px){header nav a{font-size:7px;letter-spacing:.06em}.wordmark{font-size:clamp(3.4rem,16vw,5.5rem)}.chips span{padding:8px 12px}.obs-space{height:430px}.obs-planet{width:86px;height:86px}.obs-planet.p1{left:3%;top:18%}.obs-planet.p2{right:3%;top:18%}.obs-planet.p3{right:2%;bottom:10%}.obs-planet.p4{left:35%;bottom:2%}.obs-planet.p5{left:3%;bottom:20%}.obs-planet.p6{left:39%;top:4%}}
+
+
+/* Real Mewar palace photography: uploaded assets_src/fort-1.webp through fort-6.webp.
+   Keep the opening hero and its portrait untouched. */
+.scene:not(.hero){position:relative;background-color:#11100e;}
+.scene:not(.hero)::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-position:center;background-size:cover;background-repeat:no-repeat;
+  opacity:.82;filter:saturate(.88) contrast(1.04);
+}
+.scene:not(.hero)::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(5,7,9,.74),rgba(7,8,10,.28) 58%,rgba(5,7,9,.58)),
+             linear-gradient(0deg,rgba(5,7,9,.72),transparent 38%,rgba(5,7,9,.22));
+}
+.scene:not(.hero) .pin{position:sticky;z-index:1;}
+.about::before{background-image:url("assets_src/fort-2.webp");background-position:center 48%;}
+.timeline::before{background-image:url("assets_src/fort-4.webp");background-position:center 52%;}
+.projects::before{background-image:url("assets_src/fort-3.webp");background-position:center 55%;}
+.library::before{background-image:url("assets_src/fort-6.webp");background-position:center 58%;}
+.finale::before{background-image:url("assets_src/fort-1.webp");background-position:center 58%;}
+.universe::before{background-image:url("assets_src/fort-4.webp");background-position:center 45%;}
+.time-machine::before{background-image:url("assets_src/fort-5.webp");background-position:center 55%;}
+.vault::before{background-image:url("assets_src/fort-3.webp");background-position:center 48%;}
+.palace::before{background-image:url("assets_src/fort-6.webp");background-position:center 42%;}
+.horizon::before{background-image:url("assets_src/fort-1.webp");background-position:center 70%;}
+.observatory::before{background-image:url("assets_src/fort-4.webp");background-position:center 50%;}
+.command-center::before{background-image:url("assets_src/fort-2.webp");background-position:center 50%;}
+.data-tunnel::before{background-image:url("assets_src/fort-4.webp");background-position:center 50%;}
+.finale-room::before{background-image:url("assets_src/fort-1.webp");background-position:center 62%;}
+@media(max-width:700px){
+  .scene:not(.hero)::before{opacity:.68;background-position:center;}
+  .about::before,.command-center::before{background-position:42% center;}
+  .timeline::before,.universe::before,.observatory::before,.data-tunnel::before{background-position:38% center;}
+  .projects::before,.vault::before{background-position:55% center;}
+  .library::before,.palace::before{background-position:50% center;}
+  .finale::before,.horizon::before,.finale-room::before{background-position:62% center;}
+  .scene:not(.hero)::after{background:linear-gradient(180deg,rgba(5,7,9,.52),rgba(5,7,9,.22) 42%,rgba(5,7,9,.78));}
+}
