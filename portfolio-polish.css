@@ -91,3 +91,20 @@ header nav a:hover::after,header nav a[aria-current="location"]::after{right:0}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Upgrade 24 — cross-browser typed camera variables and layout safety */
+@media(min-width:701px) and (prefers-reduced-motion:no-preference){
+ main .scene .pin{transform:perspective(1400px) translate3d(var(--scene-x,0px),calc(var(--scene-y,0px) + var(--camera-y,0px)),0) rotateX(calc(var(--scene-pointer-rx,0deg) + var(--camera-rx,0deg))) rotateY(calc(var(--scene-pointer-ry,0deg) + var(--camera-ry,0deg)));}
+ main .scene::before{transform:scale(var(--scene-bg-scale,1.08)) translateY(var(--scene-bg-y,0px));}
+}
+.portrait-frame{position:relative;overflow:hidden}
+.hero-portrait,.second-portrait img{display:block;max-width:100%;height:auto}
+.scene{scroll-margin-top:1rem}
+@media(max-width:700px){
+ .hero .wordmark{font-size:clamp(2.5rem,13vw,5rem);overflow-wrap:anywhere}
+ .portrait-frame{max-width:min(78vw,340px);margin-inline:auto}
+ .project{min-width:0}
+ .scene .pin{max-width:100%;}
+}
+.skip-link{position:fixed;z-index:1000;top:1rem;left:1rem;transform:translateY(-180%);padding:.8rem 1rem;background:#d7b36b;color:#090709;font-weight:700}
+.skip-link:focus{transform:translateY(0)}
