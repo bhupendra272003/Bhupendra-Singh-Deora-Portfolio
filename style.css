@@ -28,3 +28,16 @@
 .chapter .kicker, .chapter .chapter-stamp, .chapter .timeline time {
   text-shadow: 0 2px 18px rgba(0,0,0,.62);
 }
+
+/* Hero portrait framing: show the top of the head/hair without changing the photo. */
+.hero-photo img {
+  object-position: center 12%;
+  transform: scale(1);
+}
+@keyframes hero-reveal {
+  from { opacity: .25; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (max-width: 900px) {
+  .hero-photo img { object-position: center 8%; }
+}
