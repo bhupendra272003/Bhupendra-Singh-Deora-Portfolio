@@ -1,14 +1,20 @@
 (() => {
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const progress=$('.progress');
+document.documentElement.classList.add('reveal-ready');
+const revealTargets=$('.hero-main,.hero-side,.section-top,.project-card,.terminal-layout>*,.stack-card,.journey-item,.about-layout>*,.contact-section>* , .case-study,.project-method>*');
+revealTargets.forEach(el=>el.classList.add('reveal'));
+if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});revealTargets.forEach(el=>revealObserver.observe(el))}else{revealTargets.forEach(el=>el.classList.add('is-visible'))}
 const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress?.style.setProperty('--scroll',max>0?scrollY/max:0)};
 addEventListener('scroll',updateProgress,{passive:true});updateProgress();
 $('#year')?.replaceChildren(String(new Date().getFullYear()));
 const menu=$('#menuToggle'),nav=$('#nav');
 menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');if(menu)menu.textContent='☰'}));
-const theme=$('#themeToggle');theme?.addEventListener('click',()=>{document.body.classList.toggle('dark');theme.textContent=document.body.classList.contains('dark')?'☀':'◐';try{localStorage.setItem('portfolio-theme',document.body.classList.contains('dark')?'dark':'light')}catch{}});
-try{if(localStorage.getItem('portfolio-theme')==='dark'){document.body.classList.add('dark');if(theme)theme.textContent='☀'}}catch{}
+const theme=$('#themeToggle');
+function setTheme(mode){document.body.classList.toggle('light',mode==='light');if(theme){theme.textContent=mode==='light'?'☾':'☀';theme.setAttribute('aria-label',mode==='light'?'Switch to dark theme':'Switch to light theme')}try{localStorage.setItem('portfolio-theme',mode)}catch{}}
+theme?.addEventListener('click',()=>setTheme(document.body.classList.contains('light')?'dark':'light'));
+try{setTheme(localStorage.getItem('portfolio-theme')==='light'?'light':'dark')}catch{setTheme('dark')}
 const cards=$$('.project-card'),filters=$$('.filter');
 filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.toggle('active',b===btn));const filter=btn.dataset.filter;cards.forEach(card=>card.classList.toggle('is-hidden',filter!=='all'&&card.dataset.category!==filter))}));
 const projects={
