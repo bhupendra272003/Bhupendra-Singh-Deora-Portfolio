@@ -59,6 +59,28 @@
     }
   });
 
+  // Lightweight scroll-linked motion inspired by the reference video (no heavy frame downloads).
+  let scrollTicking = false;
+  const updateScrollProgress = () => {
+    const root = document.documentElement;
+    const max = root.scrollHeight - window.innerHeight;
+    root.style.setProperty('--scroll-progress', max > 0 ? String(window.scrollY / max) : '0');
+    const art = document.querySelector('[data-parallax]');
+    if (art && window.matchMedia('(min-width: 721px) and (prefers-reduced-motion: no-preference)').matches) {
+      const bounds = art.getBoundingClientRect();
+      const progress = Math.max(-1, Math.min(1, (window.innerHeight * .5 - (bounds.top + bounds.height * .5)) / window.innerHeight));
+      art.style.setProperty('--art-shift', (progress * 16).toFixed(1) + 'px');
+    }
+    scrollTicking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateScrollProgress);
+    }
+  }, { passive: true });
+  updateScrollProgress();
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
