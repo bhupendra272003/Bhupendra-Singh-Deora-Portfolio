@@ -98,6 +98,23 @@
     });
   }
 
+  // Reveal gallery cards as they enter view; content stays visible without observer support.
+  const galleryCards = document.querySelectorAll('.gallery-card');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const galleryObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          galleryObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    galleryCards.forEach(card => {
+      card.classList.add('gallery-reveal');
+      galleryObserver.observe(card);
+    });
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
