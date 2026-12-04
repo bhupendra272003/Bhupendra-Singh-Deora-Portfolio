@@ -403,6 +403,262 @@
     });
   }
 
+
+  // SQL Playground: a deliberately scoped, in-browser SQL practice engine.
+  const sqlLab = document.querySelector('#sql-playground');
+  if (sqlLab) {
+    const sqlData = {
+      customers: [
+        {customer_id:1,name:'Aarav Mehta',city:'Udaipur',segment:'Retail'},
+        {customer_id:2,name:'Diya Sharma',city:'Jaipur',segment:'Corporate'},
+        {customer_id:3,name:'Kabir Singh',city:'Jodhpur',segment:'Retail'},
+        {customer_id:4,name:'Meera Joshi',city:'Udaipur',segment:'Small Business'},
+        {customer_id:5,name:'Ishaan Khan',city:'Kota',segment:'Corporate'},
+        {customer_id:6,name:'Anaya Patel',city:'Jaipur',segment:'Retail'},
+        {customer_id:7,name:'Reyansh Jain',city:'Ajmer',segment:'Small Business'},
+        {customer_id:8,name:'Saanvi Rao',city:'Udaipur',segment:'Corporate'}
+      ],
+      orders: [
+        {order_id:1001,customer_id:1,order_date:'2026-01-05',amount:4200,status:'Delivered'},
+        {order_id:1002,customer_id:2,order_date:'2026-01-08',amount:8900,status:'Delivered'},
+        {order_id:1003,customer_id:3,order_date:'2026-01-12',amount:2600,status:'Pending'},
+        {order_id:1004,customer_id:1,order_date:'2026-02-02',amount:6100,status:'Delivered'},
+        {order_id:1005,customer_id:4,order_date:'2026-02-09',amount:3400,status:'Cancelled'},
+        {order_id:1006,customer_id:5,order_date:'2026-02-14',amount:12500,status:'Delivered'},
+        {order_id:1007,customer_id:6,order_date:'2026-02-20',amount:5400,status:'Pending'},
+        {order_id:1008,customer_id:7,order_date:'2026-03-03',amount:7200,status:'Delivered'},
+        {order_id:1009,customer_id:8,order_date:'2026-03-11',amount:9800,status:'Delivered'},
+        {order_id:1010,customer_id:2,order_date:'2026-03-18',amount:3100,status:'Pending'},
+        {order_id:1011,customer_id:4,order_date:'2026-03-22',amount:4600,status:'Delivered'},
+        {order_id:1012,customer_id:5,order_date:'2026-03-27',amount:2800,status:'Cancelled'}
+      ],
+      products: [
+        {product_id:1,product_name:'Laptop Stand',category:'Accessories'},
+        {product_id:2,product_name:'Wireless Mouse',category:'Accessories'},
+        {product_id:3,product_name:'Office Chair',category:'Furniture'},
+        {product_id:4,product_name:'Monitor',category:'Electronics'},
+        {product_id:5,product_name:'Desk Lamp',category:'Furniture'}
+      ]
+    };
+    const sqlEditor = sqlLab.querySelector('#sql-query');
+    const sqlHead = sqlLab.querySelector('#sql-result-head');
+    const sqlBody = sqlLab.querySelector('#sql-result-body');
+    const sqlStatus = sqlLab.querySelector('#sql-result-status');
+    const sqlCount = sqlLab.querySelector('#sql-result-count');
+    const sqlMessage = sqlLab.querySelector('#sql-result-message');
+    const sqlExamples = {
+      all: 'SELECT customer_id, name, city, segment\nFROM customers\nLIMIT 8;',
+      where: "SELECT order_id, amount, status\nFROM orders\nWHERE status = 'Delivered' AND amount > 5000\nORDER BY amount DESC;",
+      group: 'SELECT city, COUNT(*) AS customers\nFROM customers\nGROUP BY city\nORDER BY customers DESC;',
+      join: 'SELECT c.name, c.city, o.order_id, o.amount, o.status\nFROM customers c\nINNER JOIN orders o ON c.customer_id = o.customer_id\nORDER BY o.amount DESC\nLIMIT 8;',
+      order: 'SELECT order_id, order_date, amount\nFROM orders\nORDER BY amount DESC\nLIMIT 5;'
+    };
+    const splitSqlList = source => {
+      const parts = []; let current = '', depth = 0, quote = '';
+      for (let i=0;i<source.length;i+=1) {
+        const ch=source[i];
+        if (quote) { current+=ch; if(ch===quote && source[i+1]===quote){current+=source[++i];} else if(ch===quote) quote=''; }
+        else if(ch==="'" || ch==='"'){quote=ch;current+=ch;}
+        else if(ch==='('){depth+=1;current+=ch;}
+        else if(ch===')'){depth-=1;current+=ch;}
+        else if(ch===',' && depth===0){parts.push(current.trim());current='';}
+        else current+=ch;
+      }
+      if(current.trim())parts.push(current.trim());
+      return parts;
+    };
+    const sqlLiteral = raw => {
+      const value=raw.trim();
+      if((value.startsWith("'")&&value.endsWith("'"))||(value.startsWith('"')&&value.endsWith('"'))) return value.slice(1,-1).replace(/''/g,"'");
+      if(/^null$/i.test(value)) return null;
+      if(/^-?\d+(?:\.\d+)?$/.test(value)) return Number(value);
+      return {field:value.replace(/\s+/g,'')};
+    };
+    const sqlField = (row, raw) => {
+      const key=raw.trim().replace(/\`/g,'').replace(/^\[|\]$/g,'');
+      if(key==='*') return row;
+      if(Object.prototype.hasOwnProperty.call(row,key)) return row[key];
+      const short=key.split('.').pop();
+      if(Object.prototype.hasOwnProperty.call(row,short)) return row[short];
+      throw new Error('Unknown column "'+key+'". Check the table schema and column spelling.');
+    };
+    const sqlCompare = (a,b) => {
+      if(a==null && b==null)return 0;
+      if(a==null)return -1;if(b==null)return 1;
+      const na=Number(a),nb=Number(b);
+      if(String(a).trim()!==''&&String(b).trim()!==''&&Number.isFinite(na)&&Number.isFinite(nb))return na-nb;
+      return String(a).localeCompare(String(b),undefined,{sensitivity:'base'});
+    };
+    const sqlCondition = (row, condition) => {
+      const match=condition.trim().match(/^([\w.\[\]`]+)\s*(>=|<=|<>|!=|=|>|<|LIKE)\s*(.+)$/i);
+      if(!match)throw new Error('Could not read WHERE condition: '+condition);
+      const left=sqlField(row,match[1]), op=match[2].toUpperCase(), parsed=sqlLiteral(match[3]);
+      const right=parsed&&typeof parsed==='object'&&'field'in parsed?sqlField(row,parsed.field):parsed;
+      const cmp=sqlCompare(left,right);
+      if(op==='=')return cmp===0;if(op==='!='||op==='<>')return cmp!==0;
+      if(op==='>')return cmp>0;if(op==='<')return cmp<0;if(op==='>=')return cmp>=0;if(op==='<=')return cmp<=0;
+      if(op==='LIKE'){const pattern=String(right).replace(/[.*+?^${}()|[\]\\]/g,'\\  const year = document.getElementById('year');').replace(/%/g,'.*').replace(/_/g,'.');return new RegExp('^'+pattern+'
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Keep project filters keyboard-friendly and announce result count.
+  const filterGroup = document.querySelector('.filters');
+  if (filterGroup) {
+    filterGroup.addEventListener('keydown', event => {
+      if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+      const buttons = [...filters];
+      const current = buttons.indexOf(document.activeElement);
+      if (current < 0) return;
+      event.preventDefault();
+      buttons[(current + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length].focus();
+    });
+  }
+})();,'i').test(String(left??''));}
+      return false;
+    };
+    const sqlWhere = (row, clause) => {
+      const orGroups=clause.split(/\s+OR\s+/i);
+      return orGroups.some(group=>group.split(/\s+AND\s+/i).every(condition=>sqlCondition(row,condition)));
+    };
+    const sqlResolveTable = (name, alias) => {
+      const table=name.toLowerCase();
+      if(!sqlData[table])throw new Error('Unknown table "'+name+'". Available tables: customers, orders, products.');
+      return {table,alias:alias||table};
+    };
+    const sqlBuildContext = (table, alias, record) => {
+      const context={};
+      Object.entries(record).forEach(([key,value])=>{context[alias+'.'+key]=value;if(!(key in context))context[key]=value;});
+      return context;
+    };
+    const sqlSelect = (source) => {
+      const query=source.replace(/--[^\n]*/g,'').trim().replace(/;\s*$/,'');
+      const head=query.match(/^SELECT\s+(DISTINCT\s+)?([\s\S]+?)\s+FROM\s+([\s\S]+)$/i);
+      if(!head)throw new Error('Start with SELECT ... FROM ... and use a supported query pattern.');
+      const distinct=Boolean(head[1]), selectClause=head[2].trim();
+      let rest=head[3].trim();
+      const clausePattern=/\s+(WHERE|GROUP\s+BY|ORDER\s+BY|LIMIT)\b/ig;
+      const clauses={};let match;
+      while((match=clausePattern.exec(rest))!==null){const key=match[1].toUpperCase().replace(/\s+/g,' ');if(clauses[key])throw new Error('Duplicate '+key+' clause.');clauses[key]={start:match.index,end:clausePattern.lastIndex};}
+      const starts=Object.entries(clauses).sort((a,b)=>a[1].start-b[1].start);
+      const fromPart=starts.length?rest.slice(0,starts[0][1].start).trim():rest;
+      starts.forEach(([key,entry],index)=>{const end=starts[index+1]?.[1].start??rest.length;clauses[key].value=rest.slice(entry.end,end).trim();});
+      const baseMatch=fromPart.match(/^([a-zA-Z_]\w*)(?:\s+(?:AS\s+)?([a-zA-Z_]\w*))?/i);
+      if(!baseMatch)throw new Error('Could not identify the FROM table.');
+      const base=sqlResolveTable(baseMatch[1],baseMatch[2]);
+      let contexts=sqlData[base.table].map(record=>sqlBuildContext(base.table,base.alias,record));
+      let joinRest=fromPart.slice(baseMatch[0].length).trim();
+      const joinRegex=/\s*(?:(LEFT|INNER)\s+)?JOIN\s+([a-zA-Z_]\w*)(?:\s+(?:AS\s+)?([a-zA-Z_]\w*))?\s+ON\s+([\w.]+)\s*=\s*([\w.]+)(?=\s+(?:(?:LEFT|INNER)\s+)?JOIN\b|$)/ig;
+      let joinMatch, consumed='';
+      while((joinMatch=joinRegex.exec(joinRest))!==null){
+        const joinType=(joinMatch[1]||'INNER').toUpperCase(), joined=sqlResolveTable(joinMatch[2],joinMatch[3]);
+        const leftKey=joinMatch[4],rightKey=joinMatch[5],joinedRows=sqlData[joined.table],next=[];
+        contexts.forEach(context=>{
+          let hits=0;
+          joinedRows.forEach(record=>{
+            const addition=sqlBuildContext(joined.table,joined.alias,record);
+            const combined={...context,...addition};
+            if(sqlCompare(sqlField(combined,leftKey),sqlField(combined,rightKey))===0){next.push(combined);hits+=1;}
+          });
+          if(joinType==='LEFT'&&!hits){const blank={...context};Object.keys(joinedRows[0]||{}).forEach(key=>{blank[joined.alias+'.'+key]=null;if(!(key in blank))blank[key]=null;});next.push(blank);}
+        });
+        contexts=next;consumed+=joinMatch[0];
+      }
+      if(joinRest.replace(joinRegex,'').trim())throw new Error('Unsupported FROM/JOIN syntax. Use INNER JOIN or LEFT JOIN with an equality condition.');
+      if(clauses.WHERE)contexts=contexts.filter(row=>sqlWhere(row,clauses.WHERE.value));
+      const groupFields=clauses['GROUP BY']?splitSqlList(clauses['GROUP BY'].value):[];
+      const items=splitSqlList(selectClause);
+      const hasAggregate=items.some(item=>/^(COUNT|SUM|AVG|MIN|MAX)\s*\(/i.test(item));
+      let result=[];
+      if(groupFields.length||hasAggregate){
+        const buckets=new Map();
+        (groupFields.length?contexts:[{}]).forEach((row,index)=>{
+          const key=groupFields.length?JSON.stringify(groupFields.map(field=>sqlField(row,field))):'__all__';
+          if(!buckets.has(key))buckets.set(key,[]);
+          if(groupFields.length)buckets.get(key).push(row);else buckets.get(key).push(...contexts);
+        });
+        for(const group of buckets.values()){
+          const representative=group[0]||{};
+          const output={};
+          items.forEach(item=>{
+            const agg=item.match(/^(COUNT|SUM|AVG|MIN|MAX)\s*\(\s*(\*|[\w.]+)\s*\)(?:\s+AS\s+([\w]+))?$/i);
+            if(agg){
+              const fn=agg[1].toUpperCase(),field=agg[2],alias=agg[3]||fn.toLowerCase();
+              const values=field==='*'?group:group.map(row=>sqlField(row,field)).filter(value=>value!=null);
+              let value=0;
+              if(fn==='COUNT')value=values.length;
+              if(fn==='SUM')value=values.reduce((sum,v)=>sum+Number(v||0),0);
+              if(fn==='AVG')value=values.length?values.reduce((sum,v)=>sum+Number(v||0),0)/values.length:null;
+              if(fn==='MIN')value=values.length?values.reduce((a,b)=>sqlCompare(a,b)<=0?a:b):null;
+              if(fn==='MAX')value=values.length?values.reduce((a,b)=>sqlCompare(a,b)>=0?a:b):null;
+              output[alias]=value;
+            } else {
+              const fieldMatch=item.match(/^([\w.]+)(?:\s+AS\s+([\w]+))?$/i);
+              if(!fieldMatch)throw new Error('Unsupported SELECT expression: '+item);
+              const field=fieldMatch[1],alias=fieldMatch[2]||field.split('.').pop();
+              output[alias]=sqlField(representative,field);
+            }
+          });
+          result.push(output);
+        }
+      } else {
+        contexts.forEach(row=>{
+          const output={};
+          items.forEach(item=>{
+            if(item==='*'){Object.entries(row).filter(([key])=>!key.includes('.')).forEach(([key,value])=>output[key]=value);return;}
+            const star=item.match(/^([\w]+)\.\*$/);
+            if(star){Object.entries(row).filter(([key])=>key.startsWith(star[1]+'.')).forEach(([key,value])=>output[key.slice(star[1].length+1)]=value);return;}
+            const fieldMatch=item.match(/^([\w.]+)(?:\s+AS\s+([\w]+))?$/i);
+            if(!fieldMatch)throw new Error('Unsupported SELECT expression: '+item);
+            const field=fieldMatch[1],alias=fieldMatch[2]||field.split('.').pop();
+            output[alias]=sqlField(row,field);
+          });
+          result.push(output);
+        });
+      }
+      if(distinct){const seen=new Set();result=result.filter(row=>{const key=JSON.stringify(row);if(seen.has(key))return false;seen.add(key);return true;});}
+      if(clauses['ORDER BY']){
+        const orders=splitSqlList(clauses['ORDER BY'].value).map(part=>{const m=part.match(/^([\w.]+)(?:\s+(ASC|DESC))?$/i);if(!m)throw new Error('Unsupported ORDER BY expression: '+part);return {field:m[1].split('.').pop(),direction:(m[2]||'ASC').toUpperCase()};});
+        result.sort((a,b)=>{for(const order of orders){const diff=sqlCompare(a[order.field],b[order.field]);if(diff)return order.direction==='DESC'?-diff:diff;}return 0;});
+      }
+      if(clauses.LIMIT){const limit=Number(clauses.LIMIT.value);if(!Number.isInteger(limit)||limit<0||limit>1000)throw new Error('LIMIT must be a whole number between 0 and 1000.');result=result.slice(0,limit);}
+      return result;
+    };
+    const renderSqlResult = () => {
+      const headers=sqlResult.length?Object.keys(sqlResult[0]):[];
+      sqlHead.replaceChildren();sqlBody.replaceChildren();
+      if(!headers.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=1;td.className='csv-empty';td.textContent='Query returned no rows.';tr.appendChild(td);sqlBody.appendChild(tr);}
+      else{
+        const tr=document.createElement('tr');headers.forEach(name=>{const th=document.createElement('th');th.scope='col';th.textContent=name;tr.appendChild(th);});sqlHead.appendChild(tr);
+        sqlResult.slice(0,100).forEach(row=>{const tr=document.createElement('tr');headers.forEach(key=>{const td=document.createElement('td');td.textContent=row[key]===null?'NULL':String(row[key]);tr.appendChild(td);});sqlBody.appendChild(tr);});
+      }
+    };
+    let sqlResult=[];
+    const runSql = () => {
+      try{
+        sqlResult=sqlSelect(sqlEditor.value);
+        renderSqlResult();
+        sqlStatus.textContent='SUCCESS';sqlStatus.classList.remove('is-error');
+        sqlCount.textContent=sqlResult.length+' ROWS'+(sqlResult.length>100?' · FIRST 100 SHOWN':'');
+        sqlMessage.textContent='Query completed locally. '+sqlResult.length+' result row(s) returned.';
+        sqlMessage.classList.remove('is-error');
+      }catch(error){
+        sqlStatus.textContent='ERROR';sqlStatus.classList.add('is-error');
+        sqlCount.textContent='Query not run';
+        sqlMessage.textContent=error.message||'Could not run this query.';
+        sqlMessage.classList.add('is-error');
+        sqlHead.replaceChildren();sqlBody.replaceChildren();
+        const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=1;td.className='csv-empty';td.textContent='Fix the query and run it again.';tr.appendChild(td);sqlBody.appendChild(tr);
+      }
+    };
+    sqlLab.querySelectorAll('[data-sql-example]').forEach(button=>button.addEventListener('click',()=>{
+      sqlEditor.value=sqlExamples[button.dataset.sqlExample]||sqlExamples.all;
+      sqlEditor.focus();runSql();
+    }));
+    sqlLab.querySelector('#sql-run').addEventListener('click',runSql);
+    sqlLab.querySelector('#sql-reset').addEventListener('click',()=>{sqlEditor.value=sqlExamples.group;runSql();});
+    sqlEditor.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();runSql();}});
+    runSql();
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
