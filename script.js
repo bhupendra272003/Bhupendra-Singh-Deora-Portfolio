@@ -33,3 +33,8 @@ $("#lightboxPrev")?.addEventListener("click",()=>showSlide(activeSlide-1));
 $("#lightboxNext")?.addEventListener("click",()=>showSlide(activeSlide+1));
 lightbox?.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox()});
 addEventListener("keydown",e=>{if(!lightbox?.classList.contains("is-open"))return;if(e.key==="Escape")closeLightbox();if(e.key==="ArrowRight")showSlide(activeSlide+1);if(e.key==="ArrowLeft")showSlide(activeSlide-1)});
+
+/* Swipe between gallery placeholders on touch screens. */
+let touchStartX=null;
+lightbox?.addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0]?.clientX??null},{passive:true});
+lightbox?.addEventListener("touchend",e=>{if(touchStartX===null)return;const delta=(e.changedTouches[0]?.clientX??touchStartX)-touchStartX;touchStartX=null;if(Math.abs(delta)>45)showSlide(activeSlide+(delta<0?1:-1))},{passive:true});
