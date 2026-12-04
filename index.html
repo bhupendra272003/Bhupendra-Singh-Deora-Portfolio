@@ -19,8 +19,8 @@
   <div class="grain" aria-hidden="true"></div><div class="page-progress" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Bhupendra home"><span class="brand-mark">B<span>.</span></span><span>BHUPENDRA<br><small>SINGH DEORA</small></span></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav-links" aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
       <a href="#work">Work <sup>04</sup></a><a href="#observatory">Observatory</a><a href="#data-gallery">Gallery</a><a href="#analyst-lab">Analyst Lab</a><a href="#sql-playground">SQL Lab</a><a href="#python-lab">Python Lab</a><a href="#powerbi-dashboard">BI Dashboard</a><a href="#excel-studio">Excel Studio</a><a href="#interview-simulator">Interview Prep</a><a href="#career-command">Career Hub</a><a href="#career-roadmap">Roadmap</a><a href="#credentials-wall">Proof of Work</a><a href="#recommendations-room">Collaboration</a><a href="#advanced-case-studies">Case Studies</a><a href="#contact-studio">Contact</a><a href="#achievements">Achievements</a><a href="projects.html">Projects ↗</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#journey">Journey</a>
       <a class="nav-contact" href="https://www.linkedin.com/in/bhupendra-singh-deora/" target="_blank" rel="noreferrer">Let's connect <span>↗</span></a>
     </nav>
@@ -52,7 +52,7 @@
 
     <section class="work-section section-wrap" id="work">
       <div class="section-heading"><div><p class="eyebrow">SELECTED WORK <span class="eyebrow-line"></span> 2024 — 2026</p><h2>Projects with a<br><em>point of view.</em></h2></div><p class="section-note">A selection of projects across financial analytics, supply chain operations, applied machine learning and full-stack product development.</p></div>
-      <div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All work <sup>04</sup></button><button class="filter" data-filter="analytics" aria-pressed="false">Data analytics</button><button class="filter" data-filter="operations" aria-pressed="false">Operations</button><button class="filter" data-filter="development" aria-pressed="false">Development</button></div>
+      <div class="filters" role="group" aria-label="Filter projects"><button type="button" class="filter active" data-filter="all" aria-pressed="true">All work <sup>04</sup></button><button type="button" class="filter" data-filter="analytics" aria-pressed="false">Data analytics</button><button type="button" class="filter" data-filter="operations" aria-pressed="false">Operations</button><button type="button" class="filter" data-filter="development" aria-pressed="false">Development</button></div>
       <p class="filter-status" role="status" aria-live="polite">Showing all 4 projects</p>
       <div class="project-grid">
         <article class="project-card project-large" data-category="analytics">
@@ -312,9 +312,9 @@ ORDER BY customers DESC;</textarea>
         </article>
         <aside class="career-tracker">
           <div class="career-tracker-head"><span class="career-kicker">PRIVATE WORKSPACE / LOCAL ONLY</span><h3>Application <em>tracker.</em></h3><p>Track roles you apply for. Entries stay in this browser and are not sent to a server.</p></div>
-          <form id="career-app-form" class="career-app-form">
-            <label for="career-company">COMPANY</label><input id="career-company" name="company" maxlength="70" required placeholder="e.g. Analytics company">
-            <label for="career-role">ROLE</label><input id="career-role" name="role" maxlength="90" required placeholder="e.g. Junior Data Analyst">
+          <form id="career-app-form" class="career-app-form" aria-label="Job application tracker">
+            <label for="career-company">COMPANY</label><input id="career-company" name="company" type="text" autocomplete="organization" maxlength="70" required placeholder="e.g. Analytics company">
+            <label for="career-role">ROLE</label><input id="career-role" name="role" type="text" autocomplete="organization-title" maxlength="90" required placeholder="e.g. Junior Data Analyst">
             <div class="career-form-row"><div><label for="career-status">STATUS</label><select id="career-status" name="status"><option>Interested</option><option>Applied</option><option>Assessment</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></div><div><label for="career-date">DATE</label><input id="career-date" name="date" type="date" required></div></div>
             <button type="submit" class="csv-upload-button">ADD APPLICATION +</button>
           </form>
