@@ -466,3 +466,16 @@ button{font:inherit}
 .skill-card:hover{border-color:rgba(121,200,187,.55)}
 .project-card:hover{border-color:rgba(121,200,187,.55)}
 @media(prefers-reduced-motion:reduce){.project-card,.skill-card{transition:none}}
+
+
+/* Developer-first presentation polish */
+.hero-visual{perspective:1000px}
+.portrait-frame{transform:rotateY(-3deg) rotateX(1deg);transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s}
+.hero-visual:hover .portrait-frame{transform:rotateY(0) rotateX(0) translateY(-4px);box-shadow:0 34px 90px rgba(0,0,0,.34)}
+.orbit-label{color:#a9c6c4}
+.project-featured .project-art{min-height:340px}
+.project-card .project-copy{display:flex;flex-direction:column;align-items:flex-start}
+.project-card .text-link{margin-top:auto;padding-top:16px}
+.skill-card .skill-symbol{color:var(--teal);border-color:rgba(121,200,187,.38)}
+@media(hover:none){.hero-visual:hover .portrait-frame{transform:none}}
+@media(prefers-reduced-motion:reduce){.portrait-frame{transition:none;transform:none}}
