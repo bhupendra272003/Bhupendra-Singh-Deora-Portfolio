@@ -671,3 +671,20 @@
 body.page-hidden *,body.page-hidden *::before,body.page-hidden *::after{animation-play-state:paused!important}
 img{max-width:100%}
 @media(max-width:720px){[data-parallax]{--art-shift:0px!important}}
+
+/* SCENE 24 — ACCESSIBILITY & MOBILE UX */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #e0b58d!important;outline-offset:3px!important}
+:where(input,select,textarea){max-width:100%}
+textarea:focus-visible{outline:2px solid #e0b58d;outline-offset:3px}
+@media(max-width:720px){
+  .nav-links{max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain}
+  .menu-toggle{min-width:44px;min-height:44px}
+  .nav-links a{min-height:44px;display:flex;align-items:center}
+  .nav-links .nav-contact{justify-content:space-between}
+  :where(button,input,select,textarea){scroll-margin-block:90px}
+}
+@media(max-width:360px){
+  .topbar{padding-inline:5vw}
+  .brand{max-width:calc(100% - 54px)}
+  .nav-links{padding-inline:5vw}
+}
