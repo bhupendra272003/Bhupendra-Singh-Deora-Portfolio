@@ -154,6 +154,34 @@
         </div>
 
       </div>
+
+        <div class="sql-playground" id="sql-playground" aria-labelledby="sql-playground-title">
+          <div class="sql-heading"><div><span class="lab-insight-label">SCENE 12 / QUERY. INSPECT. UNDERSTAND.</span><h3 id="sql-playground-title">The SQL <em>playground.</em></h3><p>Practice common analyst queries against a small relational dataset. Choose an example, edit the SQL and run it to inspect the result.</p></div><div class="sql-engine-mark"><b>SQL</b><span>LOCAL<br>QUERY LAB</span></div></div>
+          <div class="sql-workbench">
+            <aside class="sql-schema"><div class="sql-schema-title"><span>DATABASE EXPLORER</span><small>3 TABLES</small></div>
+              <div class="sql-table-card"><b>customers</b><span>customer_id · name · city · segment</span><small>8 ROWS</small></div>
+              <div class="sql-table-card"><b>orders</b><span>order_id · customer_id · order_date · amount · status</span><small>12 ROWS</small></div>
+              <div class="sql-table-card"><b>products</b><span>product_id · product_name · category</span><small>5 ROWS</small></div>
+              <p>Choose an example query to load it into the editor.</p>
+            </aside>
+            <div class="sql-editor-panel">
+              <div class="sql-editor-top"><span><i></i> QUERY EDITOR</span><span>SQL / PRACTICE MODE</span></div>
+              <div class="sql-examples" aria-label="SQL examples"><button type="button" data-sql-example="all">SELECT</button><button type="button" data-sql-example="where">WHERE</button><button type="button" data-sql-example="group">GROUP BY</button><button type="button" data-sql-example="join">JOIN</button><button type="button" data-sql-example="order">ORDER BY</button></div>
+              <label class="sql-editor-label" for="sql-query">WRITE A QUERY</label>
+              <textarea id="sql-query" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-supported">SELECT city, COUNT(*) AS customers
+FROM customers
+GROUP BY city
+ORDER BY customers DESC;</textarea>
+              <div class="sql-editor-actions"><button id="sql-run" class="csv-upload-button" type="button">RUN QUERY <span>▶</span></button><button id="sql-reset" class="lab-reset" type="button">RESET ↺</button><span>CTRL + ENTER TO RUN</span></div>
+              <div class="sql-results"><div class="sql-results-heading"><div><span>QUERY OUTPUT</span><b id="sql-result-status">READY</b></div><small id="sql-result-count">Awaiting query</small></div>
+                <div class="lab-table-wrap sql-result-wrap"><table class="lab-table sql-result-table"><thead id="sql-result-head"></thead><tbody id="sql-result-body"><tr><td class="csv-empty">Run a query to see results.</td></tr></tbody></table></div>
+                <p id="sql-result-message" class="sql-result-message" role="status" aria-live="polite">This practice engine runs locally in your browser. No database connection is made.</p>
+              </div>
+            </div>
+          </div>
+          <p id="sql-supported" class="sql-support-note">Supported practice syntax: SELECT, DISTINCT, WHERE (AND/OR), INNER/LEFT JOIN, GROUP BY, COUNT, SUM, AVG, MIN, MAX, ORDER BY and LIMIT. This is a learning subset, not a full MySQL server.</p>
+          <div class="sql-sample-note"><span>SAMPLE DATABASE / SYNTHETIC RECORDS</span><span>NO REAL CUSTOMER INFORMATION</span></div>
+        </div>
     </section>
 
     <section class="about-section section-wrap" id="about">
