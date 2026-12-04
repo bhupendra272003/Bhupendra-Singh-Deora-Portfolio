@@ -456,3 +456,13 @@ button{font:inherit}
   .resume-nav .nav-cta{display:none}
 }
 @media(prefers-reduced-motion:reduce){.will-reveal,.will-reveal.is-revealed{opacity:1;transform:none;transition:none}}
+
+
+/* Developer portfolio refinements */
+.hero-role{color:#b7c7d5}
+.hero-role span{color:var(--teal)}
+.tool-ribbon .ribbon-inner>span{color:var(--teal)}
+.skill-symbol{border-color:rgba(121,200,187,.35)}
+.skill-card:hover{border-color:rgba(121,200,187,.55)}
+.project-card:hover{border-color:rgba(121,200,187,.55)}
+@media(prefers-reduced-motion:reduce){.project-card,.skill-card{transition:none}}
