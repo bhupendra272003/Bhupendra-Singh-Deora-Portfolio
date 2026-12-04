@@ -115,6 +115,90 @@
     });
   }
 
+
+  // Interactive Analyst Lab — intentionally synthetic sample rows, not client data.
+  const labRows = [
+    { id:'SHP-001', region:'North', carrier:'BlueDart', status:'Delivered', delay:0, freight:4200 },
+    { id:'SHP-002', region:'South', carrier:'Delhivery', status:'Delayed', delay:3, freight:4100 },
+    { id:'SHP-003', region:'West', carrier:'BlueDart', status:'Delivered', delay:0, freight:2800 },
+    { id:'SHP-004', region:'East', carrier:'Xpressbees', status:'In Transit', delay:0, freight:3600 },
+    { id:'SHP-005', region:'North', carrier:'Delhivery', status:'Delayed', delay:2, freight:3900 },
+    { id:'SHP-006', region:'South', carrier:'BlueDart', status:'Delivered', delay:0, freight:3100 },
+    { id:'SHP-007', region:'West', carrier:'Ecom Express', status:'In Transit', delay:0, freight:3400 },
+    { id:'SHP-008', region:'East', carrier:'Delhivery', status:'Delivered', delay:0, freight:2900 },
+    { id:'SHP-009', region:'North', carrier:'Xpressbees', status:'Delayed', delay:4, freight:4500 },
+    { id:'SHP-010', region:'South', carrier:'Ecom Express', status:'Delivered', delay:0, freight:3700 },
+    { id:'SHP-011', region:'West', carrier:'Delhivery', status:'Delivered', delay:1, freight:3300 },
+    { id:'SHP-012', region:'East', carrier:'BlueDart', status:'In Transit', delay:0, freight:3100 }
+  ];
+  const lab = document.querySelector('.analyst-lab-section');
+  if (lab) {
+    const regionSelect = lab.querySelector('#lab-region');
+    const statusSelect = lab.querySelector('#lab-status');
+    const totalEl = lab.querySelector('#lab-total');
+    const ontimeEl = lab.querySelector('#lab-ontime');
+    const delayEl = lab.querySelector('#lab-delay');
+    const costEl = lab.querySelector('#lab-cost');
+    const chartEl = lab.querySelector('#lab-chart');
+    const rowsEl = lab.querySelector('#lab-rows');
+    const rowCountEl = lab.querySelector('#lab-row-count');
+    const insightTitle = lab.querySelector('#lab-insight-title');
+    const insightText = lab.querySelector('#lab-insight');
+    const money = value => new Intl.NumberFormat('en-IN', { style:'currency', currency:'INR', maximumFractionDigits:0 }).format(value);
+    const escapeText = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const renderLab = () => {
+      const selected = labRows.filter(row =>
+        (regionSelect.value === 'All' || row.region === regionSelect.value) &&
+        (statusSelect.value === 'All' || row.status === statusSelect.value)
+      );
+      const delivered = selected.filter(row => row.status === 'Delivered');
+      const onTime = delivered.filter(row => row.delay === 0);
+      const late = selected.filter(row => row.delay > 0);
+      const averageDelay = late.length ? late.reduce((sum,row) => sum + row.delay,0) / late.length : 0;
+      const totalCost = selected.reduce((sum,row) => sum + row.freight,0);
+      totalEl.textContent = selected.length;
+      ontimeEl.textContent = delivered.length ? (onTime.length / delivered.length * 100).toFixed(1) + '%' : '—';
+      delayEl.textContent = late.length ? averageDelay.toFixed(1) + ' days' : '0.0 days';
+      costEl.textContent = money(totalCost);
+      rowCountEl.textContent = selected.length + (selected.length === 1 ? ' RECORD' : ' RECORDS');
+      const counts = [
+        { label:'Delivered', key:'delivered', count:selected.filter(row=>row.status==='Delivered').length },
+        { label:'In Transit', key:'transit', count:selected.filter(row=>row.status==='In Transit').length },
+        { label:'Delayed', key:'delayed', count:selected.filter(row=>row.status==='Delayed').length }
+      ];
+      const maxCount = Math.max(1,...counts.map(item=>item.count));
+      chartEl.innerHTML = selected.length ? counts.map(item => `
+        <div class="lab-chart-column">
+          <span class="lab-chart-value">${item.count}</span>
+          <div class="lab-chart-track"><div class="lab-chart-bar ${item.key}" style="height:${item.count / maxCount * 100}%"></div></div>
+          <span class="lab-chart-label">${item.label}</span>
+        </div>`).join('') : '<div class="lab-empty">No shipments match these filters.</div>';
+      rowsEl.innerHTML = selected.length ? selected.map(row => {
+        const statusClass = row.status === 'Delivered' ? 'delivered' : row.status === 'Delayed' ? 'delayed' : 'transit';
+        return `<tr><td>${escapeText(row.id)}</td><td>${escapeText(row.region)}</td><td>${escapeText(row.carrier)}</td><td><span class="lab-status ${statusClass}">${escapeText(row.status)}</span></td><td>${row.delay} day${row.delay === 1 ? '' : 's'}</td><td>${money(row.freight)}</td></tr>`;
+      }).join('') : '<tr><td colspan="6">No matching records. Try another filter.</td></tr>';
+      if (!selected.length) {
+        insightTitle.textContent = 'No matching shipments';
+        insightText.textContent = 'This filter combination returns no sample rows. Reset the filters or choose another region or status.';
+      } else if (late.length) {
+        const worst = late.reduce((a,b) => a.delay >= b.delay ? a : b);
+        insightTitle.textContent = `${late.length} late shipment${late.length===1?'':'s'} in this view`;
+        insightText.textContent = `The average delay among late records is ${averageDelay.toFixed(1)} days. The longest delay is ${worst.delay} days on ${worst.id} (${worst.region}). Compare regions to see where the delay pattern changes.`;
+      } else {
+        insightTitle.textContent = 'No recorded delivery delays';
+        insightText.textContent = 'There are no positive delay values in this filtered view. Check the status mix as well as the delivered-only on-time rate before drawing conclusions.';
+      }
+    };
+    regionSelect.addEventListener('change', renderLab);
+    statusSelect.addEventListener('change', renderLab);
+    lab.querySelector('#lab-reset').addEventListener('click', () => {
+      regionSelect.value = 'All';
+      statusSelect.value = 'All';
+      renderLab();
+    });
+    renderLab();
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
