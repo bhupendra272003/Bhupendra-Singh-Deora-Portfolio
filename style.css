@@ -551,3 +551,18 @@
 @media(max-width:760px){.roadmap-track-grid{grid-template-columns:1fr}.roadmap-finish{grid-template-columns:1fr}.roadmap-overview{padding:16px}}
 @media(max-width:440px){.roadmap-overview{align-items:flex-start}.roadmap-ring{width:84px;height:84px;flex-basis:84px}.roadmap-ring b{font-size:20px}.roadmap-actions{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.roadmap-ring{scroll-behavior:auto}}
+
+/* SCENE 19 — ACHIEVEMENTS & CREDENTIALS */
+.achievement-section{padding-top:65px;padding-bottom:55px}
+.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.achievement-card{position:relative;min-height:245px;padding:22px;border:1px solid #92745155;background:linear-gradient(145deg,#22231b,#171914);display:flex;flex-direction:column;align-items:flex-start}
+.achievement-card:after{content:"";position:absolute;right:0;top:0;width:55px;height:1px;background:#c49b76}
+.achievement-number{color:#b99b7c;font:8px var(--mono);letter-spacing:.13em}
+.achievement-symbol{display:grid;place-items:center;width:42px;height:42px;margin:20px 0 13px;border:1px solid #b99b7c55;border-radius:50%;color:#d3b28b;font-size:19px}
+.achievement-type{margin:0 0 8px;color:#b99b7c;font:8px var(--mono);letter-spacing:.12em}
+.achievement-card h3{margin:0 0 8px;color:#f0e4d6;font:500 clamp(18px,2.2vw,24px) var(--display)}
+.achievement-card>p:not(.achievement-type){margin:0;color:#aaa596;font:10px/1.7 var(--sans);max-width:520px}
+.achievement-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:100%;margin-top:auto;padding-top:20px;color:#c3a47f;font:8px var(--mono);letter-spacing:.06em}
+.achievement-meta a{color:#d8b991;text-decoration:none}.achievement-meta a:hover{text-decoration:underline}
+.achievement-note{margin:15px 0 0;color:#918d80;font:9px/1.7 var(--sans)}
+@media(max-width:620px){.achievement-grid{grid-template-columns:1fr}.achievement-card{min-height:220px;padding:18px}}
