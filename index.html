@@ -18,7 +18,7 @@
     <a class="brand" href="#top" aria-label="Bhupendra home"><span class="brand-mark">B<span>.</span></span><span>BHUPENDRA<br><small>SINGH DEORA</small></span></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#work">Work <sup>04</sup></a><a href="#observatory">Observatory</a><a href="#data-gallery">Gallery</a><a href="#analyst-lab">Analyst Lab</a><a href="#sql-playground">SQL Lab</a><a href="#python-lab">Python Lab</a><a href="#powerbi-dashboard">BI Dashboard</a><a href="projects.html">Projects ↗</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#journey">Journey</a>
+      <a href="#work">Work <sup>04</sup></a><a href="#observatory">Observatory</a><a href="#data-gallery">Gallery</a><a href="#analyst-lab">Analyst Lab</a><a href="#sql-playground">SQL Lab</a><a href="#python-lab">Python Lab</a><a href="#powerbi-dashboard">BI Dashboard</a><a href="#excel-studio">Excel Studio</a><a href="projects.html">Projects ↗</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#journey">Journey</a>
       <a class="nav-contact" href="https://www.linkedin.com/in/bhupendra-singh-deora/" target="_blank" rel="noreferrer">Let's connect <span>↗</span></a>
     </nav>
   </header>
@@ -240,6 +240,31 @@ ORDER BY customers DESC;</textarea>
           </div>
           <p class="bi-footnote" id="bi-status" role="status" aria-live="polite">Showing all sample records. Filters update every visual locally; no external data connection is used.</p>
           <div class="py-footer"><span>POWER BI-INSPIRED INTERACTIVE REPORT</span><span>ILLUSTRATIVE DATA / NOT BUSINESS ACTUALS</span></div>
+        </div>
+
+        <div class="excel-studio" id="excel-studio" aria-labelledby="excel-title">
+          <div class="sql-heading"><div><span class="lab-insight-label">SCENE 15 / ORGANISE. CALCULATE. SUMMARISE.</span><h3 id="excel-title">The Excel <em>workbench.</em></h3><p>Explore a small order register with spreadsheet-style filters, sorting, conditional formatting, formula calculations and PivotTable-inspired summaries.</p></div><div class="sql-engine-mark"><b>XL</b><span>SPREAD<br>SHEET LAB</span></div></div>
+          <div class="excel-ribbon"><div><span class="excel-ribbon-label">WORKBOOK</span><b>Operations_Orders.xlsx</b></div><span class="excel-sample-tag">SYNTHETIC PRACTICE DATA</span></div>
+          <div class="excel-controls">
+            <label>REGION FILTER<select id="xl-region"><option value="All">All regions</option><option>North</option><option>West</option><option>South</option><option>East</option></select></label>
+            <label>CATEGORY FILTER<select id="xl-category"><option value="All">All categories</option><option>Electronics</option><option>Furniture</option><option>Fashion</option><option>Grocery</option></select></label>
+            <label class="xl-search-label">FIND ORDER / CATEGORY<input id="xl-search" type="search" placeholder="Search records…" autocomplete="off"></label>
+            <button type="button" class="lab-reset" id="xl-reset">RESET FILTERS ↺</button>
+          </div>
+          <div class="excel-kpis" aria-live="polite"><div><span>VISIBLE RECORDS</span><b id="xl-count">0</b></div><div><span>VISIBLE REVENUE</span><b id="xl-revenue">₹0</b></div><div><span>AVERAGE ORDER</span><b id="xl-average">₹0</b></div></div>
+          <div class="excel-grid">
+            <div class="excel-sheet-panel"><div class="excel-sheet-heading"><span>ORDER REGISTER</span><small>SELECT A COLUMN HEADER TO SORT ↕</small></div>
+              <div class="lab-table-wrap excel-table-wrap"><table class="lab-table excel-table"><thead><tr><th><button type="button" data-xl-sort="id">ORDER ID ↕</button></th><th><button type="button" data-xl-sort="region">REGION ↕</button></th><th><button type="button" data-xl-sort="category">CATEGORY ↕</button></th><th><button type="button" data-xl-sort="revenue">REVENUE ↕</button></th><th><button type="button" data-xl-sort="days">DAYS ↕</button></th></tr></thead><tbody id="xl-body"></tbody></table></div>
+              <p class="csv-preview-note" id="xl-status" role="status" aria-live="polite">Showing all sample rows. Click a column heading to sort.</p>
+            </div>
+            <aside class="excel-pivot-panel"><div class="excel-sheet-heading"><span>PIVOT SUMMARY</span><small>GROUP BY</small></div>
+              <label class="xl-pivot-select">SUM OF REVENUE BY<select id="xl-pivot"><option value="region">Region</option><option value="category">Category</option></select></label>
+              <div id="xl-pivot-output" class="xl-pivot-output"></div>
+              <div class="xl-formula-box"><span>FORMULA BAR / DEMO</span><label for="xl-formula">ENTER A FORMULA</label><input id="xl-formula" value="=SUM(revenue)" spellcheck="false" autocomplete="off"><button type="button" id="xl-calculate" class="csv-upload-button">CALCULATE <span>ƒx</span></button><p id="xl-formula-result" role="status" aria-live="polite">Result will appear here.</p><small>Supported: SUM, AVERAGE, COUNT, MIN, MAX on revenue or days; COUNTIF on region or category.</small></div>
+            </aside>
+          </div>
+          <div class="excel-legend"><span><i></i> HIGHER REVENUE</span><span><i></i> LOWER REVENUE</span><span>CONDITIONAL FORMATTING / CELL BARS</span></div>
+          <div class="py-footer"><span>EXCEL-INSPIRED SPREADSHEET PRACTICE</span><span>ILLUSTRATIVE DATA / LOCAL CALCULATIONS</span></div>
         </div>
     </section>
 
