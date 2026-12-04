@@ -987,6 +987,52 @@
     careerRender();
   }
 
+
+  // Career roadmap: locally persisted self-assessment checklist.
+  const roadmapSection=document.querySelector('#career-roadmap');
+  if(roadmapSection){
+    const roadmapKey='bsd-career-roadmap-v1';
+    const roadmapChecks=[...roadmapSection.querySelectorAll('[data-roadmap-id]')];
+    let roadmapDone={};
+    try{roadmapDone=JSON.parse(localStorage.getItem(roadmapKey)||'{}')||{};}catch(error){roadmapDone={};}
+    const roadmapGroups={
+      'Excel':'roadmap-excel-count',
+      'SQL':'roadmap-sql-count',
+      'Power BI':'roadmap-powerbi-count',
+      'Python':'roadmap-python-count'
+    };
+    const roadmapSave=()=>{
+      try{localStorage.setItem(roadmapKey,JSON.stringify(roadmapDone));roadmapSection.querySelector('#roadmap-status').textContent='Progress saved in this browser.';}
+      catch(error){roadmapSection.querySelector('#roadmap-status').textContent='Storage is unavailable. Your checklist will reset when this page closes.';}
+    };
+    const roadmapRender=()=>{
+      let total=roadmapChecks.length,done=0;
+      roadmapChecks.forEach(input=>{input.checked=Boolean(roadmapDone[input.dataset.roadmapId]);if(input.checked)done++;});
+      Object.entries(roadmapGroups).forEach(([group,id])=>{
+        const items=roadmapChecks.filter(input=>input.closest('[data-roadmap-track]')?.dataset.roadmapTrack===group);
+        const count=items.filter(input=>input.checked).length;
+        roadmapSection.querySelector('#'+id).textContent=count+' / '+items.length;
+      });
+      const percent=total?Math.round(done/total*100):0;
+      roadmapSection.querySelector('#roadmap-total-title').textContent=done+' of '+total+' milestones completed';
+      roadmapSection.querySelector('#roadmap-percent').textContent=percent+'%';
+      const ring=roadmapSection.querySelector('#roadmap-ring');
+      ring.style.background='conic-gradient(#c49b76 '+(percent*3.6)+'deg,#3c3b30 '+(percent*3.6)+'deg)';
+      ring.setAttribute('aria-label',percent+' percent completed');
+    };
+    roadmapChecks.forEach(input=>input.addEventListener('change',()=>{
+      roadmapDone[input.dataset.roadmapId]=input.checked;
+      roadmapSave();roadmapRender();
+    }));
+    roadmapSection.querySelector('#roadmap-reset').addEventListener('click',()=>{
+      if(!roadmapChecks.some(input=>input.checked))return;
+      if(window.confirm('Reset all 24 learning milestones on this device?')){
+        roadmapDone={};roadmapSave();roadmapRender();
+      }
+    });
+    roadmapRender();
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
