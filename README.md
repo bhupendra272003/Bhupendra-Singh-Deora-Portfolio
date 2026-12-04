@@ -26,6 +26,8 @@ Open \`index.html\` in a browser, or use VS Code Live Server. No build step or p
 
 ## Portfolio content
 
+The portfolio is positioned for entry-level software developer / web development opportunities. Full-stack and application projects lead the homepage; analytics projects remain as supporting evidence of data and problem-solving skills.
+
 The featured projects link to their source repositories:
 
 1. **Logistics & Supply Chain Analytics** — Python/pandas data preparation, SQL analysis examples and a Power BI report.
