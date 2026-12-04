@@ -940,6 +940,53 @@
     ivRender();
   }
 
+
+  // Career command centre: print-ready resume and browser-local application tracker.
+  const careerCentre=document.querySelector('#career-command');
+  if(careerCentre){
+    const careerKey='bsd-career-applications-v1';
+    const careerStatuses=['Interested','Applied','Assessment','Interview','Offer','Rejected'];
+    let careerApps=[];
+    try{const stored=localStorage.getItem(careerKey);careerApps=stored?JSON.parse(stored):[];if(!Array.isArray(careerApps))careerApps=[];}catch(error){careerApps=[];}
+    const careerEl=id=>careerCentre.querySelector('#'+id);
+    const careerSave=()=>{
+      try{localStorage.setItem(careerKey,JSON.stringify(careerApps));careerEl('career-storage-note').textContent='Saved only in this browser using local storage.';}
+      catch(error){careerEl('career-storage-note').textContent='Browser storage is unavailable. Your current list may not persist after closing this page.';}
+    };
+    const careerRender=()=>{
+      const list=careerEl('career-app-list');list.replaceChildren();
+      if(!careerApps.length){const empty=document.createElement('p');empty.className='career-empty';empty.textContent='No applications yet. Add your first role above.';list.appendChild(empty);}
+      careerApps.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(app=>{
+        const item=document.createElement('article');item.className='career-app-item';
+        const info=document.createElement('div');const company=document.createElement('b');company.textContent=app.company;const role=document.createElement('small');role.textContent=app.role+' · '+app.date;
+        const status=document.createElement('select');status.className='career-app-status';status.setAttribute('aria-label','Status for '+app.company);
+        careerStatuses.forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;status.appendChild(option);});
+        status.value=app.status;status.addEventListener('change',()=>{const found=careerApps.find(entry=>entry.id===app.id);if(found){found.status=status.value;careerSave();careerRender();}});
+        info.append(company,role,status);
+        const remove=document.createElement('button');remove.type='button';remove.textContent='REMOVE';remove.setAttribute('aria-label','Remove application for '+app.company);
+        remove.addEventListener('click',()=>{careerApps=careerApps.filter(entry=>entry.id!==app.id);careerSave();careerRender();});
+        item.append(info,remove);list.appendChild(item);
+      });
+      careerEl('career-total').textContent=careerApps.length;
+      careerEl('career-active').textContent=careerApps.filter(app=>!['Rejected','Offer'].includes(app.status)).length;
+      careerEl('career-interviews').textContent=careerApps.filter(app=>app.status==='Interview').length;
+    };
+    careerEl('career-date').value=new Date().toISOString().slice(0,10);
+    careerEl('career-app-form').addEventListener('submit',event=>{
+      event.preventDefault();
+      const company=careerEl('career-company').value.trim(),role=careerEl('career-role').value.trim(),date=careerEl('career-date').value;
+      if(!company||!role||!date)return;
+      careerApps.push({id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),company,role,date,status:careerEl('career-status').value});
+      careerSave();careerRender();careerEl('career-app-form').reset();careerEl('career-date').value=new Date().toISOString().slice(0,10);careerEl('career-company').focus();
+    });
+    careerEl('career-clear').addEventListener('click',()=>{
+      if(!careerApps.length)return;
+      if(window.confirm('Clear all tracked job applications from this browser?')){careerApps=[];careerSave();careerRender();}
+    });
+    careerEl('career-print').addEventListener('click',()=>window.print());
+    careerRender();
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
