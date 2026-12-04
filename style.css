@@ -666,3 +666,8 @@
 .contact-process p{margin:0;color:#999587;font:9px/1.6 var(--sans)}
 @media(max-width:700px){.contact-studio-grid{grid-template-columns:1fr}.contact-process{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.contact-studio-links a,.contact-copy-button{transition:none}}
+
+/* SCENE 23 — PERFORMANCE GUARDRAILS */
+body.page-hidden *,body.page-hidden *::before,body.page-hidden *::after{animation-play-state:paused!important}
+img{max-width:100%}
+@media(max-width:720px){[data-parallax]{--art-shift:0px!important}}
