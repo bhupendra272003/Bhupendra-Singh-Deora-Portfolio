@@ -306,3 +306,38 @@
 .sql-sample-note{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:17px;color:#8f8d80;font:7px var(--mono);letter-spacing:.1em}
 @media(max-width:760px){.sql-playground{margin:30px 12px 8px;padding:17px 13px}.sql-workbench{grid-template-columns:1fr}.sql-schema{border-right:0;border-bottom:1px solid #81674966}.sql-schema-title{margin-bottom:10px}.sql-table-card{grid-template-columns:1fr auto;align-items:center}.sql-table-card span{grid-column:1/-1;grid-row:2}.sql-table-card small{grid-column:2;grid-row:1}.sql-schema>p{margin-top:10px}.sql-editor-panel{padding:14px 10px}.sql-engine-mark{flex-basis:72px}.sql-editor-actions>span{flex-basis:100%;margin-left:0}.sql-sample-note{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.sql-examples button{transition:none}}
+
+/* SCENE 13 — PYTHON DATA CLEANING STUDIO */
+.python-lab{margin:38px 20px 10px;padding:25px;border:1px solid #98765366;background:linear-gradient(145deg,#202119,#171914)}
+.python-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 17px;padding:13px;border:1px solid #80654855;background:#11130f}
+.python-toolbar>div{flex:1 1 180px;min-width:0}
+.python-toolbar-label{color:#b99b7c;font:8px var(--mono);letter-spacing:.12em}
+.python-toolbar p{margin:6px 0 0;color:#eee1d1;font:11px var(--sans);overflow-wrap:anywhere}
+.py-upload-label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.py-upload-label:focus-within{outline:2px solid #c49b76;outline-offset:3px}
+.python-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:15px}
+.python-kpis>div{display:grid;gap:7px;padding:14px;border:1px solid #80654855;background:#171914}
+.python-kpis span{color:#b99b7c;font:7px var(--mono);letter-spacing:.12em}
+.python-kpis b{color:#f0e5d7;font:500 26px var(--display);font-variant-numeric:tabular-nums}
+.python-kpis small{color:#999688;font:8px var(--sans)}
+.python-workbench{display:grid;grid-template-columns:230px minmax(0,1fr);border:1px solid #80654855;background:#11130f}
+.python-operations{padding:17px 13px;border-right:1px solid #80654855}
+.python-operations>.sql-schema-title{margin-bottom:12px}
+.python-operations>button:not(.lab-reset){display:grid;gap:6px;width:100%;margin:8px 0;padding:12px;text-align:left;border:1px solid #80654855;background:#1b1d17;color:#eee1d1;cursor:pointer}
+.python-operations>button:not(.lab-reset):hover,.python-operations>button:not(.lab-reset):focus-visible{border-color:#c49b76;background:#24231c;outline:none}
+.python-operations>button>span{display:flex;align-items:center;justify-content:space-between;gap:8px;font:9px var(--mono)}
+.python-operations>button>span b{color:#c29b77}
+.python-operations>button>small{color:#999688;font:8px/1.6 var(--sans)}
+.python-operations>button.py-clean-all{border-color:#b28d68;background:#30271e}
+.python-operations>button.py-clean-all>span{color:#ead6c1}
+.py-download-wrap{margin-top:17px;padding-top:13px;border-top:1px solid #80654855}
+.py-download-wrap .lab-reset:disabled{opacity:.4;cursor:not-allowed}
+.python-preview{min-width:0;padding:17px}
+.python-preview>.sql-editor-top{margin-bottom:14px}
+.py-table-wrap{max-height:350px}
+.py-table-wrap .lab-table{min-width:500px}
+.py-table-wrap .lab-table td{white-space:normal;overflow-wrap:anywhere}
+.py-table-wrap .lab-table td.py-missing-cell{color:#e1a08a;background:#b96d4c18;font-style:italic}
+.py-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;color:#8f8d80;font:7px var(--mono);letter-spacing:.1em}
+@media(max-width:760px){.python-lab{margin:30px 12px 8px;padding:17px 13px}.python-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.python-workbench{grid-template-columns:1fr}.python-operations{border-right:0;border-bottom:1px solid #80654855}.python-operations>button:not(.lab-reset){display:flex;justify-content:space-between;align-items:center;gap:10px}.python-operations>button>small{text-align:right}.python-preview{padding:14px 10px}.py-footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.python-operations>button{transition:none}}
