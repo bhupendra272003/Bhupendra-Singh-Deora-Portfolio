@@ -592,3 +592,24 @@
 .credential-status-note{display:inline-block;color:#c3a27d;font:7px var(--mono);letter-spacing:.08em}
 @media(max-width:620px){.credentials-grid,.credentials-status-grid{grid-template-columns:1fr}.credentials-principle{align-items:flex-start;padding:16px}.credentials-seal{width:62px;height:62px;flex-basis:62px;font-size:7px}.credential-card{min-height:0}}
 @media(prefers-reduced-motion:reduce){.credential-card{transition:none}.credential-card:hover{transform:none}}
+
+/* SCENE 20 — COLLABORATION ROOM */
+.recommendations-section{padding-top:65px;padding-bottom:55px}
+.recommendations-intro{display:flex;gap:18px;align-items:flex-start;margin:22px 0;padding:23px;border:1px solid #92745166;background:linear-gradient(120deg,#24251d,#191a15)}
+.recommendations-symbol{color:#bd986e;font:70px/.8 var(--display)}
+.recommendations-intro h3{margin:5px 0 8px;color:#f0e4d6;font:500 24px var(--display)}
+.recommendations-intro p{max-width:760px;margin:0 0 12px;color:#aaa596;font:10px/1.8 var(--sans)}
+.recommendations-caption{color:#c3a27d;font:7px var(--mono);letter-spacing:.12em}
+.collaboration-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.collaboration-card{position:relative;min-height:190px;padding:17px;border:1px solid #92745155;background:#191b15}
+.collaboration-number{display:block;margin-bottom:22px;color:#b9956d;font:20px var(--display)}
+.collaboration-card h3{margin:7px 0;color:#f0e4d6;font:500 18px var(--display)}
+.collaboration-card p{margin:0;color:#aaa596;font:9px/1.7 var(--sans)}
+.recommendation-invite{display:flex;justify-content:space-between;align-items:center;gap:22px;margin-top:14px;padding:20px;border:1px solid #92745166;background:#22231b}
+.recommendation-invite h3{margin:6px 0;color:#f0e4d6;font:500 23px var(--display)}
+.recommendation-invite p{max-width:620px;margin:0;color:#aaa596;font:10px/1.7 var(--sans)}
+.recommendation-invite>a{flex:0 0 auto;color:#d6b58d;font:8px var(--mono);letter-spacing:.08em;text-decoration:none;border-bottom:1px solid #b9956d;padding-bottom:7px}
+.recommendation-invite>a:hover{color:#f0e4d6}
+@media(max-width:850px){.collaboration-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.collaboration-grid{grid-template-columns:1fr}.collaboration-card{min-height:0}.recommendations-intro{padding:17px;gap:10px}.recommendations-symbol{font-size:48px}.recommendation-invite{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.recommendation-invite>a{transition:none}}
