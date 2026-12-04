@@ -713,3 +713,77 @@ main section[id]{scroll-margin-top:94px}
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
 }
+
+
+/* SCENE 26 — PERSONAL PHOTO BACKDROPS
+   Use the supplied heritage portraits as atmospheric backgrounds, not stock imagery. */
+.hero-stage{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#10120f;
+}
+.hero-stage::before{
+  content:"";
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(12,15,11,.96) 0%,rgba(12,15,11,.82) 42%,rgba(12,15,11,.48) 100%),
+    linear-gradient(0deg,rgba(12,15,11,.9),rgba(12,15,11,.12) 48%,rgba(12,15,11,.55)),
+    url("Nehru%20Jacket%20Portrait%20at%20an%20Indian%20Palace.png") center 34%/cover no-repeat;
+  opacity:.58;
+  transform:scale(1.015);
+}
+.hero-stage::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 78% 44%,rgba(201,243,106,.10),transparent 44%);
+}
+.hero-stage>.hero{background:transparent}
+.projects-hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-bottom:1px solid rgba(201,243,106,.18);
+  background:#10120f;
+}
+.projects-hero::before{
+  content:"";
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(12,15,11,.94) 0%,rgba(12,15,11,.76) 48%,rgba(12,15,11,.38) 100%),
+    linear-gradient(0deg,rgba(12,15,11,.82),rgba(12,15,11,.18)),
+    url("Heritage%20Balcony%20Portrait%20by%20the%20Lake.png") center 42%/cover no-repeat;
+  opacity:.68;
+}
+.projects-hero::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 82% 40%,rgba(233,166,106,.13),transparent 48%);
+}
+@media(max-width:720px){
+  .hero-stage::before{
+    background:
+      linear-gradient(180deg,rgba(12,15,11,.72),rgba(12,15,11,.92) 58%,#10120f 100%),
+      url("Nehru%20Jacket%20Portrait%20at%20an%20Indian%20Palace.png") 62% 24%/cover no-repeat;
+    opacity:.48;
+  }
+  .projects-hero::before{
+    background:
+      linear-gradient(180deg,rgba(12,15,11,.58),rgba(12,15,11,.90) 62%,#10120f 100%),
+      url("Heritage%20Balcony%20Portrait%20by%20the%20Lake.png") 62% 36%/cover no-repeat;
+    opacity:.56;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-stage::before,.projects-hero::before{transform:none}
+}
