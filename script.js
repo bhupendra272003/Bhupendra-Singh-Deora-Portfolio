@@ -6,22 +6,32 @@
       const open = menuButton.getAttribute('aria-expanded') === 'true';
       menuButton.setAttribute('aria-expanded', String(!open));
       nav.classList.toggle('open', !open);
+      menuButton.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
     });
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
       nav.classList.remove('open');
       menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
     }));
   }
 
   const filters = document.querySelectorAll('.filter');
   const projects = document.querySelectorAll('.project-card');
   filters.forEach(button => button.addEventListener('click', () => {
-    filters.forEach(item => item.classList.toggle('active', item === button));
+    filters.forEach(item => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
     const category = button.dataset.filter;
+    let visibleCount = 0;
     projects.forEach(card => {
       const show = category === 'all' || card.dataset.category === category;
       card.classList.toggle('is-hidden', !show);
+      if (show) visibleCount += 1;
     });
+    const status = document.querySelector('.filter-status');
+    if (status) status.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}`;
   }));
 
   const revealTargets = document.querySelectorAll('.section-heading, .project-card, .about-left, .about-right, .tool-card, .timeline-item, .book-art, .beyond-copy, .contact-section > *');
@@ -39,6 +49,15 @@
   } else {
     revealTargets.forEach(el => el.classList.add('visible'));
   }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav?.classList.contains('open')) {
+      nav.classList.remove('open');
+      menuButton?.setAttribute('aria-expanded', 'false');
+      menuButton?.setAttribute('aria-label', 'Open navigation');
+      menuButton?.focus();
+    }
+  });
 
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
