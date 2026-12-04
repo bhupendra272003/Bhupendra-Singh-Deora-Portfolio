@@ -89,6 +89,15 @@
   }, { passive: true });
   updateScrollProgress();
 
+  // Observatory planets are accessible links; this adds a subtle pointer response.
+  const observatory = document.querySelector('.observatory-sky');
+  if (observatory && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    observatory.querySelectorAll('.planet').forEach((planet, index) => {
+      planet.addEventListener('pointerenter', () => observatory.style.setProperty('--active-orbit', String(index + 1)));
+      planet.addEventListener('pointerleave', () => observatory.style.removeProperty('--active-orbit'));
+    });
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
