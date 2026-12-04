@@ -780,6 +780,80 @@
     biRender();
   }
 
+
+  // Excel-inspired workbook: filtering, sorting, conditional formatting, pivot summaries and formulas.
+  const excelStudio=document.querySelector('#excel-studio');
+  if(excelStudio){
+    const xlRows=[
+      {id:'ORD-201',region:'North',category:'Electronics',revenue:48500,days:3},{id:'ORD-202',region:'West',category:'Furniture',revenue:72000,days:5},
+      {id:'ORD-203',region:'South',category:'Fashion',revenue:18500,days:2},{id:'ORD-204',region:'East',category:'Grocery',revenue:12600,days:4},
+      {id:'ORD-205',region:'North',category:'Electronics',revenue:91000,days:6},{id:'ORD-206',region:'West',category:'Fashion',revenue:24300,days:3},
+      {id:'ORD-207',region:'South',category:'Furniture',revenue:56500,days:4},{id:'ORD-208',region:'East',category:'Electronics',revenue:83000,days:2},
+      {id:'ORD-209',region:'North',category:'Grocery',revenue:15700,days:3},{id:'ORD-210',region:'West',category:'Electronics',revenue:64200,days:4},
+      {id:'ORD-211',region:'South',category:'Fashion',revenue:39800,days:5},{id:'ORD-212',region:'East',category:'Furniture',revenue:51700,days:3},
+      {id:'ORD-213',region:'North',category:'Grocery',revenue:22400,days:2},{id:'ORD-214',region:'West',category:'Electronics',revenue:105000,days:4},
+      {id:'ORD-215',region:'South',category:'Fashion',revenue:28900,days:6},{id:'ORD-216',region:'East',category:'Furniture',revenue:67500,days:3}
+    ];
+    const xlRegion=excelStudio.querySelector('#xl-region'),xlCategory=excelStudio.querySelector('#xl-category'),xlSearch=excelStudio.querySelector('#xl-search'),xlPivot=excelStudio.querySelector('#xl-pivot');
+    let xlSort='id',xlDirection=1;
+    const xlMoney=value=>'₹'+Number(value).toLocaleString('en-IN',{maximumFractionDigits:0});
+    const xlVisible=()=>xlRows.filter(row=>(xlRegion.value==='All'||row.region===xlRegion.value)&&(xlCategory.value==='All'||row.category===xlCategory.value)&&(!xlSearch.value.trim()||[row.id,row.region,row.category].join(' ').toLowerCase().includes(xlSearch.value.trim().toLowerCase())));
+    const xlEl=(tag,cls,value)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=value;return el;};
+    const xlRender=()=>{
+      const rows=xlVisible(),total=rows.reduce((sum,row)=>sum+row.revenue,0),average=rows.length?total/rows.length:0,max=Math.max(1,...rows.map(row=>row.revenue));
+      excelStudio.querySelector('#xl-count').textContent=rows.length;
+      excelStudio.querySelector('#xl-revenue').textContent=xlMoney(total);
+      excelStudio.querySelector('#xl-average').textContent=xlMoney(average);
+      const sorted=rows.slice().sort((a,b)=>{const left=a[xlSort],right=b[xlSort];return (typeof left==='number'?left-right:String(left).localeCompare(String(right)))*xlDirection;});
+      const body=excelStudio.querySelector('#xl-body');body.replaceChildren();
+      sorted.forEach(row=>{
+        const tr=document.createElement('tr');
+        [['id',row.id],['region',row.region],['category',row.category],['revenue',xlMoney(row.revenue)],['days',row.days+' days']].forEach(([key,value])=>{
+          const td=xlEl('td','',String(value));
+          if(key==='revenue'){td.classList.add('xl-revenue-cell',row.revenue>=max*.65?'xl-high':'xl-low');td.style.setProperty('--cell-fill',(row.revenue/max*100).toFixed(1)+'%');}
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      if(!sorted.length){const tr=document.createElement('tr'),td=xlEl('td','','No rows match these filters.');td.colSpan=5;tr.appendChild(td);body.appendChild(tr);}
+      excelStudio.querySelector('#xl-status').textContent='Showing '+rows.length+' of '+xlRows.length+' records. Sorted by '+xlSort.toUpperCase()+' ('+(xlDirection===1?'ascending':'descending')+').';
+      const groupKey=xlPivot.value,groups=new Map();
+      rows.forEach(row=>groups.set(row[groupKey],(groups.get(row[groupKey])||0)+row.revenue));
+      const entries=[...groups.entries()].sort((a,b)=>b[1]-a[1]),groupMax=Math.max(1,...entries.map(entry=>entry[1]));
+      const output=excelStudio.querySelector('#xl-pivot-output');output.replaceChildren();
+      entries.forEach(([name,value])=>{const line=xlEl('div','xl-pivot-row');line.appendChild(xlEl('span','',name));const track=xlEl('div','xl-pivot-track'),fill=xlEl('i');fill.style.width=(value/groupMax*100)+'%';track.appendChild(fill);line.appendChild(track);line.appendChild(xlEl('b','',xlMoney(value)));output.appendChild(line);});
+      if(!entries.length)output.appendChild(xlEl('p','','No data to summarise.'));
+    };
+    const xlCalculate=()=>{
+      const formula=excelStudio.querySelector('#xl-formula').value.trim().replace(/^=/,'').trim();
+      const result=excelStudio.querySelector('#xl-formula-result'),rows=xlVisible();
+      const match=formula.match(/^(SUM|AVERAGE|COUNT|MIN|MAX)\s*\(\s*(revenue|days)\s*\)$/i);
+      const countif=formula.match(/^COUNTIF\s*\(\s*(region|category)\s*,\s*["']([^"']+)["']\s*\)$/i);
+      if(match){
+        const fn=match[1].toUpperCase(),field=match[2].toLowerCase(),values=rows.map(row=>row[field]);
+        let value=0;
+        if(fn==='SUM')value=values.reduce((sum,n)=>sum+n,0);
+        if(fn==='AVERAGE')value=values.length?values.reduce((sum,n)=>sum+n,0)/values.length:0;
+        if(fn==='COUNT')value=values.length;
+        if(fn==='MIN')value=values.length?Math.min(...values):0;
+        if(fn==='MAX')value=values.length?Math.max(...values):0;
+        result.textContent=fn+' of '+field+' = '+(field==='revenue'?xlMoney(value):Number(value.toFixed(2)));
+        return;
+      }
+      if(countif){const amount=rows.filter(row=>row[countif[1].toLowerCase()].toLowerCase()===countif[2].toLowerCase()).length;result.textContent='COUNTIF = '+amount+' matching record(s)';return;}
+      result.textContent='Formula not supported. Try =SUM(revenue), =AVERAGE(days), or =COUNTIF(region,"North").';
+    };
+    [xlRegion,xlCategory].forEach(select=>select.addEventListener('change',xlRender));
+    xlSearch.addEventListener('input',xlRender);xlPivot.addEventListener('change',xlRender);
+    excelStudio.querySelectorAll('[data-xl-sort]').forEach(button=>button.addEventListener('click',()=>{
+      const key=button.dataset.xlSort;if(xlSort===key)xlDirection*=-1;else{xlSort=key;xlDirection=1;}xlRender();
+    }));
+    excelStudio.querySelector('#xl-reset').addEventListener('click',()=>{xlRegion.value='All';xlCategory.value='All';xlSearch.value='';xlSort='id';xlDirection=1;xlRender();});
+    excelStudio.querySelector('#xl-calculate').addEventListener('click',xlCalculate);
+    excelStudio.querySelector('#xl-formula').addEventListener('keydown',event=>{if(event.key==='Enter')xlCalculate();});
+    xlRender();
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
