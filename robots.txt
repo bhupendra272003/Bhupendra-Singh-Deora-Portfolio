@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bhupendra272003.github.io/Bhupendra-Singh-Deora-Portfolio/sitemap.xml
