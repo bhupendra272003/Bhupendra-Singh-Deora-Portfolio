@@ -29,7 +29,7 @@ function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 form?.addEventListener('submit',e=>{e.preventDefault();runCommand(input.value);input.value=''});
 $$('[data-command]').forEach(b=>b.addEventListener('click',()=>runCommand(b.dataset.command)));
 $('#copyHandle')?.addEventListener('click',async()=>{const status=$('#copyStatus');try{await navigator.clipboard.writeText('bhupendra272003');status.textContent='GitHub handle copied.'}catch{status.textContent='GitHub: bhupendra272003'}});
-const hint=$('#commandHint'),palette=$('#quickPalette'),paletteInput=$('#paletteInput'),paletteButtons=$('[data-jump]');
+const hint=$('#commandHint'),palette=$('#quickPalette'),paletteInput=$('#paletteInput'),paletteButtons=$$('[data-jump]');
 function openPalette(){palette?.classList.add('open');palette?.setAttribute('aria-hidden','false');paletteInput?.focus()}
 function closePalette(){palette?.classList.remove('open');palette?.setAttribute('aria-hidden','true');if(paletteInput)paletteInput.value='';paletteButtons.forEach(b=>b.hidden=false);hint?.focus()}
 hint?.addEventListener('click',openPalette);$('#quickPalette')?.addEventListener('click',e=>{if(e.target===palette)closePalette()});
