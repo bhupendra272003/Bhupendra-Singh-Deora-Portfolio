@@ -1088,3 +1088,29 @@
   });
   render();
 })();
+
+/* SCENE 22 — CONTACT INTRO TEMPLATE */
+(()=>{
+  const button=document.getElementById('copy-contact-intro');
+  const status=document.getElementById('contact-copy-status');
+  if(!button||!status)return;
+  const message='Hi Bhupendra,\n\nI came across your portfolio and would like to connect about [role / project / collaboration]. The opportunity involves [brief context].\n\nWould you be available to discuss the details?';
+  async function copyText(){
+    try{
+      if(navigator.clipboard&&window.isSecureContext){
+        await navigator.clipboard.writeText(message);
+      }else{
+        const field=document.createElement('textarea');
+        field.value=message;field.setAttribute('readonly','');
+        field.style.position='fixed';field.style.opacity='0';
+        document.body.appendChild(field);field.select();
+        const copied=document.execCommand('copy');field.remove();
+        if(!copied)throw new Error('Copy unavailable');
+      }
+      status.textContent='Copied. Personalise the bracketed details before sending.';
+    }catch(_){
+      status.textContent='Copy was blocked by this browser. Select and copy the template above.';
+    }
+  }
+  button.addEventListener('click',copyText);
+})();
