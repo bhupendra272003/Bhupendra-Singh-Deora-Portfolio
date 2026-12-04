@@ -18,7 +18,7 @@
     <a class="brand" href="#top" aria-label="Bhupendra home"><span class="brand-mark">B<span>.</span></span><span>BHUPENDRA<br><small>SINGH DEORA</small></span></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#work">Work <sup>04</sup></a><a href="#observatory">Observatory</a><a href="#data-gallery">Gallery</a><a href="#analyst-lab">Analyst Lab</a><a href="#sql-playground">SQL Lab</a><a href="projects.html">Projects ↗</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#journey">Journey</a>
+      <a href="#work">Work <sup>04</sup></a><a href="#observatory">Observatory</a><a href="#data-gallery">Gallery</a><a href="#analyst-lab">Analyst Lab</a><a href="#sql-playground">SQL Lab</a><a href="#python-lab">Python Lab</a><a href="projects.html">Projects ↗</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#journey">Journey</a>
       <a class="nav-contact" href="https://www.linkedin.com/in/bhupendra-singh-deora/" target="_blank" rel="noreferrer">Let's connect <span>↗</span></a>
     </nav>
   </header>
@@ -181,6 +181,38 @@ ORDER BY customers DESC;</textarea>
           </div>
           <p id="sql-supported" class="sql-support-note">Supported practice syntax: SELECT, DISTINCT, WHERE (AND/OR), INNER/LEFT JOIN, GROUP BY, COUNT, SUM, AVG, MIN, MAX, ORDER BY and LIMIT. This is a learning subset, not a full MySQL server.</p>
           <div class="sql-sample-note"><span>SAMPLE DATABASE / SYNTHETIC RECORDS</span><span>NO REAL CUSTOMER INFORMATION</span></div>
+        </div>
+
+        <div class="python-lab" id="python-lab" aria-labelledby="python-lab-title">
+          <div class="sql-heading"><div><span class="lab-insight-label">SCENE 13 / PROFILE. CLEAN. TRANSFORM.</span><h3 id="python-lab-title">The data cleaning <em>studio.</em></h3><p>A hands-on, Python-inspired data preparation demo. Load a CSV, inspect quality issues, remove duplicate records, handle missing values and compare the results.</p></div><div class="sql-engine-mark"><b>Py</b><span>DATA<br>PREP LAB</span></div></div>
+          <div class="python-toolbar">
+            <div><span class="python-toolbar-label">YOUR DATASET</span><p id="py-file-name">Sample retail orders · 10 rows</p></div>
+            <label class="csv-upload-button py-upload-label" for="py-file">UPLOAD CSV <span>＋</span></label><input id="py-file" type="file" accept=".csv,text/csv" hidden>
+            <button type="button" class="lab-reset" id="py-reset">RESET SAMPLE ↺</button>
+          </div>
+          <div class="python-kpis" aria-live="polite">
+            <div><span>ROWS</span><b id="py-rows">10</b><small>Current records</small></div>
+            <div><span>DUPLICATE ROWS</span><b id="py-duplicates">2</b><small>Exact row matches</small></div>
+            <div><span>MISSING CELLS</span><b id="py-missing">5</b><small>Empty values</small></div>
+            <div><span>COLUMNS</span><b id="py-columns">5</b><small>Detected fields</small></div>
+          </div>
+          <div class="python-workbench">
+            <div class="python-operations">
+              <div class="sql-schema-title"><span>DATA QUALITY ACTIONS</span><small>LOCAL ONLY</small></div>
+              <button type="button" id="py-remove-duplicates"><span><b>01</b> Remove duplicates</span><small>Keep first matching row</small></button>
+              <button type="button" id="py-fill-missing"><span><b>02</b> Fill missing values</span><small>Median for numbers · mode for text</small></button>
+              <button type="button" id="py-trim-text"><span><b>03</b> Trim text fields</span><small>Remove leading / trailing spaces</small></button>
+              <button type="button" id="py-clean-all" class="py-clean-all"><span>RUN ALL CLEANING <b>↗</b></span><small>Apply all three steps in sequence</small></button>
+              <div class="py-download-wrap"><button type="button" id="py-download" class="lab-reset" disabled>DOWNLOAD CLEAN CSV ↓</button></div>
+            </div>
+            <div class="python-preview">
+              <div class="sql-editor-top"><span><i></i> DATA PREVIEW</span><span id="py-preview-mode">BEFORE CLEANING</span></div>
+              <div class="lab-table-wrap py-table-wrap"><table class="lab-table"><thead id="py-head"></thead><tbody id="py-body"></tbody></table></div>
+              <p class="csv-preview-note" id="py-message" role="status" aria-live="polite">Sample data includes intentional duplicate rows and missing values. Try the cleaning actions to see the difference.</p>
+            </div>
+          </div>
+          <div class="py-footer"><span>PYTHON / PANDAS-INSPIRED WORKFLOW</span><span>CSV PROCESSING STAYS IN THIS BROWSER</span></div>
+          <noscript><p>This data cleaning studio requires JavaScript to be enabled.</p></noscript>
         </div>
     </section>
 
