@@ -29,7 +29,12 @@ function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 form?.addEventListener('submit',e=>{e.preventDefault();runCommand(input.value);input.value=''});
 $$('[data-command]').forEach(b=>b.addEventListener('click',()=>runCommand(b.dataset.command)));
 $('#copyHandle')?.addEventListener('click',async()=>{const status=$('#copyStatus');try{await navigator.clipboard.writeText('bhupendra272003');status.textContent='GitHub handle copied.'}catch{status.textContent='GitHub: bhupendra272003'}});
-const hint=$('#commandHint');hint?.addEventListener('click',()=>{const cmd=prompt('Quick navigation: type work, stack, about or contact');const target={work:'#work',stack:'#stack',about:'#about',contact:'#contact'}[cmd?.trim().toLowerCase()];if(target)$(target)?.scrollIntoView({behavior:'smooth'})});
-addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();hint?.click()}});
+const hint=$('#commandHint'),palette=$('#quickPalette'),paletteInput=$('#paletteInput'),paletteButtons=$('[data-jump]');
+function openPalette(){palette?.classList.add('open');palette?.setAttribute('aria-hidden','false');paletteInput?.focus()}
+function closePalette(){palette?.classList.remove('open');palette?.setAttribute('aria-hidden','true');if(paletteInput)paletteInput.value='';paletteButtons.forEach(b=>b.hidden=false);hint?.focus()}
+hint?.addEventListener('click',openPalette);$('#quickPalette')?.addEventListener('click',e=>{if(e.target===palette)closePalette()});
+paletteInput?.addEventListener('input',()=>{const q=paletteInput.value.toLowerCase();paletteButtons.forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q))});
+paletteButtons.forEach(b=>b.addEventListener('click',()=>{const dest=b.dataset.jump;closePalette();if(dest.endsWith('.html'))location.href=dest;else $(dest)?.scrollIntoView({behavior:'smooth'})}));
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette()}if(e.key==='Escape'&&palette?.classList.contains('open'))closePalette()});
 $$('.project-visual').forEach(el=>{el.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--mx',x.toFixed(2));el.style.setProperty('--my',y.toFixed(2))});el.addEventListener('pointerleave',()=>{el.style.removeProperty('--mx');el.style.removeProperty('--my')})});
 })();
