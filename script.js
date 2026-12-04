@@ -854,6 +854,92 @@
     xlRender();
   }
 
+
+  // Interview simulator: guided keyword self-check, timed practice and session-only progress.
+  const interviewSimulator=document.querySelector('#interview-simulator');
+  if(interviewSimulator){
+    const ivQuestions=[
+      {id:'ex1',category:'Excel',level:'FUNDAMENTALS',question:'How would you find and remove duplicate records in Excel?',context:'Describe a safe workflow before changing a reporting dataset.',points:['identify duplicate key','conditional formatting','remove duplicates','keep a backup','validate row count'],answer:'First identify the business key that defines a duplicate, then inspect flagged records with Conditional Formatting or COUNTIF. Keep a copy of the original data, use Data → Remove Duplicates on the correct columns, and compare row counts and key totals afterwards.'},
+      {id:'ex2',category:'Excel',level:'LOOKUPS',question:'What is the difference between VLOOKUP and XLOOKUP?',context:'Explain which one you would choose in a modern Excel workbook.',points:['lookup value','return array','left or right','exact match default','not found handling'],answer:'VLOOKUP searches the first column of a table and returns a value from a column to its right using a column index. XLOOKUP separates the lookup and return arrays, can return values from either side, uses exact match by default and supports a not-found result.'},
+      {id:'ex3',category:'Excel',level:'AGGREGATION',question:'When would you use SUMIF instead of SUM?',context:'Give an example of summarising sales by region.',points:['conditional sum','criteria range','criteria','sum range','region'],answer:'SUM adds all numeric values in a range. SUMIF adds values only when a related range meets one condition. For example, =SUMIF(B2:B100,"North",E2:E100) totals the revenue in column E for rows where the region in column B is North.'},
+      {id:'sq1',category:'SQL',level:'QUERYING',question:'What is the difference between WHERE and HAVING?',context:'Explain how each clause behaves in a grouped query.',points:['where filters rows','before group by','having filters groups','after aggregation','aggregate condition'],answer:'WHERE filters individual rows before GROUP BY and aggregation. HAVING filters grouped results after aggregation, so it can use aggregate expressions such as COUNT(*) or SUM(amount).'},
+      {id:'sq2',category:'SQL',level:'JOINS',question:'Explain INNER JOIN versus LEFT JOIN.',context:'Use a customers table and an orders table in your example.',points:['matching rows','inner join','all left rows','unmatched right values null','join key'],answer:'INNER JOIN returns only records with matching join keys in both tables. LEFT JOIN returns every row from the left table and matching rows from the right; when no match exists, right-side columns are NULL. I would use LEFT JOIN to find customers who have not placed orders.'},
+      {id:'sq3',category:'SQL',level:'DATA QUALITY',question:'How would you identify duplicate customer IDs in SQL?',context:'Describe the query pattern and how you would validate the result.',points:['group by customer id','count','having count greater than one','inspect records','do not delete blindly'],answer:'Group the data by customer_id and use HAVING COUNT(*) > 1 to find IDs that occur more than once. Then inspect the full records to understand whether they are true duplicates or valid multiple records before deciding how to resolve them.'},
+      {id:'pb1',category:'Power BI',level:'DATA MODEL',question:'What is a one-to-many relationship in Power BI?',context:'Explain it with a Customers table and an Orders table.',points:['one unique side','many related rows','customer id key','filter propagation','dimension fact'],answer:'A one-to-many relationship connects a unique key on the one side, such as Customers[CustomerID], to repeated foreign-key values on the many side, such as Orders[CustomerID]. It lets filters from the customer dimension flow to related order records.'},
+      {id:'pb2',category:'Power BI',level:'DAX',question:'What is the difference between a measure and a calculated column?',context:'Mention when the calculation happens and how it responds to filters.',points:['measure evaluated on demand','filter context','calculated column row by row','stored in model','aggregation example'],answer:'A calculated column is evaluated row by row during data refresh and stored in the model. A measure is evaluated when a visual queries it and responds to filter context. I would use a measure for dynamic totals such as Total Sales = SUM(Sales[Amount]).'},
+      {id:'pb3',category:'Power BI',level:'REPORTING',question:'How would you investigate a sudden increase in delivery delays?',context:'Outline the report visuals and dimensions you would inspect.',points:['define delay KPI','compare time periods','segment region carrier','drill through orders','validate source data'],answer:'First define the delay KPI consistently, then compare the current period with a suitable baseline. Segment by region, carrier, route and order type, drill into affected records, and validate source timestamps and data quality before explaining the cause.'},
+      {id:'py1',category:'Python',level:'PANDAS',question:'How would you inspect a new CSV dataset using pandas?',context:'Name useful commands and explain what each tells you.',points:['read_csv','head','info','describe','isna'],answer:'I would load it with pandas.read_csv(), inspect sample rows with head(), review data types and non-null counts with info(), examine numeric distributions with describe(), and quantify missing values with isna().sum(). I would also check duplicates and key columns.'},
+      {id:'py2',category:'Python',level:'CLEANING',question:'How would you handle missing values in a dataset?',context:'Explain why one filling method should not be applied to every column.',points:['measure missingness','understand reason','numeric median','categorical mode or unknown','document decision'],answer:'I would profile missingness first and understand why values are absent. Depending on the field and business meaning, I might use a median for skewed numeric data, a mode or explicit Unknown category for categorical data, or leave values missing. I would document the choice and validate its impact.'},
+      {id:'py3',category:'Python',level:'TRANSFORM',question:'How would you group sales by region using pandas?',context:'Explain the purpose of groupby and an aggregation.',points:['groupby region','aggregate','sum sales','reset_index optional','validate totals'],answer:'I would use df.groupby("region", as_index=False)["sales"].sum() to create a regional sales summary. I would compare the sum of the grouped result with the original sales total to validate the transformation.'}
+    ];
+    const ivCategories=['All','Excel','SQL','Power BI','Python'];
+    let ivCategory='All',ivIndex=0,ivTimer=null,ivSeconds=90;
+    const ivChecked=new Set(),ivConfident=new Set(),ivMastered=new Set();
+    const ivEl=id=>interviewSimulator.querySelector('#'+id);
+    const ivVisible=()=>ivQuestions.filter(q=>ivCategory==='All'||q.category===ivCategory);
+    const ivStopTimer=()=>{if(ivTimer!==null){clearInterval(ivTimer);ivTimer=null;}};
+    const ivUpdateProgress=()=>{
+      ivEl('iv-progress-text').textContent=ivChecked.size+' / '+ivQuestions.length;
+      ivEl('iv-progress-bar').style.width=(ivChecked.size/ivQuestions.length*100)+'%';
+      ivEl('iv-practised').textContent=ivMastered.size;
+      ivEl('iv-confident').textContent=ivConfident.size;
+      const covered=new Set(ivMastered.size?[...ivQuestions.filter(q=>ivMastered.has(q.id)).map(q=>q.category)]:[]);
+      ivEl('iv-skills').textContent=covered.size+' / 4';
+    };
+    const ivRender=()=>{
+      const list=ivVisible(),q=list[ivIndex];
+      ivStopTimer();ivSeconds=90;ivEl('iv-time').textContent='01:30';ivEl('iv-timer').textContent='START 90s TIMER';
+      ivEl('iv-category-name').textContent=ivCategory==='All'?'All skills':ivCategory;
+      ivEl('iv-topic').textContent=q.category.toUpperCase()+' / '+q.level;
+      ivEl('iv-question-count').textContent='QUESTION '+String(ivIndex+1).padStart(2,'0')+' / '+list.length;
+      ivEl('iv-question').textContent=q.question;ivEl('iv-context').textContent=q.context;
+      ivEl('iv-answer').value='';
+      ivEl('iv-feedback').hidden=true;ivEl('iv-model').hidden=true;
+      ivEl('iv-previous').disabled=ivIndex===0;ivEl('iv-next').disabled=ivIndex===list.length-1;
+      ivEl('iv-mastered').textContent=ivMastered.has(q.id)?'PRACTISED ✓':'MARK AS PRACTISED ✓';
+      ivEl('iv-mastered').setAttribute('aria-pressed',String(ivMastered.has(q.id)));
+      ivUpdateProgress();
+    };
+    const ivCheck=()=>{
+      const q=ivVisible()[ivIndex],answer=ivEl('iv-answer').value.trim().toLowerCase();
+      if(!answer){ivEl('iv-feedback').hidden=false;ivEl('iv-feedback').textContent='Write your answer first, then check it against the key points.';return;}
+      const matched=q.points.filter(point=>point.split(' ').every(word=>answer.includes(word)));
+      const missing=q.points.filter(point=>!matched.includes(point));
+      const ratio=matched.length/q.points.length;
+      ivChecked.add(q.id);if(ratio>=.5)ivConfident.add(q.id);else ivConfident.delete(q.id);
+      const feedback=ivEl('iv-feedback');feedback.replaceChildren();feedback.hidden=false;
+      const title=document.createElement('strong');title.textContent='KEY-POINT REVIEW · '+matched.length+'/'+q.points.length+' MATCHED';feedback.appendChild(title);
+      const intro=document.createElement('p');intro.textContent=ratio>=.8?'Strong coverage. Make sure you can explain each point with a practical example.':ratio>=.5?'Good start. Strengthen the answer by covering the remaining concepts.':'Use the missed points below to structure a clearer answer.';feedback.appendChild(intro);
+      const good=document.createElement('p');good.textContent='Covered: '+(matched.length?matched.join(' · '):'No exact key phrases detected');feedback.appendChild(good);
+      const gap=document.createElement('p');gap.textContent='Review: '+(missing.length?missing.join(' · '):'All key points represented');feedback.appendChild(gap);
+      ivEl('iv-model-text').textContent=q.answer;ivEl('iv-model').hidden=false;ivUpdateProgress();
+    };
+    interviewSimulator.querySelectorAll('[data-iv-category]').forEach(button=>button.addEventListener('click',()=>{
+      ivCategory=button.dataset.ivCategory;ivIndex=0;
+      interviewSimulator.querySelectorAll('[data-iv-category]').forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active));});
+      ivRender();
+    }));
+    ivEl('iv-check').addEventListener('click',ivCheck);
+    ivEl('iv-next').addEventListener('click',()=>{if(ivIndex<ivVisible().length-1){ivIndex+=1;ivRender();}});
+    ivEl('iv-previous').addEventListener('click',()=>{if(ivIndex>0){ivIndex-=1;ivRender();}});
+    ivEl('iv-mastered').addEventListener('click',()=>{
+      const q=ivVisible()[ivIndex];
+      if(ivMastered.has(q.id))ivMastered.delete(q.id);else ivMastered.add(q.id);
+      ivEl('iv-mastered').textContent=ivMastered.has(q.id)?'PRACTISED ✓':'MARK AS PRACTISED ✓';
+      ivEl('iv-mastered').setAttribute('aria-pressed',String(ivMastered.has(q.id)));ivUpdateProgress();
+    });
+    ivEl('iv-timer').addEventListener('click',()=>{
+      if(ivTimer!==null){ivStopTimer();ivEl('iv-timer').textContent='RESUME TIMER';return;}
+      if(ivSeconds<=0)ivSeconds=90;
+      ivEl('iv-timer').textContent='PAUSE TIMER';
+      ivTimer=setInterval(()=>{
+        ivSeconds-=1;ivEl('iv-time').textContent=String(Math.floor(ivSeconds/60)).padStart(2,'0')+':'+String(ivSeconds%60).padStart(2,'0');
+        if(ivSeconds<=0){ivStopTimer();ivEl('iv-timer').textContent='RESTART 90s TIMER';ivEl('iv-feedback').hidden=false;ivEl('iv-feedback').textContent='Time is up. Review your response and compare it with the key points.';}
+      },1000);
+    });
+    ivRender();
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
