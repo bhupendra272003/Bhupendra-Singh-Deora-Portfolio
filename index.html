@@ -18,7 +18,7 @@
     <a class="brand" href="#top" aria-label="Bhupendra home"><span class="brand-mark">B<span>.</span></span><span>BHUPENDRA<br><small>SINGH DEORA</small></span></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#work">Work <sup>04</sup></a><a href="#observatory">Observatory</a><a href="#data-gallery">Gallery</a><a href="#analyst-lab">Analyst Lab</a><a href="#sql-playground">SQL Lab</a><a href="#python-lab">Python Lab</a><a href="projects.html">Projects ↗</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#journey">Journey</a>
+      <a href="#work">Work <sup>04</sup></a><a href="#observatory">Observatory</a><a href="#data-gallery">Gallery</a><a href="#analyst-lab">Analyst Lab</a><a href="#sql-playground">SQL Lab</a><a href="#python-lab">Python Lab</a><a href="#powerbi-dashboard">BI Dashboard</a><a href="projects.html">Projects ↗</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#journey">Journey</a>
       <a class="nav-contact" href="https://www.linkedin.com/in/bhupendra-singh-deora/" target="_blank" rel="noreferrer">Let's connect <span>↗</span></a>
     </nav>
   </header>
@@ -213,6 +213,33 @@ ORDER BY customers DESC;</textarea>
           </div>
           <div class="py-footer"><span>PYTHON / PANDAS-INSPIRED WORKFLOW</span><span>CSV PROCESSING STAYS IN THIS BROWSER</span></div>
           <noscript><p>This data cleaning studio requires JavaScript to be enabled.</p></noscript>
+        </div>
+
+        <div class="bi-dashboard" id="powerbi-dashboard" aria-labelledby="bi-title">
+          <div class="sql-heading"><div><span class="lab-insight-label">SCENE 14 / MONITOR. FILTER. DISCOVER.</span><h3 id="bi-title">The business <em>intelligence desk.</em></h3><p>Explore a sample operations dashboard. Change the slicers to recalculate the KPIs, monthly trend and regional performance.</p></div><div class="sql-engine-mark"><b>BI</b><span>LIVE<br>REPORT</span></div></div>
+          <div class="bi-report-bar"><div><span class="bi-overline">OPERATIONS PERFORMANCE</span><b>Order & delivery overview</b></div><span class="bi-data-tag">SYNTHETIC DEMO DATA</span></div>
+          <div class="bi-filters" aria-label="Dashboard filters">
+            <label>REGION<select id="bi-region"><option value="All">All regions</option><option>North</option><option>West</option><option>South</option><option>East</option></select></label>
+            <label>SEGMENT<select id="bi-segment"><option value="All">All segments</option><option>Retail</option><option>Corporate</option><option>Consumer</option></select></label>
+            <label>YEAR<select id="bi-year"><option value="All">All years</option><option value="2025">2025</option><option value="2026">2026</option></select></label>
+            <button type="button" id="bi-reset" class="lab-reset">CLEAR FILTERS ↺</button>
+          </div>
+          <div class="bi-kpis" aria-live="polite">
+            <div><span>TOTAL REVENUE</span><b id="bi-revenue">₹0</b><small id="bi-revenue-note">Across filtered orders</small></div>
+            <div><span>ORDERS</span><b id="bi-orders">0</b><small>Order records</small></div>
+            <div><span>AVG. DELIVERY</span><b id="bi-delivery">0 days</b><small>Mean delivery duration</small></div>
+            <div><span>ON-TIME RATE</span><b id="bi-ontime">0%</b><small>Delivered within 4 days</small></div>
+          </div>
+          <div class="bi-charts">
+            <article class="bi-chart-card"><div class="bi-chart-heading"><div><span>REVENUE TREND</span><b>Monthly performance</b></div><small>₹ REVENUE</small></div><div class="bi-bars" id="bi-month-chart" role="img" aria-label="Monthly revenue bar chart"></div></article>
+            <article class="bi-chart-card"><div class="bi-chart-heading"><div><span>REGIONAL MIX</span><b>Revenue by region</b></div><small>SHARE</small></div><div id="bi-region-chart" class="bi-region-chart"></div></article>
+          </div>
+          <div class="bi-bottom-grid">
+            <article class="bi-chart-card"><div class="bi-chart-heading"><div><span>CATEGORY PERFORMANCE</span><b>Top categories</b></div><small>₹ REVENUE</small></div><div id="bi-category-chart" class="bi-category-chart"></div></article>
+            <article class="bi-chart-card"><div class="bi-chart-heading"><div><span>DETAIL VIEW</span><b>Filtered orders</b></div><small id="bi-detail-count">0 ROWS</small></div><div class="lab-table-wrap bi-table-wrap"><table class="lab-table"><thead><tr><th>ORDER</th><th>REGION</th><th>CATEGORY</th><th>REVENUE</th><th>DAYS</th></tr></thead><tbody id="bi-table-body"></tbody></table></div></article>
+          </div>
+          <p class="bi-footnote" id="bi-status" role="status" aria-live="polite">Showing all sample records. Filters update every visual locally; no external data connection is used.</p>
+          <div class="py-footer"><span>POWER BI-INSPIRED INTERACTIVE REPORT</span><span>ILLUSTRATIVE DATA / NOT BUSINESS ACTUALS</span></div>
         </div>
     </section>
 
