@@ -43,4 +43,17 @@ paletteInput?.addEventListener('input',()=>{const q=paletteInput.value.toLowerCa
 paletteButtons.forEach(b=>b.addEventListener('click',()=>{const dest=b.dataset.jump;closePalette();if(dest.endsWith('.html'))location.href=dest;else $(dest)?.scrollIntoView({behavior:'smooth'})}));
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette()}if(e.key==='Escape'&&palette?.classList.contains('open'))closePalette()});
 $$('.project-visual').forEach(el=>{el.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--mx',x.toFixed(2));el.style.setProperty('--my',y.toFixed(2))});el.addEventListener('pointerleave',()=>{el.style.removeProperty('--mx');el.style.removeProperty('--my')})});
+// Progressive reveal: content remains visible if IntersectionObserver is unavailable.
+const revealTargets=$$('.hero-main,.hero-side,.section-top,.project-card,.terminal-layout>*,.stack-card,.journey-item,.about-layout>*,.contact-section>*,.case-study,.project-method>*');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+  revealTargets.forEach(el=>el.classList.add('reveal'));
+  document.documentElement.classList.add('reveal-ready');
+  const revealObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+  revealTargets.forEach(el=>revealObserver.observe(el));
+}
+
 })();
