@@ -787,3 +787,35 @@ main section[id]{scroll-margin-top:94px}
 @media(prefers-reduced-motion:reduce){
   .hero-stage::before,.projects-hero::before{transform:none}
 }
+
+
+/* SCENE 27 — SITE-WIDE HERITAGE ATMOSPHERE */
+body{position:relative;isolation:isolate}
+body::before{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(12,15,11,.88),rgba(12,15,11,.94)),
+    url("Nehru%20Jacket%20Portrait%20at%20an%20Indian%20Palace.png") left center/50% 100% no-repeat,
+    url("Heritage%20Balcony%20Portrait%20by%20the%20Lake.png") right center/50% 100% no-repeat;
+  opacity:.24;
+}
+body::after{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 35%,transparent 0%,rgba(8,10,7,.28) 78%);
+}
+@media(max-width:720px){
+  body::before{
+    background:
+      linear-gradient(180deg,rgba(12,15,11,.91),rgba(12,15,11,.96)),
+      url("Heritage%20Balcony%20Portrait%20by%20the%20Lake.png") center/cover no-repeat;
+    opacity:.20;
+  }
+}
