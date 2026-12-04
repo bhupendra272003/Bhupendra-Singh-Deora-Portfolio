@@ -199,6 +199,210 @@
     renderLab();
   }
 
+
+  // CSV Studio: files are read locally with FileReader; no upload or network request is made.
+  const csvInput = document.querySelector('#csv-upload');
+  if (csvInput) {
+    const fileName = document.querySelector('#csv-file-name');
+    const message = document.querySelector('#csv-message');
+    const workspace = document.querySelector('#csv-workspace');
+    const rowTotal = document.querySelector('#csv-row-total');
+    const columnTotal = document.querySelector('#csv-column-total');
+    const filterColumn = document.querySelector('#csv-filter-column');
+    const filterValue = document.querySelector('#csv-filter-value');
+    const numberColumn = document.querySelector('#csv-number-column');
+    const insight = document.querySelector('#csv-insight-card');
+    const previewHead = document.querySelector('#csv-preview-head');
+    const previewBody = document.querySelector('#csv-preview-body');
+    const previewCount = document.querySelector('#csv-preview-count');
+    let csvHeaders = [];
+    let csvRecords = [];
+    let numericColumns = [];
+
+    const setCsvMessage = (text, kind='') => {
+      message.textContent = text;
+      message.className = 'csv-message' + (kind ? ' is-' + kind : '');
+    };
+    const parseCsv = source => {
+      const rows = [];
+      let row = [], field = '', quoted = false;
+      for (let i = 0; i < source.length; i += 1) {
+        const char = source[i];
+        if (quoted) {
+          if (char === '"' && source[i + 1] === '"') { field += '"'; i += 1; }
+          else if (char === '"') quoted = false;
+          else field += char;
+        } else if (char === '"' && field.length === 0) quoted = true;
+        else if (char === ',') { row.push(field); field = ''; }
+        else if (char === '\n' || char === '\r') {
+          row.push(field); field = '';
+          if (row.some(value => value.trim() !== '')) rows.push(row);
+          row = [];
+          if (char === '\r' && source[i + 1] === '\n') i += 1;
+        } else field += char;
+      }
+      if (quoted) throw new Error('This CSV has an unclosed quoted field. Please check the file and try again.');
+      row.push(field);
+      if (row.some(value => value.trim() !== '')) rows.push(row);
+      return rows;
+    };
+    const numericValue = value => {
+      const clean = String(value ?? '').trim().replace(/[,₹$€£\s]/g, '');
+      if (!clean || !/^-?(?:\d+\.?\d*|\.\d+)$/.test(clean)) return null;
+      const number = Number(clean);
+      return Number.isFinite(number) ? number : null;
+    };
+    const addOption = (select, label, value) => {
+      const option = document.createElement('option');
+      option.textContent = label;
+      option.value = value;
+      select.appendChild(option);
+    };
+    const makeCell = (tag, value, className='') => {
+      const cell = document.createElement(tag);
+      cell.textContent = value;
+      if (className) cell.className = className;
+      return cell;
+    };
+    const currentRecords = () => {
+      const col = filterColumn.value;
+      const wanted = filterValue.value;
+      if (!col || !wanted) return csvRecords;
+      const index = Number(col);
+      return csvRecords.filter(record => record[index] === wanted);
+    };
+    const renderCsvPreview = () => {
+      const filtered = currentRecords();
+      const shownHeaders = csvHeaders.slice(0, 8);
+      previewHead.replaceChildren();
+      previewBody.replaceChildren();
+      const headerRow = document.createElement('tr');
+      shownHeaders.forEach(name => headerRow.appendChild(makeCell('th', name)));
+      previewHead.appendChild(headerRow);
+      filtered.slice(0, 8).forEach(record => {
+        const tr = document.createElement('tr');
+        record.slice(0, 8).forEach(value => tr.appendChild(makeCell('td', value || '—')));
+        previewBody.appendChild(tr);
+      });
+      if (!filtered.length) {
+        const tr = document.createElement('tr');
+        const td = makeCell('td', 'No rows match this filter. Choose another value or clear the filter.', 'csv-empty');
+        td.colSpan = Math.max(1, shownHeaders.length);
+        tr.appendChild(td);
+        previewBody.appendChild(tr);
+      }
+      previewCount.textContent = filtered.length + (filtered.length === 1 ? ' MATCHING ROW' : ' MATCHING ROWS') + ' · SHOWING ' + Math.min(8, filtered.length);
+      if (numberColumn.value !== '') renderNumericInsight(filtered);
+    };
+    const renderNumericInsight = records => {
+      const index = Number(numberColumn.value);
+      const values = records.map(record => numericValue(record[index])).filter(value => value !== null);
+      insight.replaceChildren();
+      insight.appendChild(makeCell('span', 'NUMERIC COLUMN / ' + (csvHeaders[index] || 'Selected column')));
+      const p = document.createElement('p');
+      if (!values.length) p.textContent = 'No numeric values remain in this filtered view.';
+      else {
+        const sum = values.reduce((total, value) => total + value, 0);
+        const avg = sum / values.length;
+        const format = value => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(value);
+        p.textContent = values.length + ' numeric values · Sum ' + format(sum) + ' · Average ' + format(avg) + ' · Min ' + format(Math.min(...values)) + ' · Max ' + format(Math.max(...values));
+      }
+      insight.appendChild(p);
+    };
+    const prepareCsvWorkspace = rows => {
+      csvHeaders = rows[0].map((name, index) => name.trim() || 'Column ' + (index + 1));
+      const seen = {};
+      csvHeaders = csvHeaders.map(name => {
+        seen[name] = (seen[name] || 0) + 1;
+        return seen[name] > 1 ? name + ' (' + seen[name] + ')' : name;
+      });
+      csvRecords = rows.slice(1, 10001).map(row => csvHeaders.map((_, index) => (row[index] ?? '').trim()));
+      numericColumns = csvHeaders.map((_, index) => index).filter(index => {
+        const nonEmpty = csvRecords.map(row => row[index]).filter(value => value !== '');
+        return nonEmpty.length > 0 && nonEmpty.filter(value => numericValue(value) !== null).length / nonEmpty.length >= 0.8;
+      });
+      rowTotal.textContent = new Intl.NumberFormat('en-IN').format(csvRecords.length);
+      columnTotal.textContent = csvHeaders.length;
+      filterColumn.replaceChildren();
+      addOption(filterColumn, 'No filter', '');
+      csvHeaders.forEach((name, index) => addOption(filterColumn, name, String(index)));
+      filterColumn.disabled = false;
+      filterValue.replaceChildren();
+      addOption(filterValue, 'All values', '');
+      filterValue.disabled = true;
+      numberColumn.replaceChildren();
+      addOption(numberColumn, 'Choose numeric column', '');
+      numericColumns.forEach(index => addOption(numberColumn, csvHeaders[index], String(index)));
+      numberColumn.disabled = numericColumns.length === 0;
+      insight.replaceChildren();
+      insight.appendChild(makeCell('span', 'QUICK COLUMN INSIGHT'));
+      const hint = document.createElement('p');
+      hint.textContent = numericColumns.length ? 'Select a numeric column to calculate count, sum, average, minimum and maximum.' : 'No numeric columns were detected. You can still filter and preview the records.';
+      insight.appendChild(hint);
+      workspace.hidden = false;
+      renderCsvPreview();
+    };
+
+    csvInput.addEventListener('change', () => {
+      const file = csvInput.files && csvInput.files[0];
+      if (!file) return;
+      fileName.textContent = file.name;
+      workspace.hidden = true;
+      if (!/\.csv$/i.test(file.name) && file.type !== 'text/csv') {
+        setCsvMessage('Please choose a .csv file.', 'error'); return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        setCsvMessage('This file is larger than 5 MB. Please choose a smaller CSV.', 'error'); return;
+      }
+      if (file.size === 0) {
+        setCsvMessage('This CSV file is empty.', 'error'); return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => setCsvMessage('The file could not be read. Please try another CSV.', 'error');
+      reader.onload = () => {
+        try {
+          const content = String(reader.result || '').replace(/^\uFEFF/, '');
+          const parsed = parseCsv(content);
+          if (parsed.length < 2 || !parsed[0].length) throw new Error('The CSV needs a header row and at least one data row.');
+          if (parsed[0].length > 100) throw new Error('This CSV has more than 100 columns. Please simplify it and try again.');
+          prepareCsvWorkspace(parsed);
+          const truncated = parsed.length - 1 > 10000;
+          setCsvMessage('Loaded ' + new Intl.NumberFormat('en-IN').format(csvRecords.length) + ' data rows from ' + file.name + '. Processing stays in this browser.' + (truncated ? ' First 10,000 rows are used in this demo.' : ''), 'success');
+        } catch (error) {
+          workspace.hidden = true;
+          setCsvMessage(error.message || 'Could not parse this CSV. Please check its format.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    });
+    filterColumn.addEventListener('change', () => {
+      filterValue.replaceChildren();
+      addOption(filterValue, 'All values', '');
+      if (filterColumn.value !== '') {
+        const index = Number(filterColumn.value);
+        const unique = [...new Set(csvRecords.map(record => record[index]).filter(value => value !== ''))].sort((a,b) => a.localeCompare(b)).slice(0, 100);
+        unique.forEach(value => addOption(filterValue, value, value));
+        filterValue.disabled = false;
+      } else filterValue.disabled = true;
+      renderCsvPreview();
+    });
+    filterValue.addEventListener('change', renderCsvPreview);
+    numberColumn.addEventListener('change', () => renderNumericInsight(currentRecords()));
+    document.querySelector('#csv-clear-filter').addEventListener('click', () => {
+      filterColumn.value = '';
+      filterValue.replaceChildren();
+      addOption(filterValue, 'All values', '');
+      filterValue.disabled = true;
+      numberColumn.value = '';
+      renderCsvPreview();
+      insight.replaceChildren();
+      insight.appendChild(makeCell('span', 'QUICK COLUMN INSIGHT'));
+      const p = document.createElement('p');
+      p.textContent = 'Select a numeric column to calculate its count, sum, average, minimum and maximum.';
+      insight.appendChild(p);
+    });
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
