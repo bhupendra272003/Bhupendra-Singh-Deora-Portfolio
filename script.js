@@ -1049,3 +1049,42 @@
     });
   }
 })();
+
+/* SCENE 18 — CAREER ROADMAP */
+(function initCareerRoadmap(){
+  const checks=[...document.querySelectorAll('[data-roadmap-id]')];
+  const ring=document.getElementById('roadmap-ring');
+  if(!checks.length||!ring)return;
+  const storageKey='bhupendraRoadmapProgressV1';
+  const groups={Excel:'roadmap-excel-count',SQL:'roadmap-sql-count','Power BI':'roadmap-powerbi-count',Python:'roadmap-python-count'};
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch(_){saved={};}
+  checks.forEach(input=>{input.checked=saved[input.dataset.roadmapId]===true;input.addEventListener('change',()=>{persist();render();});});
+  function persist(){
+    const state={};
+    checks.forEach(input=>{if(input.checked)state[input.dataset.roadmapId]=true;});
+    try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(_){}
+  }
+  function render(){
+    const done=checks.filter(input=>input.checked).length;
+    const percent=Math.round(done/checks.length*100);
+    document.getElementById('roadmap-percent').textContent=percent+'%';
+    document.getElementById('roadmap-total-title').textContent=done+' of '+checks.length+' milestones completed';
+    ring.style.background='conic-gradient(#c49b76 0deg '+(percent*3.6)+'deg,#3c3b30 '+(percent*3.6)+'deg 360deg)';
+    ring.setAttribute('aria-label',percent+' percent completed');
+    Object.entries(groups).forEach(([group,id])=>{
+      const total=checks.filter(input=>input.closest('[data-roadmap-track="'+group+'"]')?.contains(input)).length;
+      const count=checks.filter(input=>input.closest('[data-roadmap-track="'+group+'"]')?.contains(input)&&input.checked).length;
+      const target=document.getElementById(id);
+      if(target)target.textContent=count+' / '+total;
+    });
+    const status=document.getElementById('roadmap-status');
+    if(status)status.textContent=done===checks.length?'All milestones checked. Keep your evidence and examples ready.':done===0?'Your checklist is ready. Start with one milestone.':percent+'% complete — keep building practical evidence for each skill.';
+  }
+  const reset=document.getElementById('roadmap-reset');
+  if(reset)reset.addEventListener('click',()=>{
+    checks.forEach(input=>input.checked=false);
+    persist();render();
+  });
+  render();
+})();
