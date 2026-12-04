@@ -100,3 +100,47 @@
 @media(max-width:600px){.observatory-section{padding:75px 6vw}.observatory-heading{margin-bottom:32px}.observatory-sky{min-height:410px}.orbit-ring-one{width:230px;height:145px}.orbit-ring-two{width:340px;height:235px}.orbit-ring-three{width:390px;height:290px}.observatory-core{width:90px;height:90px}.observatory-core b{font-size:25px}.planet{gap:6px}.planet-globe{width:39px!important;height:39px!important}.planet-label{padding:6px 7px}.planet-label b,.planet-label small{font-size:7px}.planet-sql{left:4%;top:15%}.planet-powerbi{right:3%;top:25%}.planet-python{left:4%;bottom:13%}.planet-excel{right:3%;bottom:12%}.sky-coordinate{font-size:6px}.observatory-stack>span{grid-template-columns:22px 1fr;row-gap:4px}.observatory-stack small{grid-column:2}}
 @media(max-width:370px){.observatory-sky{min-height:370px}.planet-label small{max-width:90px;overflow:hidden;text-overflow:ellipsis}}
 @media(prefers-reduced-motion:reduce){.core-halo{animation:none}.planet{transition:none}}
+
+/* SCENE 08 — THE ROYAL DATA GALLERY */
+.data-gallery-section{padding-top:120px;padding-bottom:120px;position:relative}
+.gallery-heading{margin-bottom:48px}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.gallery-card{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;background:linear-gradient(145deg,#1a1b17,#121410);border:1px solid #6f5a465c;overflow:hidden;transition:transform .4s ease,border-color .4s ease,box-shadow .4s ease}
+.gallery-card:hover,.gallery-card:focus-visible{transform:translateY(-7px);border-color:#c28a65a8;box-shadow:0 22px 55px #0006}
+.gallery-card-feature{grid-column:span 2;display:grid;grid-template-columns:1.35fr .65fr}
+.gallery-art{height:270px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 40% 35%,#343128,#111410 75%);display:flex;align-items:center;justify-content:center}
+.gallery-card-feature .gallery-art{height:100%;min-height:330px}
+.gallery-art-tag{position:absolute;top:14px;left:14px;z-index:2;padding:7px 9px;background:#10120fe8;border:1px solid #9e80635c;color:#e2b994;font:7px var(--mono);letter-spacing:.12em}
+.gallery-art-dashboard img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .7s ease}
+.gallery-card:hover .gallery-art-dashboard img{transform:scale(1.035)}
+.gallery-card-copy{padding:24px 25px 26px}
+.gallery-card-feature .gallery-card-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vw,48px)}
+.gallery-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#b79a80;font:7px var(--mono);letter-spacing:.09em}
+.gallery-card-copy h3{font:600 clamp(21px,2.2vw,29px)/1.15 var(--display);letter-spacing:-.04em;margin:17px 0 10px;color:#eee6d8}
+.gallery-card-copy p{font:12px/1.8 var(--sans);color:#a9a99d;margin:0 0 20px}
+.gallery-open{display:inline-block;margin-top:auto;color:#e2b994;font:8px var(--mono);letter-spacing:.12em}
+.gallery-art-banking{background:radial-gradient(ellipse at 50% 45%,#3b3025,#121410 75%)}
+.mini-dashboard{width:78%;padding:17px;background:#171a17;border:1px solid #b58b6c55;box-shadow:0 18px 55px #0009;transform:rotate(-3deg)}
+.mini-dash-top{display:flex;justify-content:space-between;color:#d9b18e;font:8px var(--mono);letter-spacing:.1em}
+.mini-kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px 0}
+.mini-kpi-row i{padding:9px 6px;background:#272a24;border:1px solid #8c806b44;font-style:normal}
+.mini-kpi-row small{display:block;color:#9d9b8b;font:6px var(--mono)}.mini-kpi-row b{display:block;color:#eee2d0;font:17px var(--display);margin-top:6px}
+.mini-bars{height:95px;display:flex;align-items:end;gap:7px;border-bottom:1px solid #81715d55;padding:0 7px}
+.mini-bars i{display:block;flex:1;height:55%;background:linear-gradient(0deg,#9d6548,#e3b58d);opacity:.85}
+.mini-bars i:nth-child(2){height:72%}.mini-bars i:nth-child(3){height:44%}.mini-bars i:nth-child(4){height:85%}.mini-bars i:nth-child(5){height:62%}.mini-bars i:nth-child(6){height:92%}.mini-bars i:nth-child(7){height:69%}.mini-bars i:nth-child(8){height:100%}
+.gallery-art-ml{background:radial-gradient(ellipse at 70% 35%,#493026,#141411 70%)}
+.ml-console{width:78%;padding:24px;border:1px solid #bd826b66;background:#171614e8;box-shadow:0 18px 55px #0008}
+.ml-console small,.hotel-panel small{display:block;color:#c59b7f;font:7px var(--mono);letter-spacing:.13em}
+.ml-console>b,.hotel-panel>b{display:block;color:#f0e4d4;font:600 clamp(21px,3vw,34px)/1.05 var(--display);margin:16px 0}
+.ml-console>div,.hotel-panel>div{display:flex;flex-wrap:wrap;gap:7px}
+.ml-console>div i,.hotel-panel>div i{padding:7px 9px;border:1px solid #9a765a66;color:#d6b496;font:7px var(--mono);font-style:normal}
+.ml-wave{display:block;height:38px;margin-top:16px;background:linear-gradient(135deg,transparent 0 8%,#d58d6b 8.5% 9%,transparent 9.5% 22%,#d58d6b 22.5% 23%,transparent 23.5% 35%,#d58d6b 35.5% 36%,transparent 36.5% 49%,#d58d6b 49.5% 50%,transparent 50.5% 64%,#d58d6b 64.5% 65%,transparent 65.5% 78%,#d58d6b 78.5% 79%,transparent 79.5%)}
+.gallery-art-hotel{background:radial-gradient(ellipse at 35% 35%,#293d36,#111410 75%)}
+.hotel-panel{width:78%;padding:25px;border:1px solid #8ca18a66;background:#171c18e8;box-shadow:0 18px 55px #0008}
+.hotel-panel>div i{border-color:#829b8266;color:#c5d2b9}
+.gallery-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:28px;padding-top:18px;border-top:1px solid #514638;color:#a89b89;font:8px var(--mono);letter-spacing:.1em}
+.gallery-bottom a{color:#e4b994;text-decoration:none}
+.gallery-reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1)}
+.gallery-reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:760px){.data-gallery-section{padding-top:85px;padding-bottom:85px}.gallery-grid{grid-template-columns:1fr}.gallery-card-feature{grid-column:auto;display:flex}.gallery-card-feature .gallery-art{min-height:240px;height:240px}.gallery-card-copy{padding:21px}.gallery-meta{font-size:6px}.gallery-art{height:235px}.gallery-bottom{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.gallery-card,.gallery-art-dashboard img,.gallery-reveal{transition:none}.gallery-reveal{opacity:1;transform:none}}
