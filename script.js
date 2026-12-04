@@ -61,33 +61,52 @@
 
   // Lightweight scroll-linked motion inspired by the reference video (no heavy frame downloads).
   let scrollTicking = false;
+  const scrollRoot = document.documentElement;
+  const heroStage = document.querySelector('[data-hero-stage]');
+  const parallaxArt = document.querySelector('[data-parallax]');
+  const motionQuery = window.matchMedia('(min-width: 721px) and (prefers-reduced-motion: no-preference)');
+  let parallaxVisible = !('IntersectionObserver' in window);
+  if (parallaxArt && 'IntersectionObserver' in window) {
+    const parallaxObserver = new IntersectionObserver(entries => {
+      parallaxVisible = entries.some(entry => entry.isIntersecting);
+      if (parallaxVisible) requestScrollUpdate();
+    }, { rootMargin: '120px 0px' });
+    parallaxObserver.observe(parallaxArt);
+  }
   const updateScrollProgress = () => {
-    const root = document.documentElement;
-    const max = root.scrollHeight - window.innerHeight;
-    root.style.setProperty('--scroll-progress', max > 0 ? String(window.scrollY / max) : '0');
-    const stage = document.querySelector('[data-hero-stage]');
-    if (stage && window.matchMedia('(min-width: 721px) and (prefers-reduced-motion: no-preference)').matches) {
-      const travel = Math.max(1, stage.offsetHeight - window.innerHeight);
-      const progress = Math.max(0, Math.min(1, -stage.getBoundingClientRect().top / travel));
-      stage.style.setProperty('--hero-progress', progress.toFixed(4));
-    } else if (stage) {
-      stage.style.setProperty('--hero-progress', '0');
+    const max = scrollRoot.scrollHeight - window.innerHeight;
+    scrollRoot.style.setProperty('--scroll-progress', max > 0 ? String(window.scrollY / max) : '0');
+    if (heroStage && motionQuery.matches) {
+      const travel = Math.max(1, heroStage.offsetHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, -heroStage.getBoundingClientRect().top / travel));
+      heroStage.style.setProperty('--hero-progress', progress.toFixed(4));
+    } else if (heroStage) {
+      heroStage.style.setProperty('--hero-progress', '0');
     }
-    const art = document.querySelector('[data-parallax]');
-    if (art && window.matchMedia('(min-width: 721px) and (prefers-reduced-motion: no-preference)').matches) {
-      const bounds = art.getBoundingClientRect();
+    if (parallaxArt && parallaxVisible && motionQuery.matches) {
+      const bounds = parallaxArt.getBoundingClientRect();
       const progress = Math.max(-1, Math.min(1, (window.innerHeight * .5 - (bounds.top + bounds.height * .5)) / window.innerHeight));
-      art.style.setProperty('--art-shift', (progress * 16).toFixed(1) + 'px');
+      parallaxArt.style.setProperty('--art-shift', (progress * 16).toFixed(1) + 'px');
+    } else if (parallaxArt && !motionQuery.matches) {
+      parallaxArt.style.setProperty('--art-shift', '0px');
     }
     scrollTicking = false;
   };
-  window.addEventListener('scroll', () => {
-    if (!scrollTicking) {
+  function requestScrollUpdate() {
+    if (!scrollTicking && !document.hidden) {
       scrollTicking = true;
       window.requestAnimationFrame(updateScrollProgress);
     }
-  }, { passive: true });
-  updateScrollProgress();
+  }
+  window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+  window.addEventListener('resize', requestScrollUpdate, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('page-hidden', document.hidden);
+    if (!document.hidden) requestScrollUpdate();
+  });
+  document.body.classList.toggle('page-hidden', document.hidden);
+  motionQuery.addEventListener?.('change', requestScrollUpdate);
+  requestScrollUpdate();
 
   // Observatory planets are accessible links; this adds a subtle pointer response.
   const observatory = document.querySelector('.observatory-sky');
