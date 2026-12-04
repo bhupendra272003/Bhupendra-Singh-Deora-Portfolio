@@ -19,8 +19,8 @@ The included `vercel.json` keeps clean URLs and security-conscious headers.
 
 ## Before publishing
 
-- Confirm every project link points to the intended repository and replace any generic GitHub profile links with the exact project URL.
-- Replace the GitHub avatar image with a preferred professional portrait if desired.
+- Project cards link to the verified Banking Analytics, Logistics & Supply Chain Analytics, Bank Complaint Classifier, and Grand Hotel Management System repositories.
+- Replace the GitHub avatar image with your preferred professional portrait when the final photo is selected.
 - Add a current PDF CV and link it from the hero or contact area when the final file is ready.
 - Verify LinkedIn and Amazon book links.
 
