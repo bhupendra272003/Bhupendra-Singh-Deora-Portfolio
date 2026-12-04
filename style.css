@@ -515,3 +515,39 @@
   #career-resume a{color:#333!important;text-decoration:none!important}
   #career-resume .career-projects>a span{font-size:7pt!important}
 }
+
+/* SCENE 18 — CAREER ROADMAP */
+.roadmap-section{padding-top:65px;padding-bottom:55px}
+.roadmap-overview{display:flex;justify-content:space-between;align-items:center;gap:25px;margin:22px 0;padding:22px;border:1px solid #92745166;background:linear-gradient(125deg,#24251d,#171914)}
+.roadmap-overview-copy{max-width:650px}.roadmap-overview-copy h3{margin:0 0 8px;color:#f0e4d6;font:500 clamp(21px,3vw,30px) var(--display)}
+.roadmap-overview-copy p{margin:0;color:#aaa596;font:10px/1.7 var(--sans)}
+.roadmap-ring{width:112px;height:112px;flex:0 0 112px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#c49b76 0deg,#c49b76 0deg,#3c3b30 0deg);position:relative}
+.roadmap-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#191b15}
+.roadmap-ring>div{position:relative;display:grid;justify-items:center;gap:3px}
+.roadmap-ring b{color:#f0e4d6;font:500 25px var(--display)}.roadmap-ring span{color:#b99b7c;font:7px var(--mono);letter-spacing:.1em}
+.roadmap-track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.roadmap-track{padding:19px;border:1px solid #92745155;background:#191b15}
+.roadmap-track-head{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px}
+.roadmap-track-index{grid-column:1/-1;color:#b99b7c;font:7px var(--mono);letter-spacing:.13em}
+.roadmap-track-head>b{color:#f0e4d6;font:500 22px var(--display)}
+.roadmap-track-progress{color:#d2b38d;font:9px var(--mono)}
+.roadmap-track>p{margin:7px 0 15px;color:#aaa596;font:10px/1.6 var(--sans)}
+.roadmap-checklist,.roadmap-finish-checks{display:grid;gap:0}
+.roadmap-checklist label,.roadmap-finish-checks label{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid #92745133;cursor:pointer}
+.roadmap-checklist input,.roadmap-finish-checks input{width:15px;height:15px;flex:0 0 15px;margin:2px 0 0;accent-color:#b38d65;cursor:pointer}
+.roadmap-checklist label span,.roadmap-finish-checks label span{display:grid;gap:4px}
+.roadmap-checklist b,.roadmap-finish-checks b{color:#e7dccd;font:500 11px var(--sans)}
+.roadmap-checklist small,.roadmap-finish-checks small{color:#999587;font:9px/1.5 var(--sans)}
+.roadmap-checklist input:checked+span b,.roadmap-finish-checks input:checked+span b{color:#bfa17d;text-decoration:line-through;text-decoration-color:#94724f}
+.roadmap-finish{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:25px;margin-top:14px;padding:21px;border:1px solid #92745166;background:#22231b}
+.roadmap-finish h3{margin:0 0 8px;color:#f0e4d6;font:500 25px var(--display)}
+.roadmap-finish h3 em{color:#c9a77e}
+.roadmap-finish>div:first-child>p{color:#aaa596;font:10px/1.7 var(--sans)}
+.roadmap-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:15px;padding:14px 0;border-top:1px solid #92745155}
+.roadmap-actions>span{flex:1;color:#aaa596;font:9px var(--mono)}
+.roadmap-actions>a{color:#d6b58d;font:9px var(--mono);text-decoration:none}
+.roadmap-actions>a:hover{text-decoration:underline}
+.roadmap-actions button{cursor:pointer}
+@media(max-width:760px){.roadmap-track-grid{grid-template-columns:1fr}.roadmap-finish{grid-template-columns:1fr}.roadmap-overview{padding:16px}}
+@media(max-width:440px){.roadmap-overview{align-items:flex-start}.roadmap-ring{width:84px;height:84px;flex-basis:84px}.roadmap-ring b{font-size:20px}.roadmap-actions{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.roadmap-ring{scroll-behavior:auto}}
