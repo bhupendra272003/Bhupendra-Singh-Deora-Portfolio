@@ -1,10 +1,6 @@
 (() => {
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const progress=$('.progress');
-document.documentElement.classList.add('reveal-ready');
-const revealTargets=$('.hero-main,.hero-side,.section-top,.project-card,.terminal-layout>*,.stack-card,.journey-item,.about-layout>*,.contact-section>* , .case-study,.project-method>*');
-revealTargets.forEach(el=>el.classList.add('reveal'));
-if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});revealTargets.forEach(el=>revealObserver.observe(el))}else{revealTargets.forEach(el=>el.classList.add('is-visible'))}
 const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress?.style.setProperty('--scroll',max>0?scrollY/max:0)};
 addEventListener('scroll',updateProgress,{passive:true});updateProgress();
 $('#year')?.replaceChildren(String(new Date().getFullYear()));
@@ -27,7 +23,20 @@ const modal=$('#projectModal'),close=$('#modalClose');let lastFocus=null;
 function openProject(key){const p=projects[key];if(!p)return;lastFocus=document.activeElement;$('#modalEyebrow').textContent=p.eyebrow;$('#modalTitle').textContent=p.title;$('#modalSummary').textContent=p.summary;$('#modalOverview').textContent=p.overview;$('#modalTags').replaceChildren(...p.tags.map(t=>{const s=document.createElement('span');s.textContent=t;return s}));$('#modalRepo').href=p.repo;$('#modalNote').textContent=p.note;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus()}
 function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';lastFocus?.focus()}
 cards.forEach(card=>{card.addEventListener('click',()=>openProject(card.dataset.project));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject(card.dataset.project)}})});
-close?.addEventListener('click',closeModal);modal?.addEventListener('click',e=>{if(e.target===modal)closeModal()});addEventListener('keydown',e=>{if(e.key==='Escape'&&modal?.classList.contains('open'))closeModal()});
+close?.addEventListener('click',closeModal);
+modal?.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+const focusableIn=el=>$('a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])',el).filter(node=>!node.hidden&&node.getClientRects().length);
+addEventListener('keydown',e=>{
+  if(!modal?.classList.contains('open'))return;
+  if(e.key==='Escape'){closeModal();return}
+  if(e.key==='Tab'){
+    const items=focusableIn($('.project-modal'));
+    if(!items.length)return;
+    const first=items[0],last=items[items.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
 const output=$('#terminalOutput'),input=$('#terminalInput'),form=$('#terminalForm');
 const responses={help:['Available commands: help, stack, focus, location, clear.','Tip: try stack to see the tools I work with.'],stack:['Frontend: HTML, CSS, JavaScript, React.','Backend: Node.js, Express, Flask.','Data: Python, MySQL, MongoDB, SQLite, Power BI.'],focus:['Building practical web applications.','Connecting interfaces, application logic and useful data workflows.'],location:['Udaipur, Rajasthan, India.','Open to entry-level opportunities across India.'],clear:[]};
 function runCommand(raw){const cmd=raw.trim().toLowerCase();if(!cmd)return;if(cmd==='clear'){output.replaceChildren();return}const p=document.createElement('p');p.innerHTML='<span style="color:#c8f169">visitor@portfolio $</span> '+escapeHTML(cmd);output.append(p);const lines=responses[cmd]||['Command not found: '+cmd+'. Type help to see available commands.'];lines.forEach(line=>{const el=document.createElement('p');el.textContent=line;el.className='terminal-muted';output.append(el)});output.scrollTop=output.scrollHeight}
