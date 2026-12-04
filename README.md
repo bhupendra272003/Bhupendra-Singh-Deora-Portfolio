@@ -1,6 +1,6 @@
-# Bhupendra Singh Deora — Data Analyst Portfolio
+# Bhupendra Singh Deora — Software Developer Portfolio
 
-A responsive, static portfolio presenting Bhupendra Singh Deora's analytics projects, technical skills, education, virtual internship and professional profile.
+A responsive, static developer portfolio presenting Bhupendra Singh Deora's web applications, full-stack projects, technical skills, education, virtual internship and professional profile.
 
 ## Pages
 
@@ -33,11 +33,11 @@ The featured projects link to their source repositories:
 3. **Bank Complaint Classifier** — TF-IDF text features, Naïve Bayes classification and a Flask/SQLite complaint workflow.
 4. **Grand Hotel Management System** — React, Node.js/Express and MongoDB application for reservations, orders, billing and staff workflows.
 
-Project descriptions distinguish implemented work from limitations and unverified business outcomes. Historical and sample datasets are not described as live client data. No fabricated testimonials, employment history, certification claims or business-impact metrics are included.
+Project descriptions distinguish implemented work from limitations and unverified outcomes. Technology labels reflect project use and developing working knowledge rather than expert-level claims. Historical and sample datasets are not described as live client data. No fabricated testimonials, employment history, certification claims or business-impact metrics are included.
 
 ## Design and accessibility
 
-- Mobile-first responsive layout with semantic HTML and keyboard-accessible navigation.
+- Mobile-first responsive layout with semantic HTML and keyboard-accessible navigation. The portfolio positions software development first while retaining data and analytics projects as supporting technical range.
 - Reduced-motion support and lightweight vanilla JavaScript.
 - External hosted portrait and dashboard imagery; decorative project visuals are labelled as illustrative.
 - Print stylesheet for a clean A4 résumé export.
