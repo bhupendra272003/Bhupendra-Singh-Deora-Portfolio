@@ -446,3 +446,13 @@ button{font:inherit}
   .resume-footer{font-size:7px}
   .resume-links a{font-size:7px;color:#245f78}
 }
+
+/* Motion is progressive enhancement: content remains visible without observers. */
+.will-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.will-reveal.is-revealed{opacity:1;transform:translateY(0)}
+@media(max-width:760px){
+  .resume-nav{display:flex;position:static;flex-direction:row;align-items:center;gap:13px;padding:0;background:none;border:0}
+  .resume-nav>a{padding:7px 0;border:0;font-size:9px}
+  .resume-nav .nav-cta{display:none}
+}
+@media(prefers-reduced-motion:reduce){.will-reveal,.will-reveal.is-revealed{opacity:1;transform:none;transition:none}}
