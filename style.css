@@ -688,3 +688,28 @@ textarea:focus-visible{outline:2px solid #e0b58d;outline-offset:3px}
   .brand{max-width:calc(100% - 54px)}
   .nav-links{padding-inline:5vw}
 }
+
+/* SCENE 25 — FINAL POLISH */
+@media(min-width:721px){
+  .topbar{gap:24px}
+  .topbar .brand{flex:0 0 auto}
+  .nav-links{flex:0 1 auto;min-width:0;max-width:calc(100vw - 245px);gap:clamp(10px,1.25vw,18px);overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;scrollbar-color:#687052 transparent;padding:5px 2px}
+  .nav-links>a{flex:0 0 auto}
+  .nav-links::-webkit-scrollbar{height:4px}
+  .nav-links::-webkit-scrollbar-thumb{background:#687052}
+}
+html{scroll-padding-top:94px}
+main section[id]{scroll-margin-top:94px}
+.footer{flex-wrap:wrap}
+@media(max-width:720px){
+  html{scroll-padding-top:78px}
+  main section[id]{scroll-margin-top:78px}
+  .footer{padding:25px 6vw;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+  .footer .brand{grid-column:1}
+  .footer>span:nth-of-type(1){grid-column:1;grid-row:2}
+  .footer>a:not(.brand){grid-column:2;grid-row:1}
+  .footer>span:last-child{grid-column:2;grid-row:2;text-align:right}
+}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
