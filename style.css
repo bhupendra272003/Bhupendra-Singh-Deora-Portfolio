@@ -226,3 +226,35 @@
 .lab-footnote{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 20px;background:#11130f;color:#8f8d80;font:7px var(--mono);letter-spacing:.1em}
 @media(max-width:760px){.analyst-lab-section{padding-top:82px;padding-bottom:82px}.lab-topline{font-size:7px}.lab-controls{align-items:stretch;padding:18px 14px}.lab-control-group{flex:1 1 140px;min-width:0}.lab-reset{margin-left:0;flex:1 1 100%;}.lab-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-kpi{padding:17px 14px}.lab-analysis-grid{grid-template-columns:1fr}.lab-chart-panel,.lab-insight-panel{padding:20px 16px}.lab-chart{gap:12px;padding-inline:2px}.lab-table-heading{padding:21px 15px 14px}.lab-footnote{padding:12px 14px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.lab-chart-bar{transition:none}}
+
+/* SCENE 11 — PRIVATE IN-BROWSER CSV STUDIO */
+.csv-studio{margin:28px 20px 20px;padding:25px;border:1px solid #98765366;background:linear-gradient(145deg,#202119,#171914)}
+.csv-studio-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.csv-studio-heading h3{margin:10px 0 8px;color:#eee5d8;font:500 clamp(25px,3vw,36px)/1.1 var(--display)}
+.csv-studio-heading h3 em{color:#d0a77f}
+.csv-studio-heading p{max-width:580px;margin:0;color:#aaa99d;font:11px/1.8 var(--sans)}
+.csv-local-mark{flex:0 0 82px;display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px;border:1px solid #8c765b77;color:#c9a47e}
+.csv-local-mark span{font:8px var(--mono);letter-spacing:.13em}.csv-local-mark b{font:16px var(--sans)}.csv-local-mark small{grid-column:1/-1;margin-top:8px;color:#99998e;font:7px/1.6 var(--mono);letter-spacing:.08em}
+.csv-upload-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px;padding:15px;background:#11130f;border:1px dashed #94765788}
+.csv-upload-row input[type=file]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.csv-upload-row input[type=file]:focus-visible+.csv-file-name{outline:2px solid #d2a47e;outline-offset:3px}
+.csv-upload-button{display:inline-flex;align-items:center;gap:14px;padding:12px 15px;background:#c7a17e;color:#171914;font:9px var(--mono);letter-spacing:.09em;cursor:pointer}
+.csv-upload-button:hover{background:#e0bc98}.csv-upload-button span{font-size:15px}
+.csv-file-name{color:#aaa99d;font:9px var(--mono);overflow-wrap:anywhere}
+.csv-message{margin:12px 0 0;color:#a9a797;font:10px/1.7 var(--sans)}
+.csv-message.is-error{color:#e0a18c}.csv-message.is-success{color:#a9c29d}
+.csv-workspace{margin-top:20px}.csv-workspace[hidden]{display:none}
+.csv-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#80654855;margin-bottom:1px}
+.csv-summary>div{padding:14px;background:#171914}.csv-summary span,.csv-insight-card>span{display:block;color:#bd9b7a;font:8px var(--mono);letter-spacing:.1em}
+.csv-summary b{display:block;margin-top:8px;color:#eee5d8;font:500 20px var(--display)}
+.csv-explore-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:17px 0}
+.csv-explore-controls .lab-control-group{flex:1 1 145px;min-width:0}
+.csv-explore-controls .lab-reset{margin-left:0}
+.csv-insight-card{padding:16px 18px;border-left:2px solid #bd9875;background:#c18b6810}
+.csv-insight-card p{margin:8px 0 0;color:#d4c7b6;font:11px/1.8 var(--sans);overflow-wrap:anywhere}
+.csv-preview-heading{display:flex;justify-content:space-between;gap:12px;margin:22px 0 10px;color:#bd9b7a;font:8px var(--mono);letter-spacing:.1em}
+.csv-table{min-width:600px}.csv-table th,.csv-table td{max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.csv-preview-note{margin:10px 0 0;color:#8f8d80;font:9px/1.7 var(--sans)}
+.csv-table td.csv-empty{padding:22px;text-align:center;color:#a9a797}
+@media(max-width:760px){.csv-studio{margin:20px 12px 12px;padding:17px 13px}.csv-local-mark{flex-basis:70px;padding:9px}.csv-upload-row{align-items:flex-start;flex-direction:column}.csv-summary b{font-size:17px}.csv-explore-controls{align-items:stretch}.csv-explore-controls .lab-control-group{flex-basis:calc(50% - 8px)}.csv-explore-controls .lab-reset{flex:1 1 100%}}
+@media(max-width:420px){.csv-summary{grid-template-columns:1fr}.csv-summary>div{display:flex;justify-content:space-between;align-items:center}.csv-summary b{margin:0}.csv-studio-heading{gap:12px}.csv-local-mark{flex-basis:64px}}
