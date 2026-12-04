@@ -7,8 +7,8 @@ $('#year')?.replaceChildren(String(new Date().getFullYear()));
 const menu=$('#menuToggle'),nav=$('#nav');
 menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');if(menu)menu.textContent='☰'}));
-const theme=$('#themeToggle');theme?.addEventListener('click',()=>{document.body.classList.toggle('light');theme.textContent=document.body.classList.contains('light')?'☀':'◐';try{localStorage.setItem('portfolio-theme',document.body.classList.contains('light')?'light':'dark')}catch{}});
-try{if(localStorage.getItem('portfolio-theme')==='light'){document.body.classList.add('light');if(theme)theme.textContent='☀'}}catch{}
+const theme=$('#themeToggle');theme?.addEventListener('click',()=>{document.body.classList.toggle('dark');theme.textContent=document.body.classList.contains('dark')?'☀':'◐';try{localStorage.setItem('portfolio-theme',document.body.classList.contains('dark')?'dark':'light')}catch{}});
+try{if(localStorage.getItem('portfolio-theme')==='dark'){document.body.classList.add('dark');if(theme)theme.textContent='☀'}}catch{}
 const cards=$$('.project-card'),filters=$$('.filter');
 filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.toggle('active',b===btn));const filter=btn.dataset.filter;cards.forEach(card=>card.classList.toggle('is-hidden',filter!=='all'&&card.dataset.category!==filter))}));
 const projects={
