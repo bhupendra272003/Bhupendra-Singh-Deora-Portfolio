@@ -132,6 +132,27 @@
         <div class="lab-table-heading"><div><span>RECORD EXPLORER</span><h3>Shipment-level detail</h3></div><span id="lab-row-count">12 RECORDS</span></div>
         <div class="lab-table-wrap"><table class="lab-table"><thead><tr><th scope="col">SHIPMENT</th><th scope="col">REGION</th><th scope="col">CARRIER</th><th scope="col">STATUS</th><th scope="col">DELAY</th><th scope="col">FREIGHT</th></tr></thead><tbody id="lab-rows"><tr><td colspan="6">Loading sample data…</td></tr></tbody></table></div>
         <div class="lab-footnote"><span>DEMO DATA / SYNTHETIC EXAMPLE FOR INTERACTION</span><span>NOT LIVE BUSINESS OR CLIENT DATA</span></div>
+
+        <div class="csv-studio" aria-labelledby="csv-studio-title">
+          <div class="csv-studio-heading"><div><span class="lab-insight-label">SCENE 11 / YOUR DATA, YOUR EXPLORATION</span><h3 id="csv-studio-title">Bring your own <em>CSV.</em></h3><p>Load a small CSV file and explore its columns locally in your browser. Your file is not uploaded to a server.</p></div><div class="csv-local-mark"><span>LOCAL</span><b>↗</b><small>IN-BROWSER<br>PROCESSING</small></div></div>
+          <div class="csv-upload-row"><label class="csv-upload-button" for="csv-upload">CHOOSE CSV FILE <span>＋</span></label><input id="csv-upload" type="file" accept=".csv,text/csv"><span id="csv-file-name" class="csv-file-name">No file selected · 5 MB maximum</span></div>
+          <p id="csv-message" class="csv-message" role="status" aria-live="polite">Choose a CSV file to begin. For best performance, use a file under 5 MB.</p>
+          <div id="csv-workspace" class="csv-workspace" hidden>
+            <div class="csv-summary"><div><span>ROWS LOADED</span><b id="csv-row-total">—</b></div><div><span>COLUMNS</span><b id="csv-column-total">—</b></div><div><span>PREVIEW</span><b>FIRST 8 ROWS</b></div></div>
+            <div class="csv-explore-controls">
+              <div class="lab-control-group"><label for="csv-filter-column">FILTER COLUMN</label><select id="csv-filter-column" disabled><option value="">Choose column</option></select></div>
+              <div class="lab-control-group"><label for="csv-filter-value">MATCH VALUE</label><select id="csv-filter-value" disabled><option value="">All values</option></select></div>
+              <div class="lab-control-group"><label for="csv-number-column">NUMERIC ANALYSIS</label><select id="csv-number-column" disabled><option value="">Choose numeric column</option></select></div>
+              <button id="csv-clear-filter" class="lab-reset" type="button">CLEAR FILTER ↺</button>
+            </div>
+            <div id="csv-insight-card" class="csv-insight-card"><span>QUICK COLUMN INSIGHT</span><p>Select a numeric column to calculate its count, sum, average, minimum and maximum.</p></div>
+            <div class="csv-preview-heading"><span>DATA PREVIEW</span><span id="csv-preview-count">0 MATCHING ROWS</span></div>
+            <div class="lab-table-wrap csv-table-wrap"><table class="lab-table csv-table"><thead id="csv-preview-head"></thead><tbody id="csv-preview-body"></tbody></table></div>
+            <p class="csv-preview-note">Preview is limited to 8 rows and 8 columns. Filters and numeric summaries use the loaded records.</p>
+          </div>
+          <noscript><p>This CSV workspace requires JavaScript to be enabled.</p></noscript>
+        </div>
+
       </div>
     </section>
 
