@@ -385,3 +385,64 @@ button{font:inherit}
   .site-header,.reading-progress,.skip-link,.site-footer,.hero-scroll,.contact-section,.button{display:none!important}
   body{background:#fff;color:#111}
 }
+
+/* RÉSUMÉ PAGE */
+.resume-shell{width:min(920px,calc(100% - 48px));margin:45px auto 85px}
+.resume-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}
+.resume-toolbar .text-link{margin:0}
+.resume-document{background:#f8f8f5;color:#1a2630;padding:52px 58px;box-shadow:0 30px 90px rgba(0,0,0,.28);border-top:4px solid #c5a76e}
+.resume-header{display:flex;justify-content:space-between;gap:25px;padding-bottom:23px;border-bottom:2px solid #1b3444}
+.resume-kicker{font:8px var(--mono);letter-spacing:.15em;color:#8a6d3c;margin:0 0 9px}
+.resume-header h1{font:800 34px var(--display);letter-spacing:-.05em;color:#172b3c;margin:0}
+.resume-location{font:10px var(--sans);color:#5b6971;margin:7px 0 0}
+.resume-links{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.resume-links a{font:9px var(--mono);color:#31596c}
+.resume-section{padding:19px 0;border-bottom:1px solid #dce1df}
+.resume-section h2{font:700 11px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#8a6d3c;margin:0 0 12px}
+.resume-section>p{font:10px/1.8 var(--sans);color:#34424c;margin:0}
+.resume-skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+.resume-skill-grid div b,.resume-skill-grid div span{display:block}
+.resume-skill-grid div b{font:700 10px var(--display);color:#1a3448;margin-bottom:3px}
+.resume-skill-grid div span{font:9px/1.6 var(--sans);color:#45535d}
+.resume-project{display:grid;grid-template-columns:205px 1fr;gap:16px;padding:10px 0;border-top:1px solid #e4e7e4}
+.resume-project:first-of-type{border-top:0}
+.resume-project h3,.resume-education h3{font:700 11px var(--display);color:#1a3448;margin:0 0 4px}
+.resume-project small{font:8px var(--mono);color:#8a6d3c}
+.resume-project p{font:9px/1.7 var(--sans);color:#40505b;margin:0}
+.resume-project a{color:#245f78;text-decoration:underline;text-underline-offset:2px}
+.resume-education{display:grid;grid-template-columns:1fr 90px 110px;gap:12px;align-items:start;padding:8px 0;border-top:1px solid #e4e7e4}
+.resume-education:first-of-type{border-top:0}
+.resume-education p,.resume-education small{font:9px var(--sans);color:#53616a;margin:0}
+.resume-education>span,.resume-education>b{font:8px var(--mono);color:#8a6d3c;text-align:right}
+.resume-education>b{font-weight:500}
+.resume-footer{display:flex;justify-content:space-between;gap:15px;padding-top:16px;color:#74818a;font:8px var(--mono)}
+.resume-hint{font:9px var(--mono);color:#8fa0ad;margin:14px 0 0}
+@media(max-width:760px){
+  .resume-shell{width:calc(100% - 28px);margin:25px auto 60px}
+  .resume-document{padding:30px 23px}
+  .resume-header{flex-direction:column}
+  .resume-header h1{font-size:28px}
+  .resume-links{align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:13px}
+  .resume-project{grid-template-columns:1fr;gap:5px}
+  .resume-education{grid-template-columns:1fr auto;gap:5px}
+  .resume-education>b{grid-column:1/-1;text-align:left}
+  .resume-footer{flex-direction:column}
+}
+@media print{
+  @page{size:A4;margin:13mm}
+  body.resume-page{background:#fff!important;color:#17232c!important;font-size:10px}
+  body.resume-page:before{display:none}
+  .resume-page .site-header,.resume-page .site-footer,.resume-page .resume-toolbar,.resume-page .resume-hint,.resume-page .skip-link{display:none!important}
+  .resume-shell{width:100%;margin:0}
+  .resume-document{padding:0;background:#fff;box-shadow:none;border-top:0}
+  .resume-header h1{font-size:25px}
+  .resume-section{padding:11px 0}
+  .resume-project{padding:6px 0;break-inside:avoid}
+  .resume-education{padding:5px 0;break-inside:avoid}
+  .resume-section h2{font-size:9px}
+  .resume-section>p{font-size:8px}
+  .resume-skill-grid div span,.resume-project p,.resume-education p,.resume-education small{font-size:7.5px}
+  .resume-project h3,.resume-education h3{font-size:9px}
+  .resume-footer{font-size:7px}
+  .resume-links a{font-size:7px;color:#245f78}
+}
