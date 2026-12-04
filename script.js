@@ -67,4 +67,6 @@
     }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
     revealItems.forEach(item => observer.observe(item));
   }
+  const printButton = document.querySelector('[data-print-resume]');
+  if (printButton) printButton.addEventListener('click', () => window.print());
 })();
