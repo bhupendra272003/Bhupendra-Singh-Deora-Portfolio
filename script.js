@@ -584,6 +584,151 @@
     runSql();
   }
 
+
+  // Python-inspired data cleaning studio. All CSV processing remains in-browser.
+  const pythonLab=document.querySelector('#python-lab');
+  if(pythonLab){
+    const sampleRows=[
+      ['order_id','customer','city','quantity','amount'],
+      ['5001','Aarav Mehta','Udaipur','2','2400'],
+      ['5002','Diya Sharma','Jaipur','1','1800'],
+      ['5003','Kabir Singh','Jodhpur','','3200'],
+      ['5004','Meera Joshi','Udaipur','3',''],
+      ['5005','Ishaan Khan','Kota','2','4100'],
+      ['5006','Anaya Patel','Jaipur','1','2100'],
+      ['5007','Reyansh Jain','Ajmer','2','2800'],
+      ['5008','Saanvi Rao','Udaipur','1','3600'],
+      ['5008','Saanvi Rao','Udaipur','1','3600'],
+      ['5003','Kabir Singh','Jodhpur','','3200']
+    ];
+    const pyFile=pythonLab.querySelector('#py-file'),pyName=pythonLab.querySelector('#py-file-name');
+    const pyHead=pythonLab.querySelector('#py-head'),pyBody=pythonLab.querySelector('#py-body'),pyMessage=pythonLab.querySelector('#py-message');
+    const pyDownload=pythonLab.querySelector('#py-download');
+    let pyHeaders=[],pyRows=[],pyOriginal=[],pyDirty=false,pySourceName='sample-retail-orders';
+    const parseCsv=text=>{
+      const rows=[];let row=[],field='',quoted=false;
+      for(let i=0;i<text.length;i+=1){
+        const ch=text[i];
+        if(quoted){if(ch==='"'&&text[i+1]==='"'){field+='"';i+=1;}else if(ch==='"')quoted=false;else field+=ch;}
+        else if(ch==='"'&&field.length===0)quoted=true;
+        else if(ch===','){row.push(field);field='';}
+        else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i+=1;row.push(field);if(row.some(value=>value.trim()!==''))rows.push(row);row=[];field='';}
+        else field+=ch;
+      }
+      if(quoted)throw new Error('CSV contains an unclosed quotation mark.');
+      if(field.length||row.length){row.push(field);if(row.some(value=>value.trim()!==''))rows.push(row);}
+      return rows;
+    };
+    const pySetMessage=(message,isError=false)=>{pyMessage.textContent=message;pyMessage.classList.toggle('is-error',isError);};
+    const pyCountIssues=()=>{
+      const seen=new Set();let duplicates=0,missing=0;
+      pyRows.forEach(row=>{
+        const key=JSON.stringify(row);
+        if(seen.has(key))duplicates+=1;else seen.add(key);
+        row.forEach(value=>{if(value==null||String(value).trim()==='')missing+=1;});
+      });
+      return {duplicates,missing};
+    };
+    const pyRender=()=>{
+      const issues=pyCountIssues();
+      pythonLab.querySelector('#py-rows').textContent=pyRows.length.toLocaleString();
+      pythonLab.querySelector('#py-duplicates').textContent=issues.duplicates.toLocaleString();
+      pythonLab.querySelector('#py-missing').textContent=issues.missing.toLocaleString();
+      pythonLab.querySelector('#py-columns').textContent=pyHeaders.length.toLocaleString();
+      pyHead.replaceChildren();pyBody.replaceChildren();
+      const headRow=document.createElement('tr');
+      pyHeaders.forEach(name=>{const th=document.createElement('th');th.scope='col';th.textContent=name;headRow.appendChild(th);});
+      pyHead.appendChild(headRow);
+      pyRows.slice(0,12).forEach(row=>{
+        const tr=document.createElement('tr');
+        row.forEach(value=>{
+          const td=document.createElement('td');
+          const empty=value==null||String(value).trim()==='';
+          td.textContent=empty?'MISSING':String(value);
+          if(empty)td.classList.add('py-missing-cell');
+          tr.appendChild(td);
+        });
+        pyBody.appendChild(tr);
+      });
+      if(!pyRows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=Math.max(1,pyHeaders.length);td.textContent='No records in this dataset.';tr.appendChild(td);pyBody.appendChild(tr);}
+      pythonLab.querySelector('#py-preview-mode').textContent=pyDirty?'AFTER CLEANING':'BEFORE CLEANING';
+      pyDownload.disabled=!pyDirty;
+    };
+    const pyLoad=(headers,rows,name)=>{
+      if(!headers.length)throw new Error('The CSV file does not contain a header row.');
+      if(headers.length>50)throw new Error('This studio supports up to 50 columns.');
+      if(rows.length>10000)throw new Error('This studio supports up to 10,000 data rows.');
+      const normalized=headers.map((value,index)=>String(value??'').trim()||'column_'+(index+1));
+      if(new Set(normalized).size!==normalized.length)throw new Error('Column names must be unique. Please rename duplicate headers in your CSV.');
+      pyHeaders=normalized;
+      pyRows=rows.map(row=>Array.from({length:headers.length},(_,index)=>String(row[index]??'')));
+      pyOriginal=pyRows.map(row=>row.slice());pyDirty=false;pySourceName=name;
+      pyName.textContent=name+' · '+pyRows.length.toLocaleString()+' rows';
+      pyRender();
+    };
+    const pyApply=(action)=>{
+      if(!pyRows.length){pySetMessage('There are no data rows to clean.',true);return;}
+      let changed=0;
+      if(action==='duplicates'||action==='all'){
+        const seen=new Set(),before=pyRows.length;
+        pyRows=pyRows.filter(row=>{const key=JSON.stringify(row);if(seen.has(key))return false;seen.add(key);return true;});
+        changed+=before-pyRows.length;
+      }
+      if(action==='missing'||action==='all'){
+        pyHeaders.forEach((_,column)=>{
+          const values=pyRows.map(row=>row[column]).filter(value=>value!=null&&String(value).trim()!=='');
+          const numeric=values.length>0&&values.every(value=>Number.isFinite(Number(value)));
+          let replacement='';
+          if(numeric){
+            const sorted=values.map(Number).sort((a,b)=>a-b),middle=Math.floor(sorted.length/2);
+            replacement=String(sorted.length%2?sorted[middle]:(sorted[middle-1]+sorted[middle])/2);
+          }else if(values.length){
+            const counts=new Map();values.forEach(value=>counts.set(value,(counts.get(value)||0)+1));
+            replacement=[...counts.entries()].sort((a,b)=>b[1]-a[1])[0][0];
+          }
+          pyRows.forEach(row=>{if(row[column]==null||String(row[column]).trim()===''){row[column]=replacement;changed+=1;}});
+        });
+      }
+      if(action==='trim'||action==='all'){
+        pyRows.forEach(row=>row.forEach((value,index)=>{const trimmed=String(value??'').trim();if(trimmed!==value){row[index]=trimmed;changed+=1;}}));
+      }
+      pyDirty=true;pyRender();
+      const labels={duplicates:'Duplicate rows removed.',missing:'Missing values filled using numeric medians and text modes.',trim:'Whitespace trimmed from text fields.',all:'All cleaning steps completed.'};
+      pySetMessage(labels[action]+' '+changed+' change(s) made. Review the preview, then download the cleaned CSV.');
+    };
+    pythonLab.querySelector('#py-remove-duplicates').addEventListener('click',()=>pyApply('duplicates'));
+    pythonLab.querySelector('#py-fill-missing').addEventListener('click',()=>pyApply('missing'));
+    pythonLab.querySelector('#py-trim-text').addEventListener('click',()=>pyApply('trim'));
+    pythonLab.querySelector('#py-clean-all').addEventListener('click',()=>pyApply('all'));
+    pythonLab.querySelector('#py-reset').addEventListener('click',()=>{
+      pyLoad(sampleRows[0],sampleRows.slice(1),'sample-retail-orders');
+      pySetMessage('Sample dataset restored. It contains intentional duplicate rows and missing values for practice.');
+    });
+    pyFile.addEventListener('change',async()=>{
+      const file=pyFile.files&&pyFile.files[0];if(!file)return;
+      if(file.size>5*1024*1024){pySetMessage('File is larger than 5 MB. Choose a smaller CSV.',true);pyFile.value='';return;}
+      if(!/\.csv$/i.test(file.name)&&file.type!=='text/csv'){pySetMessage('Please choose a .csv file.',true);pyFile.value='';return;}
+      try{
+        const parsed=parseCsv((await file.text()).replace(/^\uFEFF/,''));
+        if(!parsed.length)throw new Error('The CSV file is empty.');
+        pyLoad(parsed[0],parsed.slice(1),file.name);
+        pySetMessage('CSV loaded locally. Inspect the detected quality issues and apply the cleaning steps you need.');
+      }catch(error){pySetMessage(error.message||'Could not read this CSV file.',true);}
+      pyFile.value='';
+    });
+    pyDownload.addEventListener('click',()=>{
+      if(!pyDirty)return;
+      const quote=value=>{const text=String(value??'');return /[",\r\n]/.test(text)?'"'+text.replace(/"/g,'""')+'"':text;};
+      const csv=[pyHeaders,...pyRows].map(row=>row.map(quote).join(',')).join('\r\n');
+      const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+      const url=URL.createObjectURL(blob),anchor=document.createElement('a');
+      anchor.href=url;anchor.download=(pySourceName.replace(/\.csv$/i,'')||'dataset')+'_cleaned.csv';
+      document.body.appendChild(anchor);anchor.click();anchor.remove();URL.revokeObjectURL(url);
+      pySetMessage('Cleaned CSV download started. Your original file remains unchanged.');
+    });
+    pyLoad(sampleRows[0],sampleRows.slice(1),'sample-retail-orders');
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
