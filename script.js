@@ -65,6 +65,14 @@
     const root = document.documentElement;
     const max = root.scrollHeight - window.innerHeight;
     root.style.setProperty('--scroll-progress', max > 0 ? String(window.scrollY / max) : '0');
+    const stage = document.querySelector('[data-hero-stage]');
+    if (stage && window.matchMedia('(min-width: 721px) and (prefers-reduced-motion: no-preference)').matches) {
+      const travel = Math.max(1, stage.offsetHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, -stage.getBoundingClientRect().top / travel));
+      stage.style.setProperty('--hero-progress', progress.toFixed(4));
+    } else if (stage) {
+      stage.style.setProperty('--hero-progress', '0');
+    }
     const art = document.querySelector('[data-parallax]');
     if (art && window.matchMedia('(min-width: 721px) and (prefers-reduced-motion: no-preference)').matches) {
       const bounds = art.getBoundingClientRect();
