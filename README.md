@@ -1,54 +1,46 @@
-# Bhupendra Singh Deora — Software Developer Portfolio
+# Bhupendra Singh Deora — Interactive Developer Portfolio
 
-A responsive, static developer portfolio presenting Bhupendra Singh Deora's web applications, full-stack projects, technical skills, education, virtual internship and professional profile.
+A responsive, static portfolio built with semantic HTML, CSS and vanilla JavaScript. No build step or package installation is required.
 
-## Pages
+## Experience
 
-- \`index.html\` — focused portfolio homepage and selected work
-- \`projects.html\` — detailed case studies with project methods, validation notes and source links
-- \`resume.html\` — print-ready résumé; use the Print / Save as PDF control
-- \`style.css\` — responsive design system and print styles
-- \`script.js\` — lightweight navigation, scroll progress and reveal interactions
+- **Interactive project cards:** filter by web apps, Python / ML and data systems; open accessible project detail dialogs.
+- **Mini terminal:** try \`help\`, \`stack\`, \`focus\`, \`location\` and \`clear\`.
+- **Theme switcher:** dark and light themes, with preference remembered locally.
+- **Responsive navigation:** compact mobile menu and smooth in-page navigation.
+- **Reading progress:** scroll indicator and reduced-motion support.
+- **Résumé page:** print-friendly A4 layout with Save as PDF support.
+
+## Pages and files
+
+- \`index.html\` — interactive homepage, projects, terminal, toolkit, about and contact
+- \`projects.html\` — project case studies, engineering approach and scope notes
+- \`resume.html\` — print-friendly résumé
+- \`style.css\` — responsive visual system and print styles
+- \`script.js\` — project filters, detail dialogs, theme, terminal and navigation
 - \`favicon.svg\` — portfolio mark
-- \`vercel.json\` — static hosting configuration and response security headers
+- \`vercel.json\` — static hosting configuration
 
 ## Run locally
 
-Open \`index.html\` in a browser, or use VS Code Live Server. No build step or package installation is required.
+Open \`index.html\` in a browser or use VS Code Live Server. There is no framework build step.
 
-## Deploy to Vercel
+## Projects
 
-1. Import this GitHub repository into Vercel.
-2. Select the **Other** framework preset.
-3. Leave the build command empty.
-4. Set the output directory to \`.\`.
-5. Deploy the selected branch.
+1. **Grand Hotel Management System** — React, Node.js / Express and MongoDB; reservations, orders, billing and staff workflows.
+2. **Bank Complaint Classifier** — Python, TF-IDF, Naïve Bayes, Flask and SQLite; category suggestions and complaint tracking.
+3. **Logistics & Supply Chain Analytics** — Python / pandas preparation, SQL analysis and Power BI reporting.
+4. **Banking Analytics** — historical Czech Bank / Berka (PKDD'99) data, Python preparation, MySQL analysis and a seven-page Power BI report.
 
-## Portfolio content
+Project descriptions separate implemented portfolio work from unverified outcomes. No fabricated employment, testimonials, client results or model-performance figures are included. The Berka data is historical (1993–1998), and the analytics projects use sample / training data.
 
-The portfolio is positioned for entry-level software developer / web development opportunities. Full-stack and application projects lead the homepage; analytics projects remain as supporting evidence of data and problem-solving skills.
+## Deploy
 
-The featured projects link to their source repositories:
+Import the repository into Vercel, choose the **Other** framework preset, leave the build command empty and set the output directory to \`.\`.
 
-1. **Logistics & Supply Chain Analytics** — Python/pandas data preparation, SQL analysis examples and a Power BI report.
-2. **Banking Analytics** — historical Czech Bank / Berka (PKDD'99) data, Python preparation, MySQL analysis and a seven-page Power BI report.
-3. **Bank Complaint Classifier** — TF-IDF text features, Naïve Bayes classification and a Flask/SQLite complaint workflow.
-4. **Grand Hotel Management System** — React, Node.js/Express and MongoDB application for reservations, orders, billing and staff workflows.
+## Accessibility and privacy
 
-Project descriptions distinguish implemented work from limitations and unverified outcomes. Technology labels reflect project use and developing working knowledge rather than expert-level claims. Historical and sample datasets are not described as live client data. No fabricated testimonials, employment history, certification claims or business-impact metrics are included.
-
-## Design and accessibility
-
-- Mobile-first responsive layout with semantic HTML and keyboard-accessible navigation. The portfolio positions software development first while retaining data and analytics projects as supporting technical range.
-- Reduced-motion support and lightweight vanilla JavaScript.
-- External hosted portrait and dashboard imagery; decorative project visuals are labelled as illustrative.
-- Print stylesheet for a clean A4 résumé export.
-- No framework, analytics tracker, cookie banner or third-party JavaScript dependency.
-
-## Accuracy notes
-
-- Education details and marks are presented as supplied by the author.
-- Salesforce is described as a **Developer Virtual Internship**, not a professional certification.
-- Banking project figures are clearly identified as historical report-snapshot figures.
-- The complaint classifier is not assigned an unverified model-performance score.
-- Contact is routed through the author's public LinkedIn and GitHub profiles; no private phone number or email is published.
+- Semantic landmarks, keyboard-operable project cards and modal close via Escape.
+- Responsive layouts and \`prefers-reduced-motion\` support.
+- No analytics tracker, cookie banner, external JavaScript dependency or private contact details.
+- The theme preference is stored locally in the browser only.
