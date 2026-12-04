@@ -160,3 +160,14 @@ body.dark .topbar{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 @media(max-width:850px){.project-index{grid-template-columns:1fr 1fr}.project-index a:nth-child(2){border-right:0}.project-index a:nth-child(-n+2){border-bottom:1px solid var(--line)}.case-study{grid-template-columns:180px 1fr}.case-content{padding:28px 25px}.case-side{padding:24px 18px}.project-method{gap:40px}}
 @media(max-width:620px){.projects-main{padding-top:25px}.projects-hero{padding:30px 0 38px}.projects-hero h1{font-size:clamp(48px,13vw,70px)}.projects-lede{font-size:14px}.projects-hero-meta{gap:13px;font-size:8px}.project-index{margin-bottom:38px}.project-index a{padding:14px 10px;grid-template-columns:20px 1fr 15px}.project-index b{font-size:10px}.project-index small{font-size:8px}.case-study{grid-template-columns:1fr}.case-side{min-height:0;padding:17px 19px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-right:0;border-bottom:1px solid var(--line)}.case-number{font-size:43px;grid-column:2;grid-row:1}.case-side-bottom{grid-column:1/-1}.case-content{padding:22px 19px 18px}.case-heading{display:block;padding-bottom:20px}.case-heading h2{font-size:37px}.case-repo{display:inline-block;margin-top:17px}.case-detail-grid{grid-template-columns:1fr;gap:18px;padding:22px 0}.case-detail-grid p,.case-detail-grid li{font-size:12px}.project-method{grid-template-columns:1fr;gap:24px;padding:65px 0}.projects-cta{padding:65px 0 10px}.projects-cta h2{font-size:49px}}
 @media(prefers-reduced-motion:reduce){.project-index a{transition:none}}
+
+/* Resume refinements */
+.resume-document{border:1px solid #e4e7eb}
+.resume-document .resume-header h1{letter-spacing:-.045em}
+.resume-document .resume-kicker{letter-spacing:.12em;font-weight:700}
+.resume-document h2{color:#243b63}
+.resume-skill-grid div{padding:7px 9px;border-left:2px solid #d8e1f3;background:#f7f9fc}
+.resume-project{break-inside:avoid}
+.resume-education{break-inside:avoid}
+@media(max-width:680px){.resume-shell{padding-top:25px}.resume-document{padding:22px 18px}.resume-document h1{font-size:25px}.resume-skill-grid{grid-template-columns:1fr}.resume-footer{display:block}.resume-footer span{display:block;margin:4px 0}}
+@media print{@page{size:A4;margin:13mm}body{background:#fff!important}.resume-document{border:0!important;box-shadow:none!important;padding:0!important}.resume-document h2{break-after:avoid}.resume-project,.resume-education,.resume-skill-grid div{break-inside:avoid}.resume-hint{display:none!important}}
