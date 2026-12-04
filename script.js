@@ -729,6 +729,57 @@
     pyLoad(sampleRows[0],sampleRows.slice(1),'sample-retail-orders');
   }
 
+
+  // Power BI-inspired report demo using transparent synthetic order records.
+  const biDashboard=document.querySelector('#powerbi-dashboard');
+  if(biDashboard){
+    const biData=[
+      ['ORD-101','2025-01-12','North','Retail','Electronics',48500,3],['ORD-102','2025-01-22','West','Corporate','Furniture',72000,5],
+      ['ORD-103','2025-02-08','South','Consumer','Fashion',18500,2],['ORD-104','2025-02-19','East','Retail','Grocery',12600,4],
+      ['ORD-105','2025-03-04','North','Corporate','Electronics',91000,6],['ORD-106','2025-03-17','West','Consumer','Fashion',24300,3],
+      ['ORD-107','2025-04-11','South','Retail','Furniture',56500,4],['ORD-108','2025-04-26','East','Corporate','Electronics',83000,2],
+      ['ORD-109','2025-05-09','North','Consumer','Grocery',15700,3],['ORD-110','2025-05-21','West','Retail','Electronics',64200,4],
+      ['ORD-111','2025-06-06','South','Corporate','Fashion',39800,5],['ORD-112','2025-06-24','East','Consumer','Furniture',51700,3],
+      ['ORD-113','2025-07-13','North','Retail','Grocery',22400,2],['ORD-114','2025-07-28','West','Corporate','Electronics',105000,4],
+      ['ORD-115','2025-08-07','South','Consumer','Fashion',28900,6],['ORD-116','2025-08-23','East','Retail','Furniture',67500,3],
+      ['ORD-117','2025-09-05','North','Corporate','Electronics',88000,4],['ORD-118','2025-09-19','West','Consumer','Grocery',19200,2],
+      ['ORD-119','2025-10-10','South','Retail','Furniture',73500,5],['ORD-120','2025-10-27','East','Corporate','Electronics',96000,3],
+      ['ORD-121','2025-11-08','North','Consumer','Fashion',31500,4],['ORD-122','2025-11-20','West','Retail','Grocery',16800,3],
+      ['ORD-123','2025-12-02','South','Corporate','Electronics',112000,2],['ORD-124','2025-12-18','East','Consumer','Fashion',27400,5],
+      ['ORD-125','2026-01-09','North','Retail','Furniture',59000,3],['ORD-126','2026-02-14','West','Corporate','Electronics',98000,4],
+      ['ORD-127','2026-03-21','South','Consumer','Grocery',21300,2],['ORD-128','2026-04-16','East','Retail','Fashion',33700,5]
+    ];
+    const biRegion=biDashboard.querySelector('#bi-region'),biSegment=biDashboard.querySelector('#bi-segment'),biYear=biDashboard.querySelector('#bi-year');
+    const biMoney=value=>'₹'+Number(value).toLocaleString('en-IN',{maximumFractionDigits:0});
+    const biCompact=value=>'₹'+Intl.NumberFormat('en-IN',{notation:'compact',maximumFractionDigits:1}).format(value);
+    const biText=(selector,value)=>{biDashboard.querySelector(selector).textContent=value;};
+    const biElement=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;};
+    const biRender=()=>{
+      const rows=biData.filter(row=>(biRegion.value==='All'||row[2]===biRegion.value)&&(biSegment.value==='All'||row[3]===biSegment.value)&&(biYear.value==='All'||row[1].slice(0,4)===biYear.value));
+      const revenue=rows.reduce((sum,row)=>sum+row[5],0),days=rows.reduce((sum,row)=>sum+row[6],0),onTime=rows.filter(row=>row[6]<=4).length;
+      biText('#bi-revenue',biCompact(revenue));biText('#bi-revenue-note',biMoney(revenue)+' across filtered orders');
+      biText('#bi-orders',rows.length.toLocaleString());biText('#bi-delivery',rows.length?(days/rows.length).toFixed(1)+' days':'—');
+      biText('#bi-ontime',rows.length?Math.round(onTime/rows.length*100)+'%':'—');
+      const monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const monthTotals=monthNames.map((name,index)=>({name,total:rows.filter(row=>Number(row[1].slice(5,7))===index+1).reduce((sum,row)=>sum+row[5],0)}));
+      const maxMonth=Math.max(1,...monthTotals.map(item=>item.total)),monthChart=biDashboard.querySelector('#bi-month-chart');monthChart.replaceChildren();
+      monthTotals.forEach(item=>{const column=biElement('div','bi-bar-item');column.appendChild(biElement('span','bi-bar-value',item.total?biCompact(item.total):'—'));const bar=biElement('i','bi-bar');bar.style.height=(item.total?Math.max(4,item.total/maxMonth*100):0)+'%';bar.setAttribute('aria-hidden','true');column.appendChild(bar);column.appendChild(biElement('span','bi-bar-label',item.name));monthChart.appendChild(column);});
+      const regionTotals=['North','West','South','East'].map(name=>({name,total:rows.filter(row=>row[2]===name).reduce((sum,row)=>sum+row[5],0)}));
+      const regionMax=Math.max(1,...regionTotals.map(item=>item.total)),regionChart=biDashboard.querySelector('#bi-region-chart');regionChart.replaceChildren();
+      regionTotals.forEach(item=>{const line=biElement('div','bi-region-row');line.appendChild(biElement('span','',item.name));const track=biElement('div','bi-region-track'),fill=biElement('i');fill.style.width=(item.total/regionMax*100)+'%';track.appendChild(fill);line.appendChild(track);line.appendChild(biElement('b','',revenue?Math.round(item.total/revenue*100)+'%':'0%'));regionChart.appendChild(line);});
+      const categories=[...new Set(biData.map(row=>row[4]))].map(name=>({name,total:rows.filter(row=>row[4]===name).reduce((sum,row)=>sum+row[5],0)})).sort((a,b)=>b.total-a.total);
+      const categoryMax=Math.max(1,...categories.map(item=>item.total)),categoryChart=biDashboard.querySelector('#bi-category-chart');categoryChart.replaceChildren();
+      categories.forEach(item=>{const line=biElement('div','bi-category-row');line.appendChild(biElement('span','',item.name));const track=biElement('div','bi-category-track'),fill=biElement('i');fill.style.width=(item.total/categoryMax*100)+'%';track.appendChild(fill);line.appendChild(track);line.appendChild(biElement('b','',biCompact(item.total)));categoryChart.appendChild(line);});
+      const table=biDashboard.querySelector('#bi-table-body');table.replaceChildren();
+      rows.slice(0,12).forEach(row=>{const tr=document.createElement('tr');[row[0],row[2],row[4],biMoney(row[5]),row[6]+'d'].forEach(value=>tr.appendChild(biElement('td','',String(value))));table.appendChild(tr);});
+      if(!rows.length){const tr=document.createElement('tr'),td=biElement('td','','No records match these filters.');td.colSpan=5;tr.appendChild(td);table.appendChild(tr);}
+      biText('#bi-detail-count',rows.length+' ROWS');biText('#bi-status',rows.length?'Showing '+rows.length+' of '+biData.length+' synthetic orders. All visuals recalculate from the selected filters.':'No orders match the selected filters. Try clearing one or more slicers.');
+    };
+    [biRegion,biSegment,biYear].forEach(select=>select.addEventListener('change',biRender));
+    biDashboard.querySelector('#bi-reset').addEventListener('click',()=>{biRegion.value='All';biSegment.value='All';biYear.value='All';biRender();});
+    biRender();
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
