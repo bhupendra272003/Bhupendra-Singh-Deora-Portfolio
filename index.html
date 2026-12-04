@@ -18,7 +18,7 @@
     <a class="brand" href="#top" aria-label="Bhupendra home"><span class="brand-mark">B<span>.</span></span><span>BHUPENDRA<br><small>SINGH DEORA</small></span></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#work">Work <sup>04</sup></a><a href="#observatory">Observatory</a><a href="#data-gallery">Gallery</a><a href="projects.html">Projects ↗</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#journey">Journey</a>
+      <a href="#work">Work <sup>04</sup></a><a href="#observatory">Observatory</a><a href="#data-gallery">Gallery</a><a href="#analyst-lab">Analyst Lab</a><a href="projects.html">Projects ↗</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#journey">Journey</a>
       <a class="nav-contact" href="https://www.linkedin.com/in/bhupendra-singh-deora/" target="_blank" rel="noreferrer">Let's connect <span>↗</span></a>
     </nav>
   </header>
@@ -107,6 +107,32 @@
         <a class="gallery-card" href="projects.html#case-complaints"><div class="gallery-art gallery-art-ml"><span class="gallery-art-tag">PROJECT VISUAL</span><div class="ml-console"><small>TEXT CLASSIFICATION / MODEL FLOW</small><b>COMPLAINT<br>INTELLIGENCE</b><div><i>TF–IDF</i><i>NAIVE BAYES</i><i>FLASK</i></div><span class="ml-wave"></span></div></div><div class="gallery-card-copy"><div class="gallery-meta"><span>03 / APPLIED MACHINE LEARNING</span><span>PYTHON · FLASK</span></div><h3>Bank Complaint Classifier</h3><p>Text preprocessing and complaint categorisation for a service workflow.</p><span class="gallery-open">EXPLORE CASE STUDY ↗</span></div></a>
         <a class="gallery-card" href="projects.html#case-hotel"><div class="gallery-art gallery-art-hotel"><span class="gallery-art-tag">PROJECT VISUAL</span><div class="hotel-panel"><small>HOSPITALITY OPERATIONS</small><b>ONE CONNECTED<br>WORKSPACE</b><div><i>ROOMS</i><i>BOOKINGS</i><i>BILLING</i><i>STAFF</i></div></div></div><div class="gallery-card-copy"><div class="gallery-meta"><span>04 / WEB DEVELOPMENT</span><span>FULL-STACK</span></div><h3>Grand Hotel Management</h3><p>Connected room reservations, food orders, billing and staff workflows.</p><span class="gallery-open">EXPLORE CASE STUDY ↗</span></div></a>
       </div><div class="gallery-bottom"><span>FOUR CASE STUDIES · ONE PRACTICAL MINDSET</span><a href="projects.html">VIEW PROJECT DETAILS ↗</a></div>
+    </section>
+
+
+    <section class="analyst-lab-section section-wrap" id="analyst-lab" aria-labelledby="lab-title">
+      <div class="section-heading lab-heading"><div><p class="eyebrow">SCENE 10 <span class="eyebrow-line"></span> THE INTERACTIVE ANALYST LAB</p><h2 id="lab-title">Explore the<br><em>numbers.</em></h2></div><p class="section-note">A small hands-on reporting demo. Filter a sample shipment dataset, compare operational KPIs and inspect the rows behind the chart.</p></div>
+      <div class="lab-shell">
+        <div class="lab-topline"><span><i></i> ANALYTICS WORKSPACE / DEMO ENVIRONMENT</span><span>DATASET: SAMPLE SHIPMENTS · 12 ROWS</span></div>
+        <div class="lab-controls">
+          <div class="lab-control-group"><label for="lab-region">REGION</label><select id="lab-region"><option value="All">All regions</option><option value="North">North</option><option value="South">South</option><option value="West">West</option><option value="East">East</option></select></div>
+          <div class="lab-control-group"><label for="lab-status">SHIPMENT STATUS</label><select id="lab-status"><option value="All">All statuses</option><option value="Delivered">Delivered</option><option value="In Transit">In Transit</option><option value="Delayed">Delayed</option></select></div>
+          <button class="lab-reset" id="lab-reset" type="button">RESET FILTERS ↺</button>
+        </div>
+        <div class="lab-kpis" aria-live="polite">
+          <article class="lab-kpi"><span>TOTAL SHIPMENTS</span><b id="lab-total">12</b><small>Filtered records</small></article>
+          <article class="lab-kpi"><span>ON-TIME RATE</span><b id="lab-ontime">58.3%</b><small>Delivered without delay</small></article>
+          <article class="lab-kpi"><span>AVG. DELIVERY DELAY</span><b id="lab-delay">2.3 days</b><small>Across filtered shipments</small></article>
+          <article class="lab-kpi"><span>FREIGHT COST</span><b id="lab-cost">₹42,600</b><small>Sample total</small></article>
+        </div>
+        <div class="lab-analysis-grid">
+          <div class="lab-chart-panel"><div class="lab-panel-heading"><div><span>SHIPMENT MIX</span><h3>Status breakdown</h3></div><small>LIVE FILTER VIEW</small></div><div id="lab-chart" class="lab-chart" role="img" aria-label="Bar chart showing shipment counts by status"><div class="lab-empty">Loading chart…</div></div><div class="lab-legend"><span><i class="legend-delivered"></i>Delivered</span><span><i class="legend-transit"></i>In Transit</span><span><i class="legend-delayed"></i>Delayed</span></div></div>
+          <div class="lab-insight-panel"><span class="lab-insight-label">ANALYST'S NOTE</span><h3 id="lab-insight-title">A quick read of the data</h3><p id="lab-insight">Change the filters to see how the shipment mix and delivery performance respond.</p><div class="lab-insight-rule"></div><small>TRY THIS: Select a region, then compare its on-time rate with the overall view.</small></div>
+        </div>
+        <div class="lab-table-heading"><div><span>RECORD EXPLORER</span><h3>Shipment-level detail</h3></div><span id="lab-row-count">12 RECORDS</span></div>
+        <div class="lab-table-wrap"><table class="lab-table"><thead><tr><th scope="col">SHIPMENT</th><th scope="col">REGION</th><th scope="col">CARRIER</th><th scope="col">STATUS</th><th scope="col">DELAY</th><th scope="col">FREIGHT</th></tr></thead><tbody id="lab-rows"><tr><td colspan="6">Loading sample data…</td></tr></tbody></table></div>
+        <div class="lab-footnote"><span>DEMO DATA / SYNTHETIC EXAMPLE FOR INTERACTION</span><span>NOT LIVE BUSINESS OR CLIENT DATA</span></div>
+      </div>
     </section>
 
     <section class="about-section section-wrap" id="about">
