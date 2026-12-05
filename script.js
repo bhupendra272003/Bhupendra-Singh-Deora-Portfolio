@@ -90,3 +90,48 @@
     });
   }
 })();
+  // Accessible gallery lightbox used by the project case studies.
+  const galleryButtons = $$(".gallery-slide");
+  const lightbox = $("#lightbox");
+  if (galleryButtons.length && lightbox) {
+    let activeGalleryIndex = 0;
+    const title = $("#lightboxTitle");
+    const caption = $("#lightboxCaption");
+    const visual = $("#lightboxVisual");
+    const renderGallery = () => {
+      const item = galleryButtons[activeGalleryIndex];
+      if (title) title.textContent = item.dataset.title || "Project screenshot";
+      if (caption) caption.textContent = item.dataset.caption || "";
+      if (visual) visual.innerHTML = "<b>SCREENSHOT PLACEHOLDER</b>";
+    };
+    const closeGallery = () => {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    };
+    const openGallery = index => {
+      activeGalleryIndex = index;
+      renderGallery();
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      $("#lightboxClose")?.focus();
+    };
+    galleryButtons.forEach((button, index) => button.addEventListener("click", () => openGallery(index)));
+    $("#lightboxClose")?.addEventListener("click", closeGallery);
+    $("#lightboxPrev")?.addEventListener("click", () => {
+      activeGalleryIndex = (activeGalleryIndex - 1 + galleryButtons.length) % galleryButtons.length;
+      renderGallery();
+    });
+    $("#lightboxNext")?.addEventListener("click", () => {
+      activeGalleryIndex = (activeGalleryIndex + 1) % galleryButtons.length;
+      renderGallery();
+    });
+    lightbox.addEventListener("click", event => { if (event.target === lightbox) closeGallery(); });
+    document.addEventListener("keydown", event => {
+      if (!lightbox.classList.contains("open")) return;
+      if (event.key === "Escape") closeGallery();
+      if (event.key === "ArrowLeft") $("#lightboxPrev")?.click();
+      if (event.key === "ArrowRight") $("#lightboxNext")?.click();
+    });
+  }
