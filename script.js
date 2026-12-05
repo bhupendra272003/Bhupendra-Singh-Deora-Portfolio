@@ -89,7 +89,7 @@
       observer.observe(item);
     });
   }
-})();
+
   // Accessible gallery lightbox used by the project case studies.
   const galleryButtons = $$(".gallery-slide");
   const lightbox = $("#lightbox");
@@ -135,3 +135,5 @@
       if (event.key === "ArrowRight") $("#lightboxNext")?.click();
     });
   }
+
+})();
